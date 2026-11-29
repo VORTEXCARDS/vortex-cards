@@ -1983,6 +1983,7 @@ function App() {
       setUser(null)
       setIsAdmin(false)
       setPushEnabled(false)
+      setProfileSettingsOpen(false)
       setDeleteDialogOpen(false)
       setDeletePhrase('')
       setEmail('')
@@ -2224,15 +2225,6 @@ function App() {
           </div>
 
           <div className="account-content-grid">
-            <section className="panel account-details">
-              <div className="account-section-heading"><div><span className="eyebrow">ACCOUNT</span><h3>Данные аккаунта</h3></div><UserRound size={20}/></div>
-              <div className="account-detail-row"><span>Имя пользователя</span><b>{user?.user_metadata?.username || 'Не указано'}</b></div>
-              <div className="account-detail-row"><span>Электронная почта</span><b>{user?.email || '—'}</b></div>
-              <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(language === 'ru' ? 'ru-RU' : language === 'uk' ? 'uk-UA' : 'en-GB') : '—'}</b></div>
-              <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
-              <button type="button" className="outline account-logout" onClick={logout} disabled={busy}>Выйти из аккаунта</button>
-            </section>
-
             <section className="panel account-activity">
               <div className="account-section-heading"><div><span className="eyebrow">ACTIVITY</span><h3>История операций</h3></div><History size={20}/></div>
               <div className="account-history-tabs">
@@ -2289,6 +2281,29 @@ function App() {
                   <span className="push-switch-track"/>
                 </label>
               </div>
+              <section className="profile-account-info">
+                <div className="account-section-heading"><div><span className="eyebrow">ACCOUNT</span><h3>Данные аккаунта</h3></div><UserRound size={20}/></div>
+                <div className="account-detail-row"><span>Имя пользователя</span><b>{user?.user_metadata?.username || 'Не указано'}</b></div>
+                <div className="account-detail-row"><span>Электронная почта</span><b>{user?.email || '—'}</b></div>
+                <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(language === 'ru' ? 'ru-RU' : language === 'uk' ? 'uk-UA' : 'en-GB') : '—'}</b></div>
+                <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
+              </section>
+              <div className="profile-account-actions">
+                <button type="button" className="outline full" onClick={() => { setProfileSettingsOpen(false); logout() }} disabled={busy}><LogOut size={16}/>Выйти из аккаунта</button>
+                <button type="button" className="profile-delete-button full" onClick={() => { setDeletePhrase(''); setDeleteDialogOpen(true) }} disabled={deleteBusy}><Trash2 size={16}/>Удалить аккаунт</button>
+              </div>
+              {deleteDialogOpen && <div className="profile-delete-confirm">
+                <h4>Удалить аккаунт навсегда?</h4>
+                <p>Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.</p>
+                <form onSubmit={deleteAccount}>
+                  <label htmlFor="delete-account-confirm">Для подтверждения введите слово УДАЛИТЬ</label>
+                  <input id="delete-account-confirm" value={deletePhrase} onChange={event => setDeletePhrase(event.target.value)} autoComplete="off" placeholder="УДАЛИТЬ"/>
+                  <div className="profile-delete-actions">
+                    <button type="button" className="outline" onClick={() => setDeleteDialogOpen(false)} disabled={deleteBusy}>Отмена</button>
+                    <button type="submit" className="profile-delete-button" disabled={deleteBusy || deletePhrase.trim().toUpperCase() !== 'УДАЛИТЬ'}>{deleteBusy ? 'Удаляем...' : 'Удалить навсегда'}</button>
+                  </div>
+                </form>
+              </div>}
               {notice && <p className="profile-settings-notice" role="status">{notice}</p>}
               <button type="button" className="outline full" onClick={() => setProfileSettingsOpen(false)}>Готово</button>
             </section>
