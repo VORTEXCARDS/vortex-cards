@@ -2210,6 +2210,7 @@ function App() {
               </div>
             </div>
             <div className="account-hero-actions">
+              <button type="button" className="outline" onClick={() => setProfileSettingsOpen(true)}><UserRound size={16}/>Настройки профиля</button>
               <button type="button" className="outline" onClick={loadFinancialData} disabled={financial.loading}><History size={16}/>{financial.loading ? 'Обновляем...' : 'Обновить данные'}</button>
               <button type="button" className="primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={16}/>Микрообмен</button>
             </div>
@@ -2250,6 +2251,48 @@ function App() {
             </section>
           </div>
 
+          {profileSettingsOpen && <div className="profile-settings-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setProfileSettingsOpen(false) }}>
+            <section className="profile-settings-panel" role="dialog" aria-modal="true" aria-labelledby="profile-settings-title">
+              <div className="profile-settings-heading">
+                <div><span className="eyebrow">ACCOUNT SETTINGS</span><h3 id="profile-settings-title">Настройки профиля</h3></div>
+                <button type="button" className="icon-button" aria-label="Закрыть" onClick={() => setProfileSettingsOpen(false)}><X size={20}/></button>
+              </div>
+              <div className="profile-avatar-card">
+                <div className="profile-avatar-preview">
+                  {user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар профиля"/> : <UserRound size={34}/>}
+                </div>
+                <div className="profile-avatar-copy">
+                  <b>Фото профиля</b>
+                  <span>JPG, PNG или WEBP. Максимальный размер — 5 МБ.</span>
+                  <div className="profile-avatar-actions">
+                    <label className="primary avatar-upload-label">
+                      {avatarBusy ? 'Загружаем...' : user?.user_metadata?.avatar_url ? 'Изменить фото' : 'Загрузить аватар'}
+                      <input type="file" accept="image/jpeg,image/png,image/webp" disabled={avatarBusy} onChange={uploadAvatar}/>
+                    </label>
+                    {user?.user_metadata?.avatar_path && <button type="button" className="outline" onClick={removeAvatar} disabled={avatarBusy}>Удалить</button>}
+                  </div>
+                </div>
+              </div>
+              <form className="profile-settings-form" onSubmit={saveUsername}>
+                <label htmlFor="profile-username">Имя пользователя</label>
+                <input id="profile-username" value={username} onChange={event => setUsername(event.target.value)} minLength={2} maxLength={24} placeholder="Введите имя пользователя" autoComplete="nickname"/>
+                <small>От 2 до 24 символов. Это имя будут видеть другие участники.</small>
+                <button type="submit" className="primary full" disabled={usernameBusy}>{usernameBusy ? 'Сохраняем...' : 'Сохранить имя пользователя'}</button>
+              </form>
+              <div className="push-settings-row">
+                <div className="push-settings-copy">
+                  <b>Push-уведомления</b>
+                  <span>{pushServerReady ? 'Разрешите уведомления, чтобы получать важные сообщения.' : 'Согласие и разрешение браузера сохраняются. Сервер доставки уведомлений ещё не подключён.'}</span>
+                </div>
+                <label className="push-switch" aria-label="Включить push-уведомления">
+                  <input type="checkbox" checked={pushEnabled} disabled={pushBusy} onChange={event => savePushPreference(event.target.checked)}/>
+                  <span className="push-switch-track"/>
+                </label>
+              </div>
+              {notice && <p className="profile-settings-notice" role="status">{notice}</p>}
+              <button type="button" className="outline full" onClick={() => setProfileSettingsOpen(false)}>Готово</button>
+            </section>
+          </div>}
           <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
         </section>}
 
