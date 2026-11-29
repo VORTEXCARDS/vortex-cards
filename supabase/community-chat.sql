@@ -222,3 +222,17 @@ $$;
 drop trigger if exists community_chat_audit_announcement on public.community_chat_announcements;
 create trigger community_chat_audit_announcement after insert or update on public.community_chat_announcements
 for each row execute function public.community_chat_audit_announcement();
+
+-- Announcements are also refreshed live for all signed-in members.
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public'
+      and tablename = 'community_chat_announcements'
+  ) then
+    alter publication supabase_realtime add table public.community_chat_announcements;
+  end if;
+exception when undefined_object then
+  raise notice 'Publication supabase_realtime is not available; enable Realtime for community_chat_announcements in Supabase Dashboard.';
+end $$;
