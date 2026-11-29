@@ -3091,6 +3091,12 @@ function App() {
 function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' }) {
   const [messages, setMessages] = useState([])
   const [reports, setReports] = useState([])
+  const [announcements, setAnnouncements] = useState([])
+  const [announcementTitle, setAnnouncementTitle] = useState('')
+  const [announcementBody, setAnnouncementBody] = useState('')
+  const [adminSection, setAdminSection] = useState('reports')
+  const [moderation, setModeration] = useState([])
+  const [auditLog, setAuditLog] = useState([])
   const [reportsOpen, setReportsOpen] = useState(false)
   const [adminBusy, setAdminBusy] = useState('')
   const [profiles, setProfiles] = useState({})
@@ -3109,7 +3115,8 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     de: { messageId:'Nachrichten-ID',  adminTools:'Chatverwaltung', reports:'Meldungen der Mitglieder', noReports:'Keine neuen Meldungen.', pin:'Anheften', unpin:'Lösen', pinned:'Von der Administration angeheftet', resolve:'Meldung schließen', adminOnly:'Diese Werkzeuge sind nur für Administratoren verfügbar.', title:'VORTEX Community-Chat', sub:'Lernen Sie andere kennen, tauschen Sie sich aus und helfen Sie einander. Das Team ist ebenfalls hier.', rules:'Behandeln Sie andere respektvoll. Keine Passwörter, persönlichen Daten, verdächtigen Links oder Spam.', placeholder:'Nachricht schreiben...', send:'Senden', loading:'Nachrichten werden geladen...', empty:'Noch keine Nachrichten. Beginnen Sie das Gespräch!', login:'Melden Sie sich an, um Nachrichten zu lesen und zu senden.', admin:'VORTEX-TEAM', member:'Mitglied', report:'Melden', remove:'Löschen', reportTitle:'Nachricht melden', reason:'Grund der Meldung', submitReport:'Meldung senden', cancel:'Abbrechen', reported:'Ihre Meldung wurde an die Moderation gesendet.', deleted:'Nachricht gelöscht.', failed:'Die Aktion konnte nicht ausgeführt werden.', max:'Eine Nachricht muss 1 bis 1000 Zeichen enthalten.', today:'Heute', yesterday:'Gestern', online:'Live-Unterhaltung der Community', safety:'Teilen Sie niemals Passwörter, Bestätigungscodes oder Finanzdaten im Chat.' },
     fr: { messageId:'ID du message',  adminTools:'Gestion du chat', reports:'Signalements des membres', noReports:'Aucun nouveau signalement.', pin:'Épingler', unpin:'Désépingler', pinned:'Épinglé par la modération', resolve:'Clore le signalement', adminOnly:'Ces outils sont réservés aux administrateurs.', title:'Chat communautaire VORTEX', sub:'Faites connaissance, échangez et entraidez-vous. L’équipe VORTEX est également présente.', rules:'Respectez les autres. Ne publiez pas de mots de passe, données personnelles, liens suspects ou spam.', placeholder:'Écrire un message...', send:'Envoyer', loading:'Chargement des messages...', empty:'Aucun message pour le moment. Lancez la conversation !', login:'Connectez-vous pour lire et envoyer des messages.', admin:'ÉQUIPE VORTEX', member:'Membre', report:'Signaler', remove:'Supprimer', reportTitle:'Signaler un message', reason:'Motif du signalement', submitReport:'Envoyer le signalement', cancel:'Annuler', reported:'Votre signalement a été envoyé à la modération.', deleted:'Message supprimé.', failed:'Impossible d’effectuer cette action.', max:'Un message doit contenir entre 1 et 1000 caractères.', today:'Aujourd’hui', yesterday:'Hier', online:'Conversation communautaire en direct', safety:'Ne partagez jamais de mots de passe, codes de vérification ou coordonnées financières dans le chat.' }
   }
-  const w = words[language] || words.ru
+  const extraWords = { ru: {"officialAnnouncements":"Объявления администрации","announcements":"Объявления","moderation":"Модерация","audit":"Журнал действий","announcementTitle":"Заголовок объявления","announcementBody":"Текст объявления","publish":"Опубликовать","moderationReason":"Причина ограничения:","mute24":"Мут 24 ч.","ban7":"Блок 7 дн.","unrestrict":"Снять ограничение","noRestrictions":"Нет активных ограничений.","noAudit":"Записей пока нет."}, uk: {"officialAnnouncements":"Оголошення адміністрації","announcements":"Оголошення","moderation":"Модерація","audit":"Журнал дій","announcementTitle":"Заголовок оголошення","announcementBody":"Текст оголошення","publish":"Опублікувати","moderationReason":"Причина обмеження:","mute24":"Мут 24 год.","ban7":"Блок 7 дн.","unrestrict":"Зняти обмеження","noRestrictions":"Немає активних обмежень.","noAudit":"Записів поки немає."}, en: {"officialAnnouncements":"Official announcements","announcements":"Announcements","moderation":"Moderation","audit":"Activity log","announcementTitle":"Announcement title","announcementBody":"Announcement text","publish":"Publish","moderationReason":"Reason for restriction:","mute24":"Mute 24h","ban7":"Ban 7d","unrestrict":"Lift restriction","noRestrictions":"No active restrictions.","noAudit":"No activity recorded."}, de: {"officialAnnouncements":"Offizielle Ankündigungen","announcements":"Ankündigungen","moderation":"Moderation","audit":"Aktivitätsprotokoll","announcementTitle":"Titel der Ankündigung","announcementBody":"Ankündigungstext","publish":"Veröffentlichen","moderationReason":"Grund der Einschränkung:","mute24":"24 Std. stummschalten","ban7":"7 Tage sperren","unrestrict":"Sperre aufheben","noRestrictions":"Keine aktiven Einschränkungen.","noAudit":"Noch keine Aktivitäten."}, fr: {"officialAnnouncements":"Annonces officielles","announcements":"Annonces","moderation":"Modération","audit":"Journal des actions","announcementTitle":"Titre de l’annonce","announcementBody":"Texte de l’annonce","publish":"Publier","moderationReason":"Motif de la restriction :","mute24":"Muet 24 h","ban7":"Bannir 7 j","unrestrict":"Lever la restriction","noRestrictions":"Aucune restriction active.","noAudit":"Aucune activité enregistrée."} }[language] || {"officialAnnouncements":"Объявления администрации","announcements":"Объявления","moderation":"Модерация","audit":"Журнал действий","announcementTitle":"Заголовок объявления","announcementBody":"Текст объявления","publish":"Опубликовать","moderationReason":"Причина ограничения:","mute24":"Мут 24 ч.","ban7":"Блок 7 дн.","unrestrict":"Снять ограничение","noRestrictions":"Нет активных ограничений.","noAudit":"Записей пока нет."}
+  const w = { ...(words[language] || words.ru), ...extraWords }
 
   async function loadMessages() {
     if (!user?.id) { setLoading(false); return }
@@ -3137,14 +3144,18 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     }
     setProfiles(profileMap)
     setMessages(rows)
+    const { data: announcementRows } = await supabaseClient.from('community_chat_announcements').select('id, title, body, created_at').eq('active', true).order('created_at', { ascending: false }).limit(20)
+    setAnnouncements(announcementRows || [])
     if (isAdmin) {
-      const { data: reportRows, error: reportError } = await supabaseClient
-        .from('community_chat_reports')
-        .select('id, message_id, reporter_id, reason, created_at')
-        .order('created_at', { ascending: false })
-        .limit(100)
-      if (!reportError) setReports(reportRows || [])
-    } else setReports([])
+      const [rr, mr, ar] = await Promise.all([
+        supabaseClient.from('community_chat_reports').select('id, message_id, reporter_id, reason, created_at').order('created_at', { ascending: false }).limit(100),
+        supabaseClient.from('community_chat_moderation').select('id, user_id, muted_until, banned_until, reason').order('created_at', { ascending: false }).limit(100),
+        supabaseClient.from('community_chat_moderation_log').select('id, action, target_user_id, details, created_at').order('created_at', { ascending: false }).limit(50)
+      ])
+      if (!rr.error) setReports(rr.data || [])
+      setModeration(mr.data || [])
+      setAuditLog(ar.data || [])
+    } else { setReports([]); setModeration([]); setAuditLog([]) }
     setLoading(false)
   }
 
@@ -3212,6 +3223,46 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     setAdminBusy('')
   }
 
+
+  async function publishAnnouncement(event) {
+    event.preventDefault()
+    if (!isAdmin || !announcementTitle.trim() || !announcementBody.trim()) return
+    const { error: e } = await supabaseClient.from('community_chat_announcements').insert({ title: announcementTitle.trim(), body: announcementBody.trim(), created_by: user.id })
+    if (e) setError(e.message || w.failed)
+    else { setAnnouncementTitle(''); setAnnouncementBody(''); await loadMessages() }
+  }
+
+  async function removeAnnouncement(id) {
+    if (!isAdmin) return
+    const { error: e } = await supabaseClient.from('community_chat_announcements').update({ active: false }).eq('id', id)
+    if (e) setError(e.message || w.failed)
+    else setAnnouncements(items => items.filter(item => item.id !== id))
+  }
+
+  async function moderateUser(targetId, action) {
+    if (!isAdmin || !targetId || targetId === user.id) return
+    const reason = window.prompt(w.moderationReason)
+    if (!reason || !reason.trim()) return
+    const until = new Date(Date.now() + (action === 'mute' ? 86400000 : 604800000)).toISOString()
+    const row = { user_id: targetId, reason: reason.trim(), created_by: user.id, muted_until: action === 'mute' ? until : null, banned_until: action === 'ban' ? until : null }
+    const { error: e } = await supabaseClient.from('community_chat_moderation').upsert(row, { onConflict: 'user_id' })
+    if (e) setError(e.message || w.failed)
+    else {
+      await supabaseClient.from('community_chat_moderation_log').insert({ action, target_user_id: targetId, actor_id: user.id, details: reason.trim() })
+      await loadMessages()
+    }
+  }
+
+  async function clearModeration(targetId) {
+    if (!isAdmin) return
+    const { error: e } = await supabaseClient.from('community_chat_moderation').delete().eq('user_id', targetId)
+    if (e) setError(e.message || w.failed)
+    else {
+      await supabaseClient.from('community_chat_moderation_log').insert({ action: 'unrestrict', target_user_id: targetId, actor_id: user.id, details: 'Restriction lifted' })
+      await loadMessages()
+    }
+  }
+
   async function resolveReport(reportId) {
     if (!isAdmin) return
     setAdminBusy(reportId)
@@ -3237,9 +3288,19 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
       <span className="community-chat-live"><i/>{w.online}</span>
     </div>
     <div className="community-chat-notice"><Shield size={17}/><span>{w.rules} {w.safety}</span></div>
+    {announcements.length > 0 && <section className="community-announcements"><h3>{w.officialAnnouncements}</h3>{announcements.map(item => <article key={item.id}><div><b>{item.title}</b><p>{item.body}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>{isAdmin && <button type="button" className="outline" onClick={() => removeAnnouncement(item.id)}>{w.remove}</button>}</article>)}</section>}
     {isAdmin && <section className="community-admin-tools">
-      <div className="community-admin-tools-head"><div><span className="eyebrow">VORTEX UNIT · ADMIN</span><h3>{w.adminTools}</h3></div><button type="button" className="outline" onClick={() => setReportsOpen(value => !value)}><ClipboardList size={15}/>{w.reports}<b>{reports.length}</b></button></div>
-      {reportsOpen && <div className="community-admin-reports">{reports.length === 0 ? <p>{w.noReports}</p> : reports.map(report => <article key={report.id}><div><b>{report.reason}</b><small>{new Date(report.created_at).toLocaleString(({ru:'ru-RU',uk:'uk-UA',en:'en-GB',de:'de-DE',fr:'fr-FR'})[language] || 'ru-RU')}</small><small>{w.messageId}: {report.message_id}</small></div><button type="button" className="outline" disabled={adminBusy === report.id} onClick={() => resolveReport(report.id)}>{w.resolve}</button></article>)}</div>}
+      <div className="community-admin-tools-head"><div><span className="eyebrow">VORTEX UNIT · ADMIN</span><h3>{w.adminTools}</h3></div></div>
+      <div className="community-admin-tabs">
+        <button type="button" onClick={() => setAdminSection('reports')}>{w.reports} ({reports.length})</button>
+        <button type="button" onClick={() => setAdminSection('announcements')}>{w.announcements}</button>
+        <button type="button" onClick={() => setAdminSection('moderation')}>{w.moderation}</button>
+        <button type="button" onClick={() => setAdminSection('audit')}>{w.audit}</button>
+      </div>
+      {adminSection === 'reports' && <div className="community-admin-reports">{reports.length === 0 ? <p>{w.noReports}</p> : reports.map(report => <article key={report.id}><div><b>{report.reason}</b><small>{w.messageId}: {report.message_id}</small></div><button type="button" className="outline" disabled={adminBusy === report.id} onClick={() => resolveReport(report.id)}>{w.resolve}</button></article>)}</div>}
+      {adminSection === 'announcements' && <form className="community-admin-announcement" onSubmit={publishAnnouncement}><input value={announcementTitle} onChange={e => setAnnouncementTitle(e.target.value)} maxLength={100} placeholder={w.announcementTitle} required/><textarea value={announcementBody} onChange={e => setAnnouncementBody(e.target.value)} maxLength={1000} rows={3} placeholder={w.announcementBody} required/><button className="primary" type="submit">{w.publish}</button></form>}
+      {adminSection === 'moderation' && <div className="community-admin-reports">{moderation.length === 0 ? <p>{w.noRestrictions}</p> : moderation.map(item => <article key={item.id}><div><b>{item.user_id}</b><small>{item.reason}</small><small>{item.muted_until || item.banned_until}</small></div><button type="button" className="outline" onClick={() => clearModeration(item.user_id)}>{w.unrestrict}</button></article>)}</div>}
+      {adminSection === 'audit' && <div className="community-admin-reports">{auditLog.length === 0 ? <p>{w.noAudit}</p> : auditLog.map(item => <article key={item.id}><div><b>{item.action}</b><small>{item.target_user_id || ''} · {item.details || ''}</small><small>{new Date(item.created_at).toLocaleString()}</small></div></article>)}</div>}
     </section>}
     <div className="community-chat-panel">
       <div className="community-chat-messages" aria-live="polite">
@@ -3257,6 +3318,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
                 <p>{message.body}</p>
                 <div className="community-message-actions">
                   {isAdmin && <button type="button" onClick={() => togglePinned(message)} disabled={adminBusy === message.id}>{message.pinned ? <PinOff size={13}/> : <Pin size={13}/>}{message.pinned ? w.unpin : w.pin}</button>}
+                  {isAdmin && !own && <><button type="button" onClick={() => moderateUser(message.user_id, 'mute')}>{w.mute24}</button><button type="button" onClick={() => moderateUser(message.user_id, 'ban')}>{w.ban7}</button></>}
                   {(isAdmin || own) && <button type="button" onClick={() => deleteMessage(message.id)} disabled={deletingId === message.id}><Trash2 size={13}/>{w.remove}</button>}
                   {!own && <button type="button" onClick={() => { setReportingId(message.id); setReportReason('') }}><Flag size={13}/>{w.report}</button>}
                 </div>
