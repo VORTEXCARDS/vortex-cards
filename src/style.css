@@ -1194,3 +1194,6 @@ footer{margin-top:42px}
 
 /* Hide the native resize grip on the admin announcement editor. */
 .community-admin-announcement textarea{resize:none;}
+
+/* Hide the native resize grip on the community message composer. */
+.community-chat-composer textarea{resize:none;}
