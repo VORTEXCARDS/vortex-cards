@@ -94,7 +94,6 @@ function App() {
     { name: 'admin_audit_log', label: 'Журнал действий администратора' },
     { name: 'wallet_ledger', label: 'Финансовый журнал' },
     { name: 'micro_exchange_requests', label: 'Заявки Micro Exchange' },
-    { name: 'micro_exchange_settings', label: 'Настройки Micro Exchange' }
   ]
 
   async function loadAnalytics() {
