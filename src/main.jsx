@@ -979,6 +979,33 @@ function App() {
     "Личные данные и настройки": "Особисті дані та налаштування",
     "Связаться со службой поддержки": "Зв’язатися зі службою підтримки",
     "Управление платформой": "Керування платформою",
+    "ЦИФРОВАЯ ПЛАТФОРМА": "ЦИФРОВА ПЛАТФОРМА",
+    "Маленькие суммы.": "Малі суми.",
+    "Больше возможностей.": "Більше можливостей.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Простір для тих, хто цінує кожну виплату. Об’єднуйте невеликі криптовалютні залишки, стежте за заявками та розвивайтеся разом зі спільнотою VORTEX UNIT.",
+    "Перейти к микрообмену": "Перейти до мікрообміну",
+    "Мой кабинет": "Мій кабінет",
+    "Связаться с нами": "Зв’язатися з нами",
+    "Прозрачные условия и понятная история операций": "Прозорі умови та зрозуміла історія операцій",
+    "MICRO EXCHANGE": "МІКРООБМІН",
+    "COMMUNITY FIRST": "СПІЛЬНОТА ПОНАД УСЕ",
+    "ПЛАТФОРМА VORTEX UNIT": "ПЛАТФОРМА VORTEX UNIT",
+    "Всё важное — в одном месте": "Усе важливе — в одному місці",
+    "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Зручні інструменти, особистий кабінет і підтримка — без зайвого шуму та складних інтерфейсів.",
+    "Микрообмен": "Мікрообмін",
+    "Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.": "Напрям для невеликих сум. Умови та доступність операцій залежатимуть від підключення платіжного партнера.",
+    "Подробнее": "Докладніше",
+    "Сообщество": "Спільнота",
+    "Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.": "Запрошуйте знайомих, знайомтеся з учасниками та стежте за розвитком платформи.",
+    "К сообществу": "До спільноти",
+    "Личный кабинет": "Особистий кабінет",
+    "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Ваш профіль, налаштування та доступна історія активності в одному зручному розділі.",
+    "Открыть кабинет": "Відкрити кабінет",
+    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · ВАЖЛИВО",
+    "Строим платформу, которой можно доверять": "Створюємо платформу, якій можна довіряти",
+    "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Перед надсиланням коштів завжди перевіряйте доступність напряму, курс, комісію та реквізити. Реальні виплати з’являться після підключення перевіреного платіжного партнера.",
+    "Поддержка": "Підтримка",
+
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1247,6 +1274,33 @@ function App() {
     "Личные данные и настройки": "Personal details and settings",
     "Связаться со службой поддержки": "Contact support",
     "Управление платформой": "Platform management",
+    "ЦИФРОВАЯ ПЛАТФОРМА": "DIGITAL PLATFORM",
+    "Маленькие суммы.": "Small amounts.",
+    "Больше возможностей.": "More possibilities.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "A space for people who value every payout. Bring together small cryptocurrency balances, track requests, and grow with the VORTEX UNIT community.",
+    "Перейти к микрообмену": "Go to Micro Exchange",
+    "Мой кабинет": "My account",
+    "Связаться с нами": "Contact us",
+    "Прозрачные условия и понятная история операций": "Transparent terms and a clear transaction history",
+    "MICRO EXCHANGE": "MICRO EXCHANGE",
+    "COMMUNITY FIRST": "COMMUNITY FIRST",
+    "ПЛАТФОРМА VORTEX UNIT": "THE VORTEX UNIT PLATFORM",
+    "Всё важное — в одном месте": "Everything you need in one place",
+    "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Useful tools, a personal account, and support — without clutter or complicated interfaces.",
+    "Микрообмен": "Micro Exchange",
+    "Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.": "A service for small amounts. Terms and transaction availability will depend on integration with a payment partner.",
+    "Подробнее": "Learn more",
+    "Сообщество": "Community",
+    "Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.": "Invite friends, meet other members, and follow the platform’s development.",
+    "К сообществу": "Explore community",
+    "Личный кабинет": "Personal account",
+    "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Your profile, settings, and available activity history in one convenient place.",
+    "Открыть кабинет": "Open account",
+    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · IMPORTANT",
+    "Строим платформу, которой можно доверять": "Building a platform you can trust",
+    "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Before sending funds, always check service availability, the exchange rate, fees, and payment details. Real payouts will become available after a verified payment partner is integrated.",
+    "Поддержка": "Support",
+
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1513,6 +1567,33 @@ function App() {
     "Личные данные и настройки": "Persönliche Daten und Einstellungen",
     "Связаться со службой поддержки": "Support kontaktieren",
     "Управление платформой": "Plattform verwalten",
+    "ЦИФРОВАЯ ПЛАТФОРМА": "DIGITALE PLATTFORM",
+    "Маленькие суммы.": "Kleine Beträge.",
+    "Больше возможностей.": "Mehr Möglichkeiten.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Ein Ort für alle, die jede Auszahlung schätzen. Fassen Sie kleine Kryptowährungsbeträge zusammen, verfolgen Sie Anfragen und entwickeln Sie sich gemeinsam mit der VORTEX-UNIT-Community weiter.",
+    "Перейти к микрообмену": "Zum Mikrotausch",
+    "Мой кабинет": "Mein Konto",
+    "Связаться с нами": "Kontakt",
+    "Прозрачные условия и понятная история операций": "Transparente Bedingungen und eine übersichtliche Transaktionshistorie",
+    "MICRO EXCHANGE": "MIKROTAUSCH",
+    "COMMUNITY FIRST": "GEMEINSCHAFT ZUERST",
+    "ПЛАТФОРМА VORTEX UNIT": "DIE VORTEX-UNIT-PLATTFORM",
+    "Всё важное — в одном месте": "Alles Wichtige an einem Ort",
+    "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Praktische Tools, ein persönlicher Kontobereich und Support — ohne unnötige Ablenkung oder komplizierte Oberflächen.",
+    "Микрообмен": "Mikrotausch",
+    "Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.": "Ein Angebot für kleine Beträge. Bedingungen und Verfügbarkeit hängen von der Anbindung eines Zahlungspartners ab.",
+    "Подробнее": "Mehr erfahren",
+    "Сообщество": "Community",
+    "Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.": "Laden Sie Freunde ein, lernen Sie andere Mitglieder kennen und verfolgen Sie die Entwicklung der Plattform.",
+    "К сообществу": "Zur Community",
+    "Личный кабинет": "Persönlicher Bereich",
+    "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Ihr Profil, Ihre Einstellungen und Ihr verfügbarer Aktivitätsverlauf an einem übersichtlichen Ort.",
+    "Открыть кабинет": "Konto öffnen",
+    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · WICHTIG",
+    "Строим платформу, которой можно доверять": "Wir bauen eine Plattform, der Sie vertrauen können",
+    "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Prüfen Sie vor jeder Überweisung die Verfügbarkeit, den Wechselkurs, die Gebühren und die Zahlungsdaten. Echte Auszahlungen werden nach der Anbindung eines geprüften Zahlungspartners verfügbar sein.",
+    "Поддержка": "Support",
+
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -1763,6 +1844,33 @@ function App() {
     "Личные данные и настройки": "Données personnelles et paramètres",
     "Связаться со службой поддержки": "Contacter le support",
     "Управление платформой": "Gestion de la plateforme",
+    "ЦИФРОВАЯ ПЛАТФОРМА": "PLATEFORME NUMÉRIQUE",
+    "Маленькие суммы.": "Petits montants.",
+    "Больше возможностей.": "Plus de possibilités.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Un espace pour celles et ceux qui accordent de l’importance à chaque versement. Regroupez de petits soldes en cryptomonnaie, suivez vos demandes et évoluez avec la communauté VORTEX UNIT.",
+    "Перейти к микрообмену": "Accéder au micro-échange",
+    "Мой кабинет": "Mon espace",
+    "Связаться с нами": "Nous contacter",
+    "Прозрачные условия и понятная история операций": "Des conditions transparentes et un historique clair des opérations",
+    "MICRO EXCHANGE": "MICRO-ÉCHANGE",
+    "COMMUNITY FIRST": "LA COMMUNAUTÉ AVANT TOUT",
+    "ПЛАТФОРМА VORTEX UNIT": "LA PLATEFORME VORTEX UNIT",
+    "Всё важное — в одном месте": "Tout l’essentiel au même endroit",
+    "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Des outils pratiques, un espace personnel et une assistance — sans encombrement ni interfaces compliquées.",
+    "Микрообмен": "Micro-échange",
+    "Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.": "Un service destiné aux petits montants. Les conditions et la disponibilité dépendront de l’intégration d’un partenaire de paiement.",
+    "Подробнее": "En savoir plus",
+    "Сообщество": "Communauté",
+    "Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.": "Invitez vos proches, rencontrez les membres et suivez l’évolution de la plateforme.",
+    "К сообществу": "Voir la communauté",
+    "Личный кабинет": "Espace personnel",
+    "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Votre profil, vos paramètres et votre historique d’activité disponible dans un espace pratique.",
+    "Открыть кабинет": "Ouvrir mon espace",
+    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · À RETENIR",
+    "Строим платформу, которой можно доверять": "Construisons une plateforme digne de confiance",
+    "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Avant tout envoi de fonds, vérifiez la disponibilité du service, le taux, les frais et les coordonnées de paiement. Les versements réels seront disponibles après l’intégration d’un partenaire de paiement vérifié.",
+    "Поддержка": "Assistance",
+
   },
 }
 
@@ -2116,14 +2224,14 @@ function App() {
             <div className="overview-hero-glow overview-glow-one"/>
             <div className="overview-hero-glow overview-glow-two"/>
             <div className="overview-hero-content">
-              <div className="overview-kicker"><span className="overview-live-dot"/> VORTEX UNIT <i/> ЦИФРОВАЯ ПЛАТФОРМА</div>
-              <h2>Маленькие суммы.<br/><span>Больше возможностей.</span></h2>
-              <p>Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.</p>
+              <div className="overview-kicker"><span className="overview-live-dot"/> VORTEX UNIT <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
+              <h2>{t("Маленькие суммы.")}<br/><span>{t("Больше возможностей.")}</span></h2>
+              <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.")}</p>
               <div className="overview-actions">
-                <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> Перейти к микрообмену</button>
-                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? 'Мой кабинет' : 'Связаться с нами'}</button>
+                <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
+                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? '{t("Мой кабинет")}' : '{t("Связаться с нами")}'}</button>
               </div>
-              <div className="overview-trust-line"><Shield size={15}/> Прозрачные условия и понятная история операций</div>
+              <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
             </div>
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
@@ -2135,25 +2243,25 @@ function App() {
           </section>
 
           <section className="overview-intro">
-            <div><span className="eyebrow">ПЛАТФОРМА VORTEX UNIT</span><h3>Всё важное — в одном месте</h3></div>
-            <p>Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.</p>
+            <div><span className="eyebrow">{t("ПЛАТФОРМА VORTEX UNIT")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
+            <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
           </section>
           <div className="overview-feature-grid">
             <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('exchange')}>
-              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / MICRO EXCHANGE</span><b>Микрообмен</b><p>Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.</p><span className="overview-feature-link">Подробнее <span>↗</span></span>
+              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / {t("MICRO EXCHANGE")}</span><b>{t("Микрообмен")}</b><p>{t("Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.")}</p><span className="overview-feature-link">{t("Подробнее")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-violet" onClick={() => setTab('referrals')}>
-              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / COMMUNITY</span><b>Сообщество</b><p>Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.</p><span className="overview-feature-link">К сообществу <span>↗</span></span>
+              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / COMMUNITY</span><b>{t("Сообщество")}</b><p>{t("Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.")}</p><span className="overview-feature-link">{t("К сообществу")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
-              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / PERSONAL SPACE</span><b>Личный кабинет</b><p>Ваш профиль, настройки и доступная история активности в одном удобном разделе.</p><span className="overview-feature-link">Открыть кабинет <span>↗</span></span>
+              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / PERSONAL SPACE</span><b>{t("Личный кабинет")}</b><p>{t("Ваш профиль, настройки и доступная история активности в одном удобном разделе.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
             </button>
           </div>
 
           <section className="overview-bottom">
             <div className="overview-bottom-icon"><Sparkles size={22}/></div>
-            <div><span className="eyebrow">VORTEX UNIT · ВАЖНОЕ</span><h3>Строим платформу, которой можно доверять</h3><p>Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.</p></div>
-            <button type="button" onClick={() => setTab('support')}>Поддержка <Mail size={16}/></button>
+            <div><span className="eyebrow">{t("VORTEX UNIT · ВАЖНОЕ")}</span><h3>{t("Строим платформу, которой можно доверять")}</h3><p>{t("Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.")}</p></div>
+            <button type="button" onClick={() => setTab('support')}>{t("Поддержка")} <Mail size={16}/></button>
           </section>
         </>}
  
