@@ -3171,6 +3171,9 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
       .on('postgres_changes', { event: '*', schema: 'public', table: 'community_chat_reports' }, async () => {
         if (active && isAdmin) await loadMessages()
       })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'community_chat_announcements' }, async () => {
+        if (active) await loadMessages()
+      })
       .subscribe()
     return () => {
       active = false
