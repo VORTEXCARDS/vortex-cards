@@ -80,30 +80,6 @@ create policy "Admins resolve community chat reports"
   using (public.is_admin());
 grant delete on public.community_chat_reports to authenticated;
 
--- Add the messages table to Supabase Realtime publication if it is not already present.
-do $$
-begin
-  if not exists (
-    select 1
-    from pg_publication_tables
-    where pubname = 'supabase_realtime'
-      and schemaname = 'public'
-      and tablename = 'community_chat_messages'
-  ) then
-    alter publication supabase_realtime add table public.community_chat_messages;
-  end if;
-  if not exists (
-    select 1
-    from pg_publication_tables
-    where pubname = 'supabase_realtime'
-      and schemaname = 'public'
-      and tablename = 'community_chat_reports'
-  ) then
-    alter publication supabase_realtime add table public.community_chat_reports;
-  end if;
-exception when undefined_object then
-  raise notice 'Publication supabase_realtime is not available; enable Realtime for community_chat_messages in Supabase Dashboard.';
-end $$;
 
 
 -- Mark administrator messages server-side; clients cannot impersonate the team badge.
@@ -223,16 +199,3 @@ drop trigger if exists community_chat_audit_announcement on public.community_cha
 create trigger community_chat_audit_announcement after insert or update on public.community_chat_announcements
 for each row execute function public.community_chat_audit_announcement();
 
--- Announcements are also refreshed live for all signed-in members.
-do $$
-begin
-  if not exists (
-    select 1 from pg_publication_tables
-    where pubname = 'supabase_realtime' and schemaname = 'public'
-      and tablename = 'community_chat_announcements'
-  ) then
-    alter publication supabase_realtime add table public.community_chat_announcements;
-  end if;
-exception when undefined_object then
-  raise notice 'Publication supabase_realtime is not available; enable Realtime for community_chat_announcements in Supabase Dashboard.';
-end $$;
