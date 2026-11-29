@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import {
   Home, CreditCard, Users, Store, UserRound, Shield, ArrowLeftRight,
-  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2
+  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
@@ -2474,6 +2474,7 @@ function App() {
     ['exchange', t('Микрообмен'), ArrowLeftRight],
     ['games', 'VORTEX GAMES', Gamepad2],
     ['referrals', t('Рефералы'), Users],
+    ['chat', t('Общий чат'), MessageCircle],
     ['profile', t('Профиль'), UserRound],
     ['support', t('Поддержка'), Mail]
   ]
@@ -2746,6 +2747,8 @@ function App() {
           </div>}
           <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
         </section>}
+
+        {tab === 'chat' && <CommunityChat supabaseClient={supabase} user={user} isAdmin={isAdmin} language={language} />}
 
         {tab === 'support' && <SupportCenter userEmail={user?.email} language={language} />}
 
@@ -3034,6 +3037,150 @@ function App() {
   return translateTree(page, language, translations)
 }
 
+
+
+function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' }) {
+  const [messages, setMessages] = useState([])
+  const [profiles, setProfiles] = useState({})
+  const [draft, setDraft] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [reportingId, setReportingId] = useState('')
+  const [deletingId, setDeletingId] = useState('')
+  const [reportReason, setReportReason] = useState('')
+
+  const words = {
+    ru: { title:'Общий чат VORTEX', sub:'Общайтесь, знакомьтесь и помогайте друг другу. Администрация тоже здесь.', rules:'Уважайте участников. Не публикуйте пароли, личные данные, ссылки на сомнительные проекты и спам.', placeholder:'Напишите сообщение...', send:'Отправить', loading:'Загружаем сообщения...', empty:'Пока сообщений нет. Начните разговор первым!', login:'Войдите в аккаунт, чтобы читать и отправлять сообщения.', admin:'АДМИНИСТРАЦИЯ', member:'Участник', report:'Пожаловаться', remove:'Удалить', reportTitle:'Пожаловаться на сообщение', reason:'Причина жалобы', submitReport:'Отправить жалобу', cancel:'Отмена', reported:'Жалоба отправлена администрации.', deleted:'Сообщение удалено.', failed:'Не удалось выполнить действие.', max:'Сообщение должно содержать от 1 до 1000 символов.', today:'Сегодня', yesterday:'Вчера', online:'Общение в реальном времени', safety:'Не передавайте в чате пароли, коды подтверждения и финансовые реквизиты.' },
+    uk: { title:'Загальний чат VORTEX', sub:'Спілкуйтеся, знайомтеся та допомагайте одне одному. Адміністрація також тут.', rules:'Поважайте учасників. Не публікуйте паролі, особисті дані, сумнівні посилання та спам.', placeholder:'Напишіть повідомлення...', send:'Надіслати', loading:'Завантажуємо повідомлення...', empty:'Повідомлень поки немає. Почніть розмову!', login:'Увійдіть в обліковий запис, щоб читати й надсилати повідомлення.', admin:'АДМІНІСТРАЦІЯ', member:'Учасник', report:'Поскаржитися', remove:'Видалити', reportTitle:'Поскаржитися на повідомлення', reason:'Причина скарги', submitReport:'Надіслати скаргу', cancel:'Скасувати', reported:'Скаргу надіслано адміністрації.', deleted:'Повідомлення видалено.', failed:'Не вдалося виконати дію.', max:'Повідомлення має містити від 1 до 1000 символів.', today:'Сьогодні', yesterday:'Учора', online:'Спілкування в реальному часі', safety:'Не передавайте в чаті паролі, коди підтвердження та фінансові реквізити.' },
+    en: { title:'VORTEX Community Chat', sub:'Meet, talk and help each other. The VORTEX team is here too.', rules:'Be respectful. Do not post passwords, personal data, suspicious links or spam.', placeholder:'Write a message...', send:'Send', loading:'Loading messages...', empty:'No messages yet. Start the conversation!', login:'Sign in to read and send messages.', admin:'VORTEX TEAM', member:'Member', report:'Report', remove:'Delete', reportTitle:'Report message', reason:'Reason for report', submitReport:'Submit report', cancel:'Cancel', reported:'Your report was sent to the moderators.', deleted:'Message deleted.', failed:'The action could not be completed.', max:'A message must contain 1 to 1000 characters.', today:'Today', yesterday:'Yesterday', online:'Live community conversation', safety:'Never share passwords, verification codes or financial details in chat.' },
+    de: { title:'VORTEX Community-Chat', sub:'Lernen Sie andere kennen, tauschen Sie sich aus und helfen Sie einander. Das Team ist ebenfalls hier.', rules:'Behandeln Sie andere respektvoll. Keine Passwörter, persönlichen Daten, verdächtigen Links oder Spam.', placeholder:'Nachricht schreiben...', send:'Senden', loading:'Nachrichten werden geladen...', empty:'Noch keine Nachrichten. Beginnen Sie das Gespräch!', login:'Melden Sie sich an, um Nachrichten zu lesen und zu senden.', admin:'VORTEX-TEAM', member:'Mitglied', report:'Melden', remove:'Löschen', reportTitle:'Nachricht melden', reason:'Grund der Meldung', submitReport:'Meldung senden', cancel:'Abbrechen', reported:'Ihre Meldung wurde an die Moderation gesendet.', deleted:'Nachricht gelöscht.', failed:'Die Aktion konnte nicht ausgeführt werden.', max:'Eine Nachricht muss 1 bis 1000 Zeichen enthalten.', today:'Heute', yesterday:'Gestern', online:'Live-Unterhaltung der Community', safety:'Teilen Sie niemals Passwörter, Bestätigungscodes oder Finanzdaten im Chat.' },
+    fr: { title:'Chat communautaire VORTEX', sub:'Faites connaissance, échangez et entraidez-vous. L’équipe VORTEX est également présente.', rules:'Respectez les autres. Ne publiez pas de mots de passe, données personnelles, liens suspects ou spam.', placeholder:'Écrire un message...', send:'Envoyer', loading:'Chargement des messages...', empty:'Aucun message pour le moment. Lancez la conversation !', login:'Connectez-vous pour lire et envoyer des messages.', admin:'ÉQUIPE VORTEX', member:'Membre', report:'Signaler', remove:'Supprimer', reportTitle:'Signaler un message', reason:'Motif du signalement', submitReport:'Envoyer le signalement', cancel:'Annuler', reported:'Votre signalement a été envoyé à la modération.', deleted:'Message supprimé.', failed:'Impossible d’effectuer cette action.', max:'Un message doit contenir entre 1 et 1000 caractères.', today:'Aujourd’hui', yesterday:'Hier', online:'Conversation communautaire en direct', safety:'Ne partagez jamais de mots de passe, codes de vérification ou coordonnées financières dans le chat.' }
+  }
+  const w = words[language] || words.ru
+
+  async function loadMessages() {
+    if (!user?.id) { setLoading(false); return }
+    const { data, error: queryError } = await supabaseClient
+      .from('community_chat_messages')
+      .select('id, user_id, body, created_at')
+      .order('created_at', { ascending: false })
+      .limit(100)
+    if (queryError) {
+      setError(queryError.message || w.failed)
+      setMessages([])
+      setLoading(false)
+      return
+    }
+    const rows = (data || []).reverse()
+    const ids = [...new Set(rows.map(row => row.user_id))]
+    let profileMap = {}
+    if (ids.length) {
+      const { data: profileRows } = await supabaseClient
+        .from('user_profiles')
+        .select('user_id, username, avatar_url')
+        .in('user_id', ids)
+      profileMap = Object.fromEntries((profileRows || []).map(profile => [profile.user_id, profile]))
+    }
+    setProfiles(profileMap)
+    setMessages(rows)
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    loadMessages()
+    if (!user?.id) return () => { active = false }
+    const channel = supabaseClient.channel('vortex-community-chat')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'community_chat_messages' }, async () => {
+        if (active) await loadMessages()
+      })
+      .subscribe()
+    return () => {
+      active = false
+      supabaseClient.removeChannel(channel)
+    }
+  }, [user?.id])
+
+  async function sendMessage(event) {
+    event.preventDefault()
+    const body = draft.trim()
+    if (!body || sending || !user?.id) return
+    if (body.length > 1000) { setError(w.max); return }
+    setSending(true)
+    setError('')
+    const { error: insertError } = await supabaseClient
+      .from('community_chat_messages')
+      .insert({ user_id: user.id, body })
+    if (insertError) setError(insertError.message || w.failed)
+    else setDraft('')
+    setSending(false)
+  }
+
+  async function reportMessage(messageId) {
+    if (!reportReason.trim()) { setError(w.reason); return }
+    const { error: reportError } = await supabaseClient
+      .from('community_chat_reports')
+      .insert({ message_id: messageId, reporter_id: user.id, reason: reportReason.trim() })
+    if (reportError) setError(reportError.code === '23505' ? (language === 'ru' ? 'Вы уже отправляли жалобу на это сообщение.' : 'You have already reported this message.') : reportError.message || w.failed)
+    else { setError(w.reported); setReportingId(''); setReportReason('') }
+  }
+
+  async function deleteMessage(messageId) {
+    if (!window.confirm(w.remove + '?')) return
+    setDeletingId(messageId)
+    const { error: deleteError } = await supabaseClient.from('community_chat_messages').delete().eq('id', messageId)
+    if (deleteError) setError(deleteError.message || w.failed)
+    else { setMessages(current => current.filter(item => item.id !== messageId)); setError(w.deleted) }
+    setDeletingId('')
+  }
+
+  function formatTime(value) {
+    return new Date(value).toLocaleTimeString(({ru:'ru-RU',uk:'uk-UA',en:'en-GB',de:'de-DE',fr:'fr-FR'})[language] || 'ru-RU', { hour:'2-digit', minute:'2-digit' })
+  }
+
+  if (!user) return <section className="community-chat panel"><div className="community-chat-heading"><MessageCircle size={25}/><div><h2>{w.title}</h2><p>{w.login}</p></div></div></section>
+
+  return <section className="community-chat">
+    <div className="community-chat-hero">
+      <div className="community-chat-icon"><MessageCircle size={25}/></div>
+      <div className="community-chat-heading"><span className="eyebrow">VORTEX UNIT · COMMUNITY</span><h2>{w.title}</h2><p>{w.sub}</p></div>
+      <span className="community-chat-live"><i/>{w.online}</span>
+    </div>
+    <div className="community-chat-notice"><Shield size={17}/><span>{w.rules} {w.safety}</span></div>
+    <div className="community-chat-panel">
+      <div className="community-chat-messages" aria-live="polite">
+        {loading ? <p className="community-chat-empty">{w.loading}</p>
+          : messages.length === 0 ? <p className="community-chat-empty">{w.empty}</p>
+          : messages.map(message => {
+            const profile = profiles[message.user_id] || {}
+            const own = message.user_id === user.id
+            const adminMessage = message.user_id === '00000000-0000-0000-0000-000000000000'
+            const name = profile.username || (own ? user.user_metadata?.username : '') || w.member
+            return <article className={`community-message ${own ? 'own' : ''}`} key={message.id}>
+              <div className="community-message-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt=""/> : (name?.[0] || 'V').toUpperCase()}</div>
+              <div className="community-message-content">
+                <div className="community-message-meta"><b>{name}</b>{adminMessage && <span className="community-admin-badge">{w.admin}</span>}<time>{formatTime(message.created_at)}</time></div>
+                <p>{message.body}</p>
+                <div className="community-message-actions">
+                  {(isAdmin || own) && <button type="button" onClick={() => deleteMessage(message.id)} disabled={deletingId === message.id}><Trash2 size={13}/>{w.remove}</button>}
+                  {!own && <button type="button" onClick={() => { setReportingId(message.id); setReportReason('') }}><Flag size={13}/>{w.report}</button>}
+                </div>
+                {reportingId === message.id && <div className="community-report-form"><input value={reportReason} onChange={event => setReportReason(event.target.value)} maxLength={300} placeholder={w.reason}/><button type="button" className="outline" onClick={() => reportMessage(message.id)}>{w.submitReport}</button><button type="button" onClick={() => setReportingId('')}>{w.cancel}</button></div>}
+              </div>
+            </article>
+          })}
+      </div>
+      {error && <p className="community-chat-feedback" role="status">{error}</p>}
+      <form className="community-chat-composer" onSubmit={sendMessage}>
+        <textarea value={draft} onChange={event => setDraft(event.target.value)} maxLength={1000} rows={2} placeholder={w.placeholder} aria-label={w.placeholder}/>
+        <button type="submit" className="primary" disabled={sending || !draft.trim()}><Send size={17}/>{sending ? '…' : w.send}</button>
+      </form>
+      <div className="community-chat-footer">{w.safety}</div>
+    </div>
+  </section>
+}
 
 function SupportCenter({ userEmail = '', language = 'ru' }) {
   const [replyEmail, setReplyEmail] = useState(userEmail || '')
