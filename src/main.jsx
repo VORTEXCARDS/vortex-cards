@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import {
   Home, CreditCard, Users, Store, UserRound, Shield, ArrowLeftRight,
-  Plus, Copy, Menu, X, Download, Wallet, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2
+  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
