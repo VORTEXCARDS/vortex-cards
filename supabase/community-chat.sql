@@ -10,6 +10,7 @@ create table if not exists public.community_chat_messages (
 );
 
 alter table public.community_chat_messages add column if not exists is_admin boolean not null default false;
+alter table public.community_chat_messages add column if not exists pinned boolean not null default false;
 
 create index if not exists community_chat_messages_created_idx
   on public.community_chat_messages(created_at desc);
@@ -42,6 +43,13 @@ create policy "Admins moderate community chat"
 revoke update on public.community_chat_messages from anon, authenticated;
 grant select, insert, delete on public.community_chat_messages to authenticated;
 
+drop policy if exists "Admins pin community chat messages" on public.community_chat_messages;
+create policy "Admins pin community chat messages"
+  on public.community_chat_messages for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+grant update (pinned) on public.community_chat_messages to authenticated;
+
 create table if not exists public.community_chat_reports (
   id uuid primary key default gen_random_uuid(),
   message_id uuid not null references public.community_chat_messages(id) on delete cascade,
@@ -65,6 +73,12 @@ create policy "Admins read community chat reports"
 
 grant insert on public.community_chat_reports to authenticated;
 grant select on public.community_chat_reports to authenticated;
+
+drop policy if exists "Admins resolve community chat reports" on public.community_chat_reports;
+create policy "Admins resolve community chat reports"
+  on public.community_chat_reports for delete to authenticated
+  using (public.is_admin());
+grant delete on public.community_chat_reports to authenticated;
 
 -- Add the messages table to Supabase Realtime publication if it is not already present.
 do $$
