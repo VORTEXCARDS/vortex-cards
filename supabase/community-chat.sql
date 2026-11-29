@@ -195,3 +195,30 @@ create policy "Users delete own recent community messages" on public.community_c
 using (user_id = auth.uid() and created_at > now() - interval '5 minutes');
 create policy "Admins moderate community chat" on public.community_chat_messages for delete to authenticated
 using (public.is_admin());
+
+-- Audit administrator message removals and announcement lifecycle changes.
+create or replace function public.community_chat_audit_message_delete()
+returns trigger language plpgsql security definer set search_path = public, auth
+as $$
+begin
+  insert into public.community_chat_moderation_log(action,target_user_id,actor_id,details)
+  values ('message_deleted', old.user_id, auth.uid(), left(old.body, 300));
+  return old;
+end;
+$$;
+drop trigger if exists community_chat_audit_message_delete on public.community_chat_messages;
+create trigger community_chat_audit_message_delete before delete on public.community_chat_messages
+for each row execute function public.community_chat_audit_message_delete();
+
+create or replace function public.community_chat_audit_announcement()
+returns trigger language plpgsql security definer set search_path = public, auth
+as $$
+begin
+  insert into public.community_chat_moderation_log(action,target_user_id,actor_id,details)
+  values (case when tg_op = 'INSERT' then 'announcement_published' else 'announcement_updated' end, null, auth.uid(), left(coalesce(new.title, old.title), 300));
+  return coalesce(new, old);
+end;
+$$;
+drop trigger if exists community_chat_audit_announcement on public.community_chat_announcements;
+create trigger community_chat_audit_announcement after insert or update on public.community_chat_announcements
+for each row execute function public.community_chat_audit_announcement();
