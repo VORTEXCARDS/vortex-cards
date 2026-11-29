@@ -2055,10 +2055,7 @@ function App() {
 
   const nav = [
     ['home', t('Обзор'), Home],
-    ['market', t('Маркетплейс'), Store],
     ['exchange', t('Микрообмен'), ArrowLeftRight],
-    ['wanted', t('Ищу карточку'), Search],
-    ['rare', t('Редкие карточки'), Gem],
     ['games', 'VORTEX GAMES', Gamepad2],
     ['referrals', t('Рефералы'), Users],
     ['profile', t('Профиль'), UserRound],
@@ -2125,9 +2122,6 @@ function App() {
               <div className="pill"><Sparkles size={13} /> VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО</div>
               <h2>Одна единица.<br /><span>Своя ценность.</span></h2>
               <p>Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.</p>
-              <button type="button" className="primary" onClick={() => setTab('market')}>
-                Открыть маркетплейс <ArrowLeftRight size={17} />
-              </button>
             </div>
             <div className="hero-card">
               <div className="card-top"><span>VORTEX</span><span>GENESIS / 001</span></div>
@@ -2144,10 +2138,7 @@ function App() {
           </section>
           <div className="section-title">{t('БЫСТРЫЕ ДЕЙСТВИЯ')}</div>
           <div className="quick-grid">
-            <Quick icon={<Store />} title={t('Маркетплейс')} desc={t('Покупка и продажа')} click={() => setTab('market')} />
             <Quick icon={<ArrowLeftRight />} title={t('Микрообмен')} desc={t('Обмен небольших сумм от $1')} click={() => setTab('exchange')} />
-            <Quick icon={<Search />} title={t('Ищу карточку')} desc={t('Запросы на недостающие карточки')} click={() => setTab('wanted')} />
-            <Quick icon={<Gem />} title={t('Редкие карточки')} desc={t('Коллекция и редкие серии')} click={() => setTab('rare')} />
             <Quick icon={<Users />} title={t('Рефералы')} desc={t('Пригласить друга и награды')} click={() => setTab('referrals')} />
             <Quick icon={<UserRound />} title={t('Профиль')} desc={t('Личные данные и настройки')} click={() => setTab('profile')} />
             <Quick icon={<Mail />} title={t('Поддержка')} desc={t('Связаться со службой поддержки')} click={() => setTab('support')} />
@@ -2213,289 +2204,7 @@ function App() {
           </div>
         </section>}
 
-        {tab === 'rare' && <section className="rare-archive">
-          <div className="rare-hero">
-            <div className="rare-kicker"><Gem size={15} /> VORTEX UNIT · {t('COLLECTOR ARCHIVE')}</div>
-            <h2>{t('Редкие карточки')}</h2>
-            <p>{t('Коллекционные номера, ограниченные тиражи и история карточек VORTEX UNIT.')}</p>
-            <div className="rare-hero-stats">
-              <div><b>001–010</b><span>{t('Резерв основателей')}</span></div>
-              <div><b>LIMITED</b><span>{t('Ограниченные серии')}</span></div>
-            </div>
-          </div>
-          <div className="rare-tabs" role="tablist" aria-label={t('Разделы редких карточек')}>
-            <button type="button" className={rareView === 'gallery' ? 'active' : ''} onClick={() => setRareView('gallery')}><Gem size={16}/> {t('Галерея')}</button>
-            <button type="button" className={rareView === 'collection' ? 'active' : ''} onClick={() => setRareView('collection')}><CreditCard size={16}/> {t('Моя коллекция')}</button>
-            <button type="button" className={rareView === 'sets' ? 'active' : ''} onClick={() => setRareView('sets')}><Layers size={16}/> {t('Комплекты')}</button>
-            <button type="button" className={rareView === 'history' ? 'active' : ''} onClick={() => setRareView('history')}><History size={16}/> {t('История')}</button>
-          </div>
-          {rareView === 'gallery' && <>
-            <div className="rare-section-heading"><div><h3>{t('Категории редкости')}</h3><p>{t('Предварительная структура коллекционного архива')}</p></div></div>
-            <div className="rare-category-grid">
-              <article className="rare-category legendary"><span>LEGENDARY</span><b>001–010</b><small>{t('Резерв основателей')}</small><p>{t('Самые редкие первые номера. В дальнейшем могут быть переданы пользователям.')}</p></article>
-              <article className="rare-category elite"><span>ELITE</span><b>011–050</b><small>{t('Элитные номера')}</small><p>{t('Особые карточки с отдельными ограниченными тиражами.')}</p></article>
-              <article className="rare-category special"><span>SPECIAL</span><b>051–100</b><small>{t('Коллекционные номера')}</small><p>{t('Редкость определяется установленным тиражом каждого номера.')}</p></article>
-              <article className="rare-category limited"><span>LIMITED SERIES</span><b>LIMITED</b><small>{t('Специальные серии')}</small><p>{t('Отдельные тематические выпуски с собственными правилами и тиражами.')}</p></article>
-            </div>
-            <div className="rare-note"><Trophy size={19}/><div><b>{t('Правило тиража')}</b><p>{t('У каждого номера заранее задаётся максимальное количество экземпляров. После утверждения тираж не увеличивается. Одинаковые номера могут существовать в пределах этого тиража.')}</p></div></div>
-          </>}
-          {rareView === 'collection' && <div className="panel rare-empty"><CreditCard size={28}/><h3>{t('Моя коллекция')}</h3><p>{t('Здесь будут отображаться редкие карточки, которыми владеет пользователь. Подключение реестра карточек будет выполнено отдельным этапом.')}</p></div>}
-          {rareView === 'sets' && <div className="panel rare-empty"><Layers size={28}/><h3>{t('Комплекты')}</h3><p>{t('Здесь появятся собранные наборы, например из трёх заданных номеров. Условия комплектов и возможного выкупа будут опубликованы до запуска.')}</p></div>}
-          {rareView === 'history' && <div className="panel rare-empty"><History size={28}/><h3>{t('История')}</h3><p>{t('Здесь будет доступна история выпуска и смены владельцев каждой карточки после подключения реестра.')}</p></div>}
-          {isAdmin && <div className="rare-admin-hint"><Shield size={17}/><span>{t('Административное управление резервом 001–010, тиражами и передачами будет добавлено в отдельную панель после утверждения правил выпуска.')}</span></div>}
-          <p className="rare-disclaimer">{t('Раздел создан как коллекционный каталог. Продажа, аукцион и денежный выкуп здесь пока не активны.')}</p>
-        </section>}
-
-        {tab === 'wanted' && <WantedSection supabase={supabase} user={user} language={language} onNotice={setNotice} onMarketplace={() => setTab('market')} />}
-
         {tab === 'support' && <SupportCenter userEmail={user?.email} language={language} />}
-
-        {tab === 'market' && <>
-          {selectedListing ? <section className="market-detail panel">
-            <div className="market-detail-top">
-              <button type="button" className="outline" onClick={() => setSelectedListing(null)}>← {t('Назад к объявлениям')}</button>
-              <span className="market-detail-status">{t('Активное объявление')}</span>
-            </div>
-            <div className="market-detail-title">
-              <div className="market-detail-emblem"><Gem size={30} /></div>
-              <div><h2>{t('Предложение VORTEX UNIT')}</h2><p className="muted">{t('Подробная информация об объявлении')}</p></div>
-            </div>
-            <div className="market-detail-grid">
-              <div><span>{t('Продавец')}</span><b>{selectedListing.seller}</b></div>
-              <div><span>Номер карточки</span><b>{selectedListing.serialNumbers?.[0] || 'Номер уточняется'}</b></div>
-              <div><span>{t('Цена за один юнит')}</span><b>{selectedListing.price.toLocaleString('en-US', { maximumFractionDigits: 8 })} {selectedListing.assetCode}</b></div>
-              <div><span>{t('Стоимость всего предложения')}</span><b>{(selectedListing.price * selectedListing.qty).toLocaleString('en-US', { maximumFractionDigits: 8 })} {selectedListing.assetCode}</b></div>
-              <div><span>{t('Дата размещения')}</span><b>{new Date(selectedListing.createdAt).toLocaleString(language === 'ru' ? 'ru-RU' : language === 'uk' ? 'uk-UA' : language === 'de' ? 'de-DE' : language === 'fr' ? 'fr-FR' : 'en-US')}</b></div>
-              <div><span>{t('Номера юнитов')}</span><b>{selectedListing.serialNumbers.length ? selectedListing.serialNumbers.join(', ') : t('Будут показаны после синхронизации реестра')}</b></div>
-            </div>
-            <div className="market-detail-seller">
-              {selectedListing.avatarUrl ? <img src={selectedListing.avatarUrl} alt="" /> : <UserRound size={22} />}
-              <div><small>{t('Объявление размещено пользователем')}</small><b>{selectedListing.seller}</b></div>
-            </div>
-            {selectedListing.isMine && <button type="button" className="outline" disabled={busy} onClick={() => cancelOwnListing(selectedListing)}>{t('Удалить объявление')}</button>}
-            <p className="disclaimer">{t('Покупка и расчёты станут доступны после подключения безопасного механизма сделки.')}</p>
-          </section> : <>
-            <div className="market-head">
-              <div><h2>P2P маркетплейс</h2><p className="muted">Пользователи устанавливают собственные цены.</p></div>
-            </div>
-            <div className="panel">
-              <h3><Plus size={18} /> Создать объявление</h3>
-              <form className="listing-form" onSubmit={addListing}>
-                <label>Цена за юнит<input type="number" min="0.00000001" step="any" placeholder="Введите цену" value={price} onChange={e => setPrice(e.target.value)} /></label>
-                <label>Криптовалюта<select value={assetCode} onChange={e => setAssetCode(e.target.value)} required><option value="">Выберите криптовалюту</option><option value="USDT">USDT</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="TON">TON</option><option value="USDC">USDC</option></select></label>
-                {showListingPreview && <div className="seller-net-preview">
-                  <div><span>Вы получите за одну карточку</span><b>{money(listingUnitNet)} {assetCode}</b></div>
-                  <div><span>Цена одной карточки</span><b>{money(listingGross)} {assetCode}</b></div>
-                  <div><span>Удержание при продаже</span><b>{money(listingFee)} {assetCode}</b></div>
-                  <div className="seller-net-total"><span>Всего к получению</span><b>{money(listingNet)} {assetCode}</b></div>
-                </div>}
-                <button className="primary" type="submit" disabled={busy || !showListingPreview}>{busy ? 'Выставляем...' : 'Выставить'}</button>
-              </form>
-            </div>
-            <div className="section-title">ЮНИТЫ В ПРОДАЖЕ</div>
-            <div className="listing-list">
-              {marketLoading ? <p className="muted">Загружаем предложения...</p>
-                : marketError ? <p className="muted">Не удалось загрузить предложения: {marketError}</p>
-                : listings.length === 0 ? <div className="panel"><h3>Пока нет юнитов в продаже</h3><p className="muted">Когда пользователи разместят реальные юниты, предложения появятся здесь.</p></div>
-                : listings.map(item => <div className="listing market-card market-card-compact" key={item.id}>
-                  <div className="listing-avatar">{item.avatarUrl ? <img src={item.avatarUrl} alt="" /> : <UserRound />}</div>
-                  <div className="listing-info"><b>{item.seller}</b><span>VORTEX UNIT · № {item.serialNumbers?.[0] || 'Номер уточняется'}</span></div>
-                  <div className="listing-price"><b>{item.price.toLocaleString('en-US', { maximumFractionDigits: 8 })} {item.assetCode}</b><span>за одну карточку</span></div>
-                  <button type="button" className="outline market-open-detail" onClick={() => setSelectedListing(item)}>{t('Подробнее')}</button>
-                  {item.isMine && <button type="button" className="outline" disabled={busy} onClick={() => cancelOwnListing(item)}>{t('Удалить объявление')}</button>}
-                </div>)}
-            </div>
-            {listingCount > 5 && <nav className="market-pagination" aria-label={t('Страницы объявлений')}>
-              <button type="button" className="outline" disabled={listingPage <= 1 || marketLoading} onClick={() => { const next = listingPage - 1; setListingPage(next); loadMarketplace(next) }}>{t('Назад')}</button>
-              <span>{t('Страница')} {listingPage} {t('из')} {Math.ceil(listingCount / 5)}</span>
-              <button type="button" className="outline" disabled={listingPage >= Math.ceil(listingCount / 5) || marketLoading} onClick={() => { const next = listingPage + 1; setListingPage(next); loadMarketplace(next) }}>{t('Далее')}</button>
-            </nav>}
-            <button type="button" className="outline" onClick={() => loadMarketplace(listingPage)} disabled={marketLoading}>Обновить предложения</button>
-            <p className="disclaimer">В витрине отображаются только реальные активные объявления из базы данных. Покупка и расчёты будут доступны после подключения безопасного механизма сделки.</p>
-          </>}
-        </>}
-
-        {tab === 'referrals' && <>
-          <div className="panel referral-panel">
-            <div className="ref-icon"><Users /></div>
-            <h2>Расти вместе с VORTEX</h2>
-            <p className="muted">Пригласивший получает 1 дополнительный юнит после подтверждённой регистрации реферала. Новый пользователь получает стартовый юнит.</p>
-            <div className="ref-link">
-              <span>{referralLink}</span>
-              <button type="button" onClick={() => navigator.clipboard?.writeText(referralLink).then(() => setNotice('Ссылка скопирована')).catch(() => setNotice('Не удалось скопировать ссылку'))}><Copy size={17} /></button>
-            </div>
-            <div className="stats mini">
-              <Stat label="ПРИГЛАШЕНО" value={referrals} icon={<Users />} />
-              <Stat label="НАГРАДА" value="+1 UNIT" icon={<CreditCard />} />
-            </div>
-          </div>
-        </>}
-
-        {tab === 'profile' && <div className="profile-dashboard">
-          <section className="panel auth-panel profile-account">
-            <h2>{user ? t('Аккаунт') : t('Вход или регистрация')}</h2>
-            {user && authMode !== 'reset' ? <>
-              <div className="profile-summary-card">
-                <div className="profile-avatar-preview">
-                  {user.user_metadata?.avatar_url
-                    ? <img src={user.user_metadata.avatar_url} alt={t('Аватар профиля')} />
-                    : <UserRound size={38} />}
-                </div>
-                <div className="profile-summary-copy">
-                  <b>{user.user_metadata?.username || t('Пользователь')}</b>
-                  <span>{user.email}</span>
-                  <button type="button" className="primary" onClick={() => setProfileSettingsOpen(true)}>{t('Настройки профиля')}</button>
-                </div>
-              </div>
-              {profileSettingsOpen && <section className="profile-settings-panel">
-                <div className="profile-settings-heading">
-                  <h3>{t('Настройки профиля')}</h3>
-                  <button type="button" className="outline" onClick={() => setProfileSettingsOpen(false)}>{t('Назад')}</button>
-                </div>
-                <div className="profile-avatar-card">
-                  <div className="profile-avatar-preview">
-                    {user.user_metadata?.avatar_url
-                      ? <img src={user.user_metadata.avatar_url} alt={t('Аватар профиля')} />
-                      : <UserRound size={38} />}
-                  </div>
-                  <div className="profile-avatar-copy">
-                    <b>{t('Фото профиля')}</b>
-                    <span>{t('Загрузите изображение JPG, PNG или WEBP до 5 МБ. Его увидят другие пользователи.')}</span>
-                    <div className="profile-avatar-actions">
-                      <label className="primary avatar-upload-label">
-                        {avatarBusy ? t('Загружаем...') : user.user_metadata?.avatar_url ? t('Изменить фото') : t('Загрузить аватар')}
-                        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadAvatar} disabled={avatarBusy} />
-                      </label>
-                      {user.user_metadata?.avatar_url && <button type="button" className="outline" onClick={removeAvatar} disabled={avatarBusy}>{t('Удалить')}</button>}
-                    </div>
-                  </div>
-                </div>
-                <form className="username-settings" onSubmit={saveUsername}>
-                  <label>{t('Имя пользователя (псевдоним)')}
-                    <input type="text" value={username} onChange={e => setUsername(e.target.value)} placeholder={t('Например, VORTEX')} minLength="2" maxLength="24" autoComplete="nickname" />
-                  </label>
-                  <p className="muted">{t('Придумайте любое имя. Не указывайте здесь email или настоящее имя, если хотите сохранить приватность.')}</p>
-                  <button type="submit" className="primary full" disabled={usernameBusy}>{usernameBusy ? t('Сохраняем...') : t('Сохранить имя пользователя')}</button>
-                </form>
-                <p className="muted">{t('Email аккаунта (виден только вам):')} {user.email}</p>
-                <div className="push-settings-row">
-                  <div className="push-settings-copy">
-                    <b>{t('Push-уведомления')}</b>
-                    <span>{pushServerReady ? t('Получать важные сообщения VORTEX UNIT на этом устройстве.') : t('Разрешение сохраняется. Сервер отправки будет подключён отдельно.')}</span>
-                  </div>
-                  <label className="push-switch" aria-label={t('Получать push-уведомления')}>
-                    <input type="checkbox" checked={pushEnabled} disabled={pushBusy} onChange={event => savePushPreference(event.target.checked)} />
-                    <span className="push-switch-track"></span>
-                  </label>
-                </div>
-                <div className="account-danger-actions">
-                  <button type="button" className="outline" onClick={logout} disabled={busy || deleteBusy}>{t('Выйти')}</button>
-                  <button type="button" className="delete-account-btn" onClick={() => { setDeleteDialogOpen(true); setDeletePhrase('') }} disabled={busy || deleteBusy}>{t('Удалить аккаунт')}</button>
-                </div>
-                {deleteDialogOpen && <div className="delete-dialog-backdrop" role="presentation">
-                  <section className="delete-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
-                    <h3 id="delete-account-title">{t('Удалить аккаунт навсегда?')}</h3>
-                    <p>{t('Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.')}</p>
-                    <p className="delete-dialog-warning">{t('Если у вас есть юниты, объявления или финансовая история, они также могут быть удалены вместе с аккаунтом.')}</p>
-                    <form onSubmit={deleteAccount}>
-                      <label>{t('Для подтверждения напишите УДАЛИТЬ')}
-                        <input value={deletePhrase} onChange={event => setDeletePhrase(event.target.value)} autoComplete="off" placeholder="УДАЛИТЬ" />
-                      </label>
-                      <div className="delete-dialog-actions">
-                        <button type="button" className="outline" disabled={deleteBusy} onClick={() => { setDeleteDialogOpen(false); setDeletePhrase('') }}>{t('Отмена')}</button>
-                        <button type="submit" className="delete-account-btn" disabled={deleteBusy || deletePhrase.trim().toUpperCase() !== 'УДАЛИТЬ'}>{deleteBusy ? t('Удаляем...') : t('Удалить навсегда')}</button>
-                      </div>
-                    </form>
-                  </section>
-                </div>}
-              </section>}
-            </> : authMode === 'forgot' ? <form onSubmit={sendPasswordReset}>
-              <p className="muted">{t('Укажите email, который использовали при регистрации. Мы отправим на него ссылку для восстановления доступа.')}</p>
-              {authMode === 'signup' && <label>Имя пользователя<input type="text" value={signupUsername} onChange={e => setSignupUsername(e.target.value)} placeholder="Например, VORTEX" minLength="2" maxLength="24" required autoComplete="nickname" /></label>}
-           <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
-              <button type="submit" className="primary full" disabled={busy}>{busy ? t('Отправляем...') : t('Отправить ссылку')}</button>
-              <button type="button" className="outline full" disabled={busy} onClick={() => { setAuthMode('login'); setNotice('') }}>{t('Вернуться ко входу')}</button>
-            </form> : authMode === 'reset' ? <form onSubmit={saveNewPassword}>
-              <p className="muted">{t('Придумайте новый пароль для своего аккаунта.')}</p>
-              <label>{t('Новый пароль')}<div className="password-field"><input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} minLength="6" required autoComplete="new-password" /><button type="button" className="password-toggle" aria-label={showPassword ? t('Скрыть пароль') : t('Показать пароль')} onClick={() => setShowPassword(v => !v)}><Eye size={18} /></button></div></label>
-              <label>{t('Повторите новый пароль')}<div className="password-field"><input type={showPassword ? 'text' : 'password'} value={passwordConfirm} onChange={e => setPasswordConfirm(e.target.value)} minLength="6" required autoComplete="new-password" /><button type="button" className="password-toggle" aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'} onClick={() => setShowPassword(v => !v)}><Eye size={18} /></button></div></label>
-              <button type="submit" className="primary full" disabled={busy}>{busy ? t('Сохраняем...') : t('Сохранить новый пароль')}</button>
-            </form> : <form onSubmit={signIn}>
-              <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
-              <label>{t('Пароль')}<div className="password-field"><input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} minLength="6" required autoComplete="current-password" /><button type="button" className="password-toggle" aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'} onClick={() => setShowPassword(v => !v)}><Eye size={18} /></button></div></label>
-              <button type="submit" className="primary full" disabled={busy}>{busy ? t('Подождите...') : t('Войти')}</button>
-              <button type="button" className="outline full" disabled={busy} onClick={signUp}>{busy ? t('Подождите...') : t('Создать аккаунт')}</button>
-              <button type="button" className="outline full" disabled={busy} onClick={resendConfirmation}>{busy ? t('Отправляем...') : t('Отправить письмо подтверждения повторно')}</button>
-              <button type="button" className="outline full" disabled={busy} onClick={() => { setAuthMode('forgot'); setNotice('') }}>{t('Забыли пароль?')}</button>
-            </form>}
-          </section>
-          {user && <>
-            <section className="panel">
-              <h3>{t('Передать юниты')}</h3>
-              <p className="muted">{t('Укажите email получателя и количество свободных юнитов. Юниты, выставленные на маркетплейс, передать нельзя.')}</p>
-              <form onSubmit={transferCards}>
-                <label>{t('Email получателя')}<input type="email" value={transferEmail} onChange={e => setTransferEmail(e.target.value)} placeholder="user@example.com" required /></label>
-                <label>{t('Количество юнитов')}<input type="number" min="1" max="100" step="1" value={transferQuantity} onChange={e => setTransferQuantity(e.target.value)} required /></label>
-                <button type="submit" className="primary full" disabled={busy}>{busy ? t('Выполняется...') : t('Передать юниты')}</button>
-              </form>
-            </section>
-            <section className="panel profile-financial">
-              <div className="admin-head"><Wallet /><h3>{t('Финансовый кабинет')}</h3></div>
-              <p className="muted">{t('Данные загружаются из Supabase. Балансы рассчитываются по записям финансового журнала; заявки сами по себе не означают поступление или выплату средств.')}</p>
-              {financial.loading ? <p className="muted">{t('Загрузка данных...')}</p> : financial.error ? <p className="muted">{t('Ошибка загрузки:')} {financial.error}</p> : <>
-                <h3>{t('Баланс по активам')}</h3>
-                <div className="admin-stats-grid">
-                  {['USDT','BTC','ETH','TON','USDC','VTX'].map(asset => {
-                    const total = financial.ledger.filter(entry => entry.asset_code === asset).reduce((sum, entry) => sum + Number(entry.amount || 0), 0)
-                    return <Stat key={asset} label={asset} value={total.toFixed(6)} icon={<Wallet />} />
-                  })}
-                </div>
-                <div className="financial-history">
-                  <h3>{t('История операций')}</h3>
-                  <div className="financial-history-tabs" role="tablist" aria-label={t('История операций')}>
-                    <button type="button" role="tab" aria-selected={historyTab === 'deposits'} className={historyTab === 'deposits' ? 'active' : ''} onClick={() => setHistoryTab('deposits')}>{t('Пополнения')} ({financial.deposits.length})</button>
-                    <button type="button" role="tab" aria-selected={historyTab === 'withdrawals'} className={historyTab === 'withdrawals' ? 'active' : ''} onClick={() => setHistoryTab('withdrawals')}>{t('Выводы')} ({financial.withdrawals.length})</button>
-                    <button type="button" role="tab" aria-selected={historyTab === 'exchanges'} className={historyTab === 'exchanges' ? 'active' : ''} onClick={() => setHistoryTab('exchanges')}>{t('Обмен VTX')} ({financial.exchanges.length})</button>
-                  </div>
-                  {historyTab === 'deposits' && (financial.deposits.length === 0
-                    ? <p className="muted">{t('Пополнений пока нет.')}</p>
-                    : financial.deposits.map(item => <div className="financial-history-item" key={item.id}>
-                      <div><b>{item.asset_code} · {t('Пополнение')}</b><span>{item.network} · {new Date(item.created_at).toLocaleString()}</span></div>
-                      <div className="financial-history-amount"><b>{Number(item.amount_received ?? item.amount_expected ?? 0).toFixed(6)} {item.asset_code}</b><span className={'history-status status-' + item.status}>{t('Статус')}: {t(item.status)}</span></div>
-                    </div>))}
-                  {historyTab === 'withdrawals' && (financial.withdrawals.length === 0
-                    ? <p className="muted">{t('Выводов пока нет.')}</p>
-                    : financial.withdrawals.map(item => <div className="financial-history-item" key={item.id}>
-                      <div><b>{item.asset_code} · {t('Вывод')}</b><span>{item.network} · {new Date(item.created_at).toLocaleString()}</span></div>
-                      <div className="financial-history-amount"><b>{Number(item.amount).toFixed(6)} {item.asset_code}</b><span>{t('Комиссия')}: {Number(item.fee || 0).toFixed(6)} {item.asset_code}</span><span className={'history-status status-' + item.status}>{t('Статус')}: {t(item.status)}</span></div>
-                    </div>))}
-                  {historyTab === 'exchanges' && (financial.exchanges.length === 0
-                    ? <p className="muted">{t('Обменов пока нет.')}</p>
-                    : financial.exchanges.map(item => <div className="financial-history-item" key={item.id}>
-                      <div><b>{t('Обмен VTX')}</b><span>{new Date(item.created_at).toLocaleString()}</span></div>
-                      <div className="financial-history-amount"><b>{Number(item.amount_in).toFixed(6)} {item.from_asset} → {item.amount_out == null ? '—' : Number(item.amount_out).toFixed(6) + ' VTX'}</b><span className={'history-status status-' + item.status}>{t('Статус')}: {t(item.status)}</span></div>
-                    </div>))}
-                </div>
-              </>}
-              <button type="button" className="outline" onClick={loadFinancialData} disabled={financial.loading}>{t('Обновить финансовые данные')}</button>
-            </section>
-            <section className="panel profile-cards">
-              <div className="admin-head"><CreditCard /><h3>{t('Мои юниты')}</h3></div>
-              <p className="muted">{t('Ваши юниты, зарегистрированные в реестре VORTEX UNIT.')}</p>
-              <div className="owned-card-count">{financial.cards.filter(card => card.status !== 'retired').length} <span>{t('карточек')}</span></div>
-              {financial.loading ? <p className="muted">{t('Загрузка юнитов...')}</p> : financial.error ? <p className="muted">{t('Юниты пока не удалось загрузить.')}</p> : financial.cards.filter(card => card.status !== 'retired').length === 0
-                ? <div className="empty-cards"><CreditCard size={30} /><b>{t('Пока нет юнитов')}</b><span>{t('Когда юниты будут выпущены и закреплены за вашим аккаунтом, они появятся здесь.')}</span></div>
-                : <div className="owned-cards-grid">
-                  {financial.cards.filter(card => card.status !== 'retired').map((card, index) => <div className="owned-card" key={card.id}>
-                    <div className="owned-card-top"><span>VORTEX</span><span>№ {String(index + 1).padStart(3, '0')}</span></div>
-                    <div className="owned-card-symbol">V</div>
-                    <div className="owned-card-bottom"><b>{card.serial_number}</b><span>{card.status === 'listed' ? 'На продаже' : card.status === 'reserved' ? 'Зарезервирована' : card.status === 'sold' ? 'Продана' : 'Владелец'}</span></div>
-                  </div>)}
-                </div>}
-              <button type="button" className="outline" onClick={loadFinancialData} disabled={financial.loading}>{t('Обновить юниты')}</button>
-            </section>
-          </>}
-        </div>}
 
         {tab === 'admin' && <div>
           <div className="panel">
@@ -2720,7 +2429,7 @@ function App() {
           <div className="public-copy">
             <div className="pill"><Sparkles size={14} /> VORTEX · COLLECTOR COMMUNITY</div>
             <h1>Твоя коллекция.<br /><span>Твои правила.</span></h1>
-            <p>Находи редкие карточки, публикуй запросы, общайся с коллекционерами и развивай свою коллекцию вместе с VORTEX.</p>
+            <p>Управляй своим аккаунтом, участвуй в игровых активностях и открывай новые возможности VORTEX UNIT.</p>
             <div className="public-cta">
               <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Создать аккаунт</button>
               <button type="button" className="outline" onClick={() => openPublicAuth('login')}>У меня уже есть аккаунт</button>
@@ -2738,26 +2447,6 @@ function App() {
             </div>
             <div className="card-serial"><span>SERIAL NUMBER</span><b>№ 000001</b></div>
             <div className="card-bottom"><b>VORTEX</b><span>COLLECT · CONNECT · TRADE</span></div>
-          </div>
-        </section>
-        <section className="public-discover">
-          <div className="public-discover-grid">
-            <article className="public-discover-card public-discover-collection">
-              <div className="public-discover-icon"><Gem /></div>
-              <span className="public-discover-kicker">01 · КОЛЛЕКЦИЯ</span>
-              <h3>Редкие серии и уникальные номера</h3>
-              <p>Открывайте уровни коллекции VORTEX UNIT, следите за сериями и собирайте собственную историю юнитов.</p>
-              <div className="public-series-tags"><span>LEGENDARY</span><span>ELITE</span><span>SPECIAL</span><span>LIMITED</span></div>
-              <button type="button" className="outline" onClick={() => openPublicAuth('signup')}>Стать коллекционером <ArrowLeftRight size={16} /></button>
-            </article>
-            <article className="public-discover-card public-discover-community">
-              <div className="public-discover-icon"><Users /></div>
-              <span className="public-discover-kicker">02 · СООБЩЕСТВО</span>
-              <h3>Находи нужные карточки и единомышленников</h3>
-              <p>Публикуйте запросы, отвечайте другим участникам и обсуждайте детали напрямую внутри сообщества.</p>
-              <div className="public-community-tags"><span>Ищу карточку</span><span>Общение</span><span>P2P</span></div>
-              <button type="button" className="outline" onClick={() => openPublicAuth('signup')}>Присоединиться <ArrowLeftRight size={16} /></button>
-            </article>
           </div>
         </section>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
