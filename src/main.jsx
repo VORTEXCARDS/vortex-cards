@@ -1006,6 +1006,9 @@ function App() {
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Перед надсиланням коштів завжди перевіряйте доступність напряму, курс, комісію та реквізити. Реальні виплати з’являться після підключення перевіреного платіжного партнера.",
     "Поддержка": "Підтримка",
 
+    "COMMUNITY": "СПІЛЬНОТА",
+    "PERSONAL SPACE": "ОСОБИСТИЙ ПРОСТІР",
+
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1301,6 +1304,9 @@ function App() {
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Before sending funds, always check service availability, the exchange rate, fees, and payment details. Real payouts will become available after a verified payment partner is integrated.",
     "Поддержка": "Support",
 
+    "COMMUNITY": "COMMUNITY",
+    "PERSONAL SPACE": "PERSONAL SPACE",
+
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1594,6 +1600,9 @@ function App() {
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Prüfen Sie vor jeder Überweisung die Verfügbarkeit, den Wechselkurs, die Gebühren und die Zahlungsdaten. Echte Auszahlungen werden nach der Anbindung eines geprüften Zahlungspartners verfügbar sein.",
     "Поддержка": "Support",
 
+    "COMMUNITY": "GEMEINSCHAFT",
+    "PERSONAL SPACE": "PERSÖNLICHER BEREICH",
+
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -1870,6 +1879,9 @@ function App() {
     "Строим платформу, которой можно доверять": "Construisons une plateforme digne de confiance",
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Avant tout envoi de fonds, vérifiez la disponibilité du service, le taux, les frais et les coordonnées de paiement. Les versements réels seront disponibles après l’intégration d’un partenaire de paiement vérifié.",
     "Поддержка": "Assistance",
+
+    "COMMUNITY": "COMMUNAUTÉ",
+    "PERSONAL SPACE": "ESPACE PERSONNEL",
 
   },
 }
@@ -2229,7 +2241,7 @@ function App() {
               <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.")}</p>
               <div className="overview-actions">
                 <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
-                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? '{t("Мой кабинет")}' : '{t("Связаться с нами")}'}</button>
+                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? t('Мой кабинет') : t('Связаться с нами')}</button>
               </div>
               <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
             </div>
@@ -2237,8 +2249,8 @@ function App() {
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
               <div className="overview-core"><div className="overview-core-mark">V</div><b>VORTEX</b><span>UNIT</span></div>
-              <div className="overview-float float-top"><Wallet size={17}/><span>MICRO<br/>EXCHANGE</span></div>
-              <div className="overview-float float-bottom"><Users size={17}/><span>COMMUNITY<br/>FIRST</span></div>
+              <div className="overview-float float-top"><Wallet size={17}/><span>{t('MICRO EXCHANGE')}</span></div>
+              <div className="overview-float float-bottom"><Users size={17}/><span>{t('COMMUNITY FIRST')}</span></div>
             </div>
           </section>
 
@@ -2251,10 +2263,10 @@ function App() {
               <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / {t("MICRO EXCHANGE")}</span><b>{t("Микрообмен")}</b><p>{t("Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.")}</p><span className="overview-feature-link">{t("Подробнее")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-violet" onClick={() => setTab('referrals')}>
-              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / COMMUNITY</span><b>{t("Сообщество")}</b><p>{t("Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.")}</p><span className="overview-feature-link">{t("К сообществу")} <span>↗</span></span>
+              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / {t("COMMUNITY")}</span><b>{t("Сообщество")}</b><p>{t("Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.")}</p><span className="overview-feature-link">{t("К сообществу")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
-              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / PERSONAL SPACE</span><b>{t("Личный кабинет")}</b><p>{t("Ваш профиль, настройки и доступная история активности в одном удобном разделе.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
+              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / {t("PERSONAL SPACE")}</span><b>{t("Личный кабинет")}</b><p>{t("Ваш профиль, настройки и доступная история активности в одном удобном разделе.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
             </button>
           </div>
 
