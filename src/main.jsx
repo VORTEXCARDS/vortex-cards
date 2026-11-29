@@ -91,14 +91,8 @@ function App() {
   const [microSettingsSaving, setMicroSettingsSaving] = useState(false)
 
   const adminTables = [
-    { name: 'market_listings', label: 'Объявления маркетплейса' },
-    { name: 'card_requests', label: 'Журнал объявлений «Ищу карточку»' },
     { name: 'admin_audit_log', label: 'Журнал действий администратора' },
-    { name: 'card_inventory', label: 'Реестр выпущенных юнитов' },
     { name: 'wallet_ledger', label: 'Финансовый журнал' },
-    { name: 'crypto_deposit_requests', label: 'Заявки на пополнение криптовалютой' },
-    { name: 'crypto_withdrawal_requests', label: 'Заявки на вывод криптовалюты' },
-    { name: 'exchange_requests', label: 'Заявки на обмен в VTX' },
     { name: 'micro_exchange_requests', label: 'Заявки Micro Exchange' },
     { name: 'micro_exchange_settings', label: 'Настройки Micro Exchange' }
   ]
@@ -311,7 +305,6 @@ function App() {
     const results = await Promise.all(adminTables.map(async table => {
       try {
         let request = supabase.from(table.name).select('*')
-        if (table.name === 'card_requests') request = request.order('created_at', { ascending: false })
         if (table.name === 'admin_audit_log') {
           request = request.order('created_at', { ascending: false }).range(auditPage * ADMIN_AUDIT_PAGE_SIZE, (auditPage + 1) * ADMIN_AUDIT_PAGE_SIZE - 1)
           const { data, error, count } = await supabase.from(table.name).select('*', { count: 'exact' }).order('created_at', { ascending: false }).range(auditPage * ADMIN_AUDIT_PAGE_SIZE, (auditPage + 1) * ADMIN_AUDIT_PAGE_SIZE - 1)
@@ -2287,20 +2280,6 @@ function App() {
               </>}
             </>}
           </div>}
-          {user && isAdmin && <div className="panel">
-            <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'issue'} onClick={() => setAdminOpenSection(value => value === 'issue' ? '' : 'issue')}>
-              <span>Выпустить юнит пользователю</span><span>{adminOpenSection === 'issue' ? '↑' : '↓'}</span>
-            </button>
-            {adminOpenSection === 'issue' && <>
-            <h3>Выпустить юнит пользователю</h3>
-            <p className="muted">Выберите пользователя в списке выше или вставьте его UUID. Укажите уникальный серийный номер. Выпуск закрепит карточку за аккаунтом.</p>
-            <form className="listing-form" onSubmit={issueCard}>
-              <label>UUID пользователя<input value={issueOwnerId} onChange={e => setIssueOwnerId(e.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required /></label>
-              <label>Серийный номер<input value={issueSerial} onChange={e => setIssueSerial(e.target.value)} placeholder="VTX-000001" required /></label>
-              <button type="submit" className="primary" disabled={adminActionBusy}>{adminActionBusy ? 'Выполняется...' : 'Выпустить юнит'}</button>
-            </form>
-            </>}
-          </div>}
           {user && isAdmin && <div className="panel analytics-panel">
             <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'analytics'} onClick={() => setAdminOpenSection(value => value === 'analytics' ? '' : 'analytics')}>
               <span>Статистика посещаемости</span><span>{adminOpenSection === 'analytics' ? '↑' : '↓'}</span>
@@ -2348,18 +2327,12 @@ function App() {
                               return <td key={column} style={{ padding: '9px', borderBottom: '1px solid #252438', verticalAlign: 'top', maxWidth: '260px', overflowWrap: 'anywhere' }}>{display}</td>
                             })}
                             <td style={{ padding: '9px', borderBottom: '1px solid #252438', whiteSpace: 'nowrap' }}>
-                              {table.name === 'card_inventory' && row.status !== 'sold' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_set_card_retired', { p_card_id: row.id, p_retired: row.status !== 'retired' }, row.status === 'retired' ? 'Юнит восстановлен.' : 'Юнит выведен из обращения.')}>{row.status === 'retired' ? 'Восстановить' : 'Вывести из обращения'}</button>}
-                              {table.name === 'market_listings' && row.status === 'active' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_cancel_listing', { p_listing_id: row.id }, 'Объявление снято с продажи.')}>Снять с продажи</button>}
-                              {table.name === 'card_requests' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => { if (window.confirm('Удалить объявление пользователя? Оно исчезнет из раздела «Ищу карточку», а переписка по нему также будет удалена. Действие необратимо.')) runAdminAction('admin_delete_card_request', { p_request_id: row.id, p_reason: 'Удалено администратором за нарушение правил сайта' }, 'Объявление удалено. Действие записано в журнал администратора.'); }}>Удалить объявление</button>}
-                              {table.name === 'crypto_deposit_requests' && ['pending','detected','confirming'].includes(row.status) && <>
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_deposit', { p_request_id: row.id, p_status: 'confirming', p_note: 'Проверяется подтверждение транзакции в сети. Средства не зачислены.' }, 'Заявка переведена на проверку сети.')}>Проверить</button>
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_deposit', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором после проверки.' }, 'Заявка на пополнение отклонена.')}>Отклонить</button>
                               </>}
-                              {table.name === 'crypto_withdrawal_requests' && ['pending','under_review'].includes(row.status) && <>
                                 {row.status === 'pending' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_withdrawal', { p_request_id: row.id, p_status: 'under_review', p_note: 'Заявка взята на проверку. Выплата не отправлена.' }, 'Заявка взята на проверку; выплата не отправлена.')}>На проверку</button>}
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_withdrawal', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка на вывод отклонена.')}>Отклонить</button>
                               </>}
-                              {table.name === 'exchange_requests' && ['pending','quoted'].includes(row.status) && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_reject_exchange', { p_request_id: row.id, p_note: 'Обмен отклонён администратором.' }, 'Заявка на обмен отклонена.')}>Отклонить</button>}
                               {table.name === 'micro_exchange_requests' && ['pending','reviewing'].includes(row.status) && <>
                                 {row.status === 'pending' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'reviewing', p_note: 'Заявка взята на ручную проверку.' }, 'Заявка Micro Exchange взята на проверку.')}>На проверку</button>}
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка Micro Exchange отклонена.')}>Отклонить</button>
