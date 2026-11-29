@@ -5,6 +5,7 @@ create table if not exists public.community_chat_messages (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   body text not null check (char_length(btrim(body)) between 1 and 1000),
+  is_admin boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -78,3 +79,22 @@ begin
 exception when undefined_object then
   raise notice 'Publication supabase_realtime is not available; enable Realtime for community_chat_messages in Supabase Dashboard.';
 end $$;
+
+
+-- Mark administrator messages server-side; clients cannot impersonate the team badge.
+create or replace function public.community_chat_mark_admin()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  new.is_admin := coalesce(public.is_admin(), false);
+  return new;
+end;
+$$;
+
+drop trigger if exists community_chat_mark_admin_before_insert on public.community_chat_messages;
+create trigger community_chat_mark_admin_before_insert
+before insert on public.community_chat_messages
+for each row execute function public.community_chat_mark_admin();
