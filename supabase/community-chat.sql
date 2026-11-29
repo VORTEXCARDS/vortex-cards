@@ -9,6 +9,8 @@ create table if not exists public.community_chat_messages (
   created_at timestamptz not null default now()
 );
 
+alter table public.community_chat_messages add column if not exists is_admin boolean not null default false;
+
 create index if not exists community_chat_messages_created_idx
   on public.community_chat_messages(created_at desc);
 
