@@ -92,6 +92,15 @@ begin
   ) then
     alter publication supabase_realtime add table public.community_chat_messages;
   end if;
+  if not exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'community_chat_reports'
+  ) then
+    alter publication supabase_realtime add table public.community_chat_reports;
+  end if;
 exception when undefined_object then
   raise notice 'Publication supabase_realtime is not available; enable Realtime for community_chat_messages in Supabase Dashboard.';
 end $$;
