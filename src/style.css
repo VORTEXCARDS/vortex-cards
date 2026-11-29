@@ -1039,3 +1039,42 @@ footer{margin-top:42px}
 .overview-bottom button{flex:0 0 auto;border:1px solid #526078;background:#ffffff08;color:#e8edfa}
 @media(max-width:760px){.overview-hero{grid-template-columns:1fr;min-height:unset;padding:25px 21px}.overview-visual{min-height:190px;margin-top:0}.overview-orbit{width:180px;height:180px}.orbit-b{width:150px;height:150px}.overview-core{width:116px;height:116px;border-radius:27px}.overview-core-mark{width:46px;height:46px;font-size:29px}.float-top{top:5px;right:5%}.float-bottom{bottom:4px;left:5%}.overview-feature-grid{grid-template-columns:1fr}.overview-feature{min-height:unset}.overview-intro{display:block}.overview-intro>p{margin-top:9px}.overview-bottom{align-items:flex-start;flex-wrap:wrap}.overview-bottom>div:nth-child(2){min-width:calc(100% - 65px)}.overview-bottom button{margin-left:63px}}
 @media(min-width:761px) and (max-width:1050px){.overview-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-feature:last-child{grid-column:1/-1}}
+
+
+/* Premium VORTEX UNIT public landing */
+.public-hero-premium{position:relative;overflow:hidden;min-height:560px;gap:20px;background:radial-gradient(ellipse at 78% 48%,#0d5360a8 0,transparent 34%),radial-gradient(ellipse at 14% 8%,#56218c70 0,transparent 38%),linear-gradient(120deg,#111022 0%,#0b1422 58%,#101a2c 100%)}
+.public-hero-premium:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#19d8e708 70%,transparent)}
+.public-hero-premium .public-copy{position:relative;z-index:1;max-width:650px}
+.public-eyebrow,.public-section-kicker{display:flex;align-items:center;gap:10px;color:#83e5e2;font-size:11px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
+.public-eyebrow i{font-style:normal;color:#7e7895}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#45e4bb;box-shadow:0 0 15px #45e4bb}
+.public-hero-premium .public-copy h1{font-size:clamp(40px,6vw,70px);letter-spacing:-2.2px;margin:24px 0 18px}
+.public-hero-premium .public-copy p{font-size:16px;line-height:1.85;max-width:590px;color:#b3b2c5}
+.public-hero-premium .public-cta{margin-top:30px}
+.public-hero-premium .public-cta button{min-height:54px;padding:0 22px}
+.public-trust-line{display:flex;align-items:center;gap:9px;margin-top:24px;color:#9295ad;font-size:12px}
+.public-trust-line svg{color:#5edbd4}
+.public-brand-visual{position:relative;z-index:1;flex:0 0 360px;height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.brand-emblem{position:relative;z-index:2;width:184px;height:184px;display:grid;place-items:center;border:1px solid #7560a0;border-radius:44px;background:linear-gradient(145deg,#262044e8,#102a38e8);box-shadow:0 0 35px #8b5cf633,0 0 85px #18d9df20,inset 0 0 35px #ffffff08;transform:rotate(-7deg)}
+.brand-emblem svg{width:126px;height:126px;filter:drop-shadow(0 0 12px #21daca66)}
+.brand-visual-name{z-index:2;margin-top:22px;font-size:23px;letter-spacing:4px;font-weight:900;color:#f5f2ff}
+.brand-visual-name b{color:#29dce0}
+.brand-visual-caption{z-index:2;margin-top:8px;font-size:9px;letter-spacing:3px;color:#8f8ba9}
+.brand-orbit{position:absolute;width:310px;height:150px;border:1px solid #28d9dc30;border-radius:50%;transform:rotate(-28deg)}
+.brand-orbit-one{box-shadow:0 0 30px #28d9dc0c}
+.brand-orbit-two{width:270px;height:205px;border-color:#9865e933;transform:rotate(48deg)}
+.visual-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:13px 16px;border:1px solid #53617a80;border-radius:13px;background:#101b2bd9;color:#8de7e4;font-size:10px;font-weight:900;letter-spacing:1px;box-shadow:0 12px 35px #0005;backdrop-filter:blur(12px)}
+.visual-chip-top{top:38px;right:-3px}.visual-chip-bottom{bottom:34px;left:-14px;color:#b7a1ff}
+.public-intro{margin:54px 3px 22px}
+.public-intro h2,.public-bottom-cta h2{font-size:clamp(23px,3vw,32px);margin:13px 0 8px;letter-spacing:-.6px}
+.public-intro>p,.public-bottom-cta p{color:var(--muted);font-size:14px;line-height:1.7;margin:0;max-width:680px}
+.public-features-premium{margin-top:20px}
+.public-features-premium article{min-height:205px;padding:25px;background:linear-gradient(145deg,#151a2d,#0d1422);border-color:#34445b;transition:transform .2s ease,border-color .2s ease}
+.public-features-premium article:hover{transform:translateY(-4px);border-color:#527d91}
+.public-features-premium article b{font-size:16px}
+.public-features-premium article span{font-size:13px;line-height:1.75}
+.feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;color:#65e4df;background:linear-gradient(145deg,#153c49,#202044);border:1px solid #36717c}
+.public-bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:34px 0 18px;padding:28px 30px;border:1px solid #514078;border-radius:18px;background:radial-gradient(circle at 90% 0%,#16425380,transparent 40%),linear-gradient(120deg,#171327,#101b2a)}
+.public-bottom-cta .primary{white-space:nowrap;min-height:48px}
+@media(max-width:800px){.public-hero-premium{min-height:0;padding:30px 26px;display:flex;flex-direction:column;align-items:stretch}.public-brand-visual{flex:0 0 auto;width:100%;height:340px;margin:10px auto 0}.brand-emblem{width:150px;height:150px;border-radius:36px}.brand-emblem svg{width:105px;height:105px}.brand-orbit{width:260px;height:125px}.brand-orbit-two{width:230px;height:170px}.visual-chip-top{right:0;top:14px}.visual-chip-bottom{left:0;bottom:8px}.public-bottom-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.public-hero-premium{padding:25px 21px;border-radius:20px}.public-hero-premium .public-copy h1{font-size:39px;letter-spacing:-1.4px}.public-hero-premium .public-copy p{font-size:13px}.public-hero-premium .public-cta{display:grid;grid-template-columns:1fr}.public-hero-premium .public-cta button{width:100%}.public-brand-visual{height:300px}.brand-emblem{width:132px;height:132px}.brand-emblem svg{width:94px;height:94px}.brand-visual-name{font-size:20px}.visual-chip{font-size:8px;padding:10px 12px}.public-intro{margin-top:38px}.public-features-premium{grid-template-columns:1fr}.public-features-premium article{min-height:0}.public-bottom-cta{padding:23px 20px}}
