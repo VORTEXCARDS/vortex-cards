@@ -216,9 +216,9 @@ as $$
 begin
   insert into public.community_chat_moderation_log(action,target_user_id,actor_id,details)
   values (case when tg_op = 'INSERT' then 'announcement_published' else 'announcement_updated' end, null, auth.uid(), left(coalesce(new.title, old.title), 300));
-  return coalesce(new, old);
+  return null;
 end;
-$$;
+$;
 drop trigger if exists community_chat_audit_announcement on public.community_chat_announcements;
 create trigger community_chat_audit_announcement after insert or update on public.community_chat_announcements
 for each row execute function public.community_chat_audit_announcement();
