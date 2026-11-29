@@ -1191,3 +1191,6 @@ footer{margin-top:42px}
 .community-official-message{max-width:100%;width:100%;}
 .community-official-message .community-message-content{flex:1;background:linear-gradient(120deg,#252044,#12313b);border-color:#367b7b;box-shadow:inset 3px 0 0 #35d9ca;}
 .community-official-message .community-message-content>p strong{color:#75e9df;display:block;margin-bottom:3px;}
+
+/* Hide the native resize grip on the admin announcement editor. */
+.community-admin-announcement textarea{resize:none;}
