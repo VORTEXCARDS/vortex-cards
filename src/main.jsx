@@ -340,6 +340,10 @@ function App() {
     if (tab === 'market') loadMarketplace(listingPage)
   }, [tab])
 
+  useEffect(() => {
+    if (tab === 'profile' && user) loadFinancialData()
+  }, [tab, user?.id])
+
   async function checkAdmin(currentUser) {
     if (!currentUser) {
       setIsAdmin(false)
@@ -2194,6 +2198,65 @@ function App() {
               <div className="panel micro-safety"><Shield size={22}/><b>Прозрачные условия</b><p>До запуска реального обмена мы подключим платёжного партнёра, проверку операций и понятные правила возврата. Не отправляйте средства на адреса, полученные вне официального интерфейса.</p></div>
             </aside>
           </div>
+        </section>}
+
+        {tab === 'profile' && <section className="account-page">
+          <div className="account-hero">
+            <div className="account-identity">
+              <div className="account-avatar">{user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар профиля" /> : <span>{(user?.user_metadata?.username || user?.email || 'U').slice(0,1).toUpperCase()}</span>}</div>
+              <div className="account-identity-copy">
+                <span className="account-kicker">VORTEX UNIT · ЛИЧНЫЙ КАБИНЕТ</span>
+                <h2>{user?.user_metadata?.username || 'Участник VORTEX'}</h2>
+                <p>{user?.email}</p>
+                <span className="account-status"><i /> Аккаунт активен</span>
+              </div>
+            </div>
+            <div className="account-hero-actions">
+              <button type="button" className="outline" onClick={loadFinancialData} disabled={financial.loading}><History size={16}/>{financial.loading ? 'Обновляем...' : 'Обновить данные'}</button>
+              <button type="button" className="primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={16}/>Микрообмен</button>
+            </div>
+          </div>
+
+          <div className="account-stat-grid">
+            <div className="account-stat"><span className="account-stat-icon"><Wallet size={18}/></span><small>Записей в финансовом журнале</small><b>{financial.ledger.length}</b><em>Операции аккаунта</em></div>
+            <div className="account-stat"><span className="account-stat-icon purple"><Gem size={18}/></span><small>Юниты в коллекции</small><b>{financial.cards.length}</b><em>Доступные записи коллекции</em></div>
+            <div className="account-stat"><span className="account-stat-icon green"><Download size={18}/></span><small>Заявки на пополнение</small><b>{financial.deposits.length}</b><em>История запросов</em></div>
+            <div className="account-stat"><span className="account-stat-icon amber"><ArrowLeftRight size={18}/></span><small>Заявки на вывод и обмен</small><b>{financial.withdrawals.length + financial.exchanges.length}</b><em>История запросов</em></div>
+          </div>
+
+          <div className="account-content-grid">
+            <section className="panel account-details">
+              <div className="account-section-heading"><div><span className="eyebrow">ACCOUNT</span><h3>Данные аккаунта</h3></div><UserRound size={20}/></div>
+              <div className="account-detail-row"><span>Имя пользователя</span><b>{user?.user_metadata?.username || 'Не указано'}</b></div>
+              <div className="account-detail-row"><span>Электронная почта</span><b>{user?.email || '—'}</b></div>
+              <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(language === 'ru' ? 'ru-RU' : language === 'uk' ? 'uk-UA' : 'en-GB') : '—'}</b></div>
+              <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
+              <button type="button" className="outline account-logout" onClick={logout} disabled={busy}>Выйти из аккаунта</button>
+            </section>
+
+            <section className="panel account-activity">
+              <div className="account-section-heading"><div><span className="eyebrow">ACTIVITY</span><h3>История операций</h3></div><History size={20}/></div>
+              <div className="account-history-tabs">
+                {[
+                  ['ledger','Журнал'],['deposits','Пополнения'],['withdrawals','Выводы'],['exchanges','Обмены']
+                ].map(([key,label]) => <button type="button" key={key} className={historyTab === key ? 'active' : ''} onClick={() => setHistoryTab(key)}>{label}</button>)}
+              </div>
+              {financial.loading ? <div className="account-empty"><span className="account-loader" />Загружаем историю операций...</div>
+                : financial.error ? <div className="account-error">{financial.error}<button type="button" onClick={loadFinancialData}>Повторить</button></div>
+                : <div className="account-history-list">
+                  {historyTab === 'ledger' && (financial.ledger.length ? financial.ledger.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><Wallet size={16}/></span><div className="account-history-copy"><b>{item.description || item.entry_type || 'Операция'}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.asset_code || '—'}</small></div><strong className={Number(item.amount) >= 0 ? 'positive' : 'negative'}>{Number(item.amount) > 0 ? '+' : ''}{item.amount} {item.asset_code || ''}</strong></div>) : <div className="account-empty">Финансовых операций пока нет.</div>)}
+                  {historyTab === 'deposits' && (financial.deposits.length ? financial.deposits.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><Download size={16}/></span><div className="account-history-copy"><b>Пополнение · {item.asset_code}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.network || 'Сеть не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на пополнение пока нет.</div>)}
+                  {historyTab === 'withdrawals' && (financial.withdrawals.length ? financial.withdrawals.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><ArrowLeftRight size={16}/></span><div className="account-history-copy"><b>Вывод · {item.asset_code}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.network || 'Сеть не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на вывод пока нет.</div>)}
+                  {historyTab === 'exchanges' && (financial.exchanges.length ? financial.exchanges.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><ArrowLeftRight size={16}/></span><div className="account-history-copy"><b>{item.from_asset} → {item.to_asset}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на обмен пока нет.</div>)}
+                </div>}
+            </section>
+          </div>
+
+          <section className="panel account-collection">
+            <div className="account-section-heading"><div><span className="eyebrow">MY COLLECTION</span><h3>Мои юниты</h3><p>Коллекционные единицы, закреплённые за вашим аккаунтом</p></div><Layers size={21}/></div>
+            {financial.loading ? <div className="account-empty">Загружаем коллекцию...</div> : financial.cards.length ? <div className="account-unit-grid">{financial.cards.map(card => <div className="account-unit" key={card.id}><span className="account-unit-mark"><Gem size={20}/></span><div><small>VORTEX UNIT</small><b>№ {card.serial_number || '—'}</b></div><span className="account-unit-status">{card.status || 'В коллекции'}</span></div>)}</div> : <div className="account-collection-empty"><Gem size={25}/><b>Коллекция пока пуста</b><span>Когда на аккаунт будут выпущены юниты, они появятся здесь.</span></div>}
+          </section>
+          <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
         </section>}
 
         {tab === 'support' && <SupportCenter userEmail={user?.email} language={language} />}
