@@ -3307,8 +3307,15 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     </section>}
     <div className="community-chat-panel">
       <div className="community-chat-messages" aria-live="polite">
+        {!loading && announcements.map(item => <article className="community-message community-official-message" key={`announcement-${item.id}`}>
+          <div className="community-message-avatar">V</div>
+          <div className="community-message-content">
+            <div className="community-message-meta"><b>VORTEX UNIT</b><span className="community-admin-badge">{w.admin}</span><span className="community-pinned-badge"><Pin size={10}/>{w.pinned}</span><time>{formatTime(item.created_at)}</time></div>
+            <p><strong>{item.title}</strong><br/>{item.body}</p>
+          </div>
+        </article>)}
         {loading ? <p className="community-chat-empty">{w.loading}</p>
-          : messages.length === 0 ? <p className="community-chat-empty">{w.empty}</p>
+          : messages.length === 0 && announcements.length === 0 ? <p className="community-chat-empty">{w.empty}</p>
           : messages.map(message => {
             const profile = profiles[message.user_id] || {}
             const own = message.user_id === user.id
