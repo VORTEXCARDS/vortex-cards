@@ -838,3 +838,47 @@ footer{margin-top:42px}
  .admin-stats-grid .stat b{font-size:17px}
  .panel table{font-size:10px}
 }
+
+
+/* VORTEX UNIT · Micro Exchange */
+.micro-exchange{display:grid;gap:17px}
+.micro-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3vw,34px);min-height:205px;border:1px solid #3b4e70;border-radius:20px;background:radial-gradient(circle at 82% 45%,#124b5d88,transparent 34%),radial-gradient(circle at 10% 0%,#542a7a66,transparent 43%),linear-gradient(115deg,#17142c,#101d2d);box-shadow:0 18px 48px #0004}
+.micro-hero h2{font-size:clamp(29px,4vw,40px);line-height:1.12;letter-spacing:-1.1px;margin:13px 0 8px}
+.micro-hero h2 span{color:var(--cyan)}
+.micro-hero p{max-width:570px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.micro-minimum{flex:0 0 190px;padding:20px;border:1px solid #3b7889;border-radius:16px;background:linear-gradient(145deg,#102d3b,#17172b);display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 28px #0003}
+.micro-minimum span,.micro-minimum small{font-size:9px;color:#a8b6c9;letter-spacing:1px}
+.micro-minimum b{font-size:43px;line-height:1.1;color:#4ce1ec}
+.micro-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px;align-items:start}
+.micro-form{display:grid;gap:14px}
+.micro-form-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid #29384f}
+.micro-form-heading h3{font-size:20px;margin:5px 0 0}
+.micro-step{font-size:9px;letter-spacing:1px;color:var(--cyan);border:1px solid #2c6675;border-radius:20px;padding:7px 10px}
+.micro-form label{display:grid;gap:7px;font-size:11px;color:#c7c9d9;font-weight:700}
+.micro-form label select,.micro-form input{width:100%;min-height:44px;padding:11px 12px;background:#0a1220;border:1px solid #34435c;border-radius:10px;color:#f4f2ff;outline:none}
+.micro-form label select:focus,.micro-form input:focus{border-color:#26cbdc;box-shadow:0 0 0 3px #26cbdc18}
+.micro-form label small{font-size:10px;color:var(--muted);font-weight:400;line-height:1.5}
+.micro-amount-input{position:relative;display:flex;align-items:center}
+.micro-amount-input>span{position:absolute;left:13px;color:var(--cyan);font-size:17px;font-weight:800}
+.micro-amount-input input{padding-left:31px;padding-right:55px;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.micro-amount-input>b{position:absolute;right:13px;color:#a6a3bb;font-size:10px}
+.micro-divider{display:flex;align-items:center;gap:10px;color:#6e829b;font-size:9px;letter-spacing:1.3px}
+.micro-divider:after{content:"";height:1px;background:#2b3850;flex:1}
+.micro-estimate{display:grid;gap:10px;padding:14px;border:1px solid #2b4c60;border-radius:12px;background:linear-gradient(110deg,#102332,#11192a)}
+.micro-estimate>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.micro-estimate span{font-size:10px;color:var(--muted)}
+.micro-estimate b{font-size:10px;text-align:right;color:#cde5e9}
+.micro-disclaimer{font-size:10px;line-height:1.6;color:#a5a1b7;margin:0}
+.micro-side{display:grid;gap:14px}
+.micro-steps h3{font-size:16px;margin:0 0 18px}
+.micro-step-row{display:flex;gap:12px;align-items:flex-start;margin:15px 0}
+.micro-step-row i{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border:1px solid #39758a;border-radius:9px;background:#102c3b;color:#52e2ed;font-style:normal;font-size:12px;font-weight:800}
+.micro-step-row div{display:grid;gap:4px}
+.micro-step-row b{font-size:12px}
+.micro-step-row span{font-size:10px;line-height:1.55;color:var(--muted)}
+.micro-safety{display:grid;gap:9px;border-color:#34566b;background:linear-gradient(145deg,#112b37,#111827)}
+.micro-safety>svg{color:var(--cyan)}
+.micro-safety>b{font-size:13px}
+.micro-safety p{font-size:10px;line-height:1.65;color:var(--muted);margin:0}
+@media(max-width:850px){.micro-layout{grid-template-columns:1fr}.micro-side{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.micro-hero{align-items:flex-start;flex-direction:column;padding:20px;border-radius:16px}.micro-minimum{width:100%;flex-basis:auto;padding:14px}.micro-minimum b{font-size:34px}.micro-side{grid-template-columns:1fr}.micro-form{padding:16px}.micro-estimate>div{flex-direction:column;gap:4px}.micro-estimate b{text-align:left}}
