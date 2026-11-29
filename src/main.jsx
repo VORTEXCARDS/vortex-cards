@@ -1085,6 +1085,7 @@ function App() {
     "MICRO EXCHANGE": "МІКРООБМІН",
     "COMMUNITY FIRST": "СПІЛЬНОТА ПОНАД УСЕ",
     "VORTEX UNIT · PLATFORM": "VORTEX UNIT · ПЛАТФОРМА",
+    "Общий чат": "Загальний чат",
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1458,6 +1459,7 @@ function App() {
     "MICRO EXCHANGE": "MICRO EXCHANGE",
     "COMMUNITY FIRST": "COMMUNITY FIRST",
     "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATFORM",
+    "Общий чат": "Community chat",
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1829,6 +1831,7 @@ function App() {
     "MICRO EXCHANGE": "MIKROTAUSCH",
     "COMMUNITY FIRST": "GEMEINSCHAFT ZUERST",
     "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATTFORM",
+    "Общий чат": "Community-Chat",
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2184,6 +2187,7 @@ function App() {
     "MICRO EXCHANGE": "MICRO-ÉCHANGE",
     "COMMUNITY FIRST": "LA COMMUNAUTÉ D’ABORD",
     "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATEFORME",
+    "Общий чат": "Chat communautaire",
   },
 }
 
@@ -3063,7 +3067,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     if (!user?.id) { setLoading(false); return }
     const { data, error: queryError } = await supabaseClient
       .from('community_chat_messages')
-      .select('id, user_id, body, created_at')
+      .select('id, user_id, body, is_admin, created_at')
       .order('created_at', { ascending: false })
       .limit(100)
     if (queryError) {
@@ -3156,7 +3160,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
           : messages.map(message => {
             const profile = profiles[message.user_id] || {}
             const own = message.user_id === user.id
-            const adminMessage = message.user_id === '00000000-0000-0000-0000-000000000000'
+            const adminMessage = message.is_admin === true
             const name = profile.username || (own ? user.user_metadata?.username : '') || w.member
             return <article className={`community-message ${own ? 'own' : ''}`} key={message.id}>
               <div className="community-message-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt=""/> : (name?.[0] || 'V').toUpperCase()}</div>
