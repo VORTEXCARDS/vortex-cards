@@ -1172,3 +1172,18 @@ footer{margin-top:42px}
 .community-pinned-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 6px;border:1px solid #6e5798;border-radius:20px;color:#d7b8ff;font-size:8px;letter-spacing:.2px}
 .community-message-actions button:disabled,.community-admin-reports button:disabled{opacity:.5;cursor:wait}
 @media(max-width:600px){.community-admin-tools{padding:12px}.community-admin-tools-head{align-items:flex-start;flex-direction:column}.community-admin-reports article{align-items:flex-start;flex-direction:column}}
+
+.community-announcements,.community-admin-tools{margin:16px 0;padding:18px;border:1px solid rgba(120,150,190,.24);border-radius:18px;background:var(--panel,rgba(20,30,48,.72))}
+.community-announcements h3{margin:0 0 12px;font-size:16px}
+.community-announcements article,.community-admin-reports article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(120,150,190,.18)}
+.community-announcements article p{margin:6px 0;white-space:pre-wrap}
+.community-announcements small,.community-admin-reports small{display:block;opacity:.65;margin-top:4px;overflow-wrap:anywhere}
+.community-admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.community-admin-tabs button{border:1px solid rgba(120,150,190,.3);border-radius:10px;padding:9px 12px;background:transparent;color:inherit;cursor:pointer}
+.community-admin-tabs button:focus,.community-admin-tabs button:hover{border-color:var(--accent,#6ea8ff);background:rgba(100,150,220,.12)}
+.community-admin-announcement{display:grid;gap:10px;margin-top:12px}
+.community-admin-announcement input,.community-admin-announcement textarea{width:100%;box-sizing:border-box;border:1px solid rgba(120,150,190,.3);border-radius:10px;padding:12px;background:transparent;color:inherit;font:inherit}
+.community-admin-announcement textarea{resize:vertical}
+.community-admin-announcement button{justify-self:start}
+.community-message-actions{display:flex;flex-wrap:wrap;gap:6px}
+.community-message-actions button{font-size:12px}
