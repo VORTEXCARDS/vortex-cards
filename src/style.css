@@ -986,3 +986,5 @@ footer{margin-top:42px}
 .profile-delete-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:4px}
 .profile-delete-actions button{min-height:40px}
 @media(max-width:520px){.profile-account-info{padding:13px}.profile-delete-actions{flex-direction:column-reverse}.profile-delete-actions button{width:100%}}
+
+.account-content-grid{grid-template-columns:minmax(0,1fr)}
