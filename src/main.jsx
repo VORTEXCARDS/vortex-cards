@@ -2326,13 +2326,7 @@ function App() {
                               return <td key={column} style={{ padding: '9px', borderBottom: '1px solid #252438', verticalAlign: 'top', maxWidth: '260px', overflowWrap: 'anywhere' }}>{display}</td>
                             })}
                             <td style={{ padding: '9px', borderBottom: '1px solid #252438', whiteSpace: 'nowrap' }}>
-                                <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_deposit', { p_request_id: row.id, p_status: 'confirming', p_note: 'Проверяется подтверждение транзакции в сети. Средства не зачислены.' }, 'Заявка переведена на проверку сети.')}>Проверить</button>
-                                <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_deposit', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором после проверки.' }, 'Заявка на пополнение отклонена.')}>Отклонить</button>
-                              </>}
-                                {row.status === 'pending' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_withdrawal', { p_request_id: row.id, p_status: 'under_review', p_note: 'Заявка взята на проверку. Выплата не отправлена.' }, 'Заявка взята на проверку; выплата не отправлена.')}>На проверку</button>}
-                                <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_withdrawal', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка на вывод отклонена.')}>Отклонить</button>
-                              </>}
-                              {table.name === 'micro_exchange_requests' && ['pending','reviewing'].includes(row.status) && <>
+                              {table.name === 'micro_exchange_requests' && ['pending', 'reviewing'].includes(row.status) && <>
                                 {row.status === 'pending' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'reviewing', p_note: 'Заявка взята на ручную проверку.' }, 'Заявка Micro Exchange взята на проверку.')}>На проверку</button>}
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка Micro Exchange отклонена.')}>Отклонить</button>
                               </>}
@@ -2342,7 +2336,6 @@ function App() {
                       </table>
                     </div>
                   </>)}
-              )}
             </div>
           })}
           {user && isAdmin && adminDataLoading && adminData.length === 0 && <p className="muted">Загружаем таблицы базы данных...</p>}
