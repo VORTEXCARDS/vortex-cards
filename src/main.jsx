@@ -3191,8 +3191,12 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     const { error: insertError } = await supabaseClient
       .from('community_chat_messages')
       .insert({ user_id: user.id, body })
-    if (insertError) setError(insertError.message || w.failed)
-    else setDraft('')
+    if (insertError) {
+      setError(insertError.message || w.failed)
+    } else {
+      setDraft('')
+      await loadMessages()
+    }
     setSending(false)
   }
 
