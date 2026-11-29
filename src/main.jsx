@@ -2289,8 +2289,8 @@ function App() {
                 <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
               </section>
               <div className="profile-account-actions">
-                <button type="button" className="outline full" onClick={() => { setProfileSettingsOpen(false); logout() }} disabled={busy}><LogOut size={16}/>Выйти из аккаунта</button>
-                <button type="button" className="profile-delete-button full" onClick={() => { setDeletePhrase(''); setDeleteDialogOpen(true) }} disabled={deleteBusy}><Trash2 size={16}/>Удалить аккаунт</button>
+                <button type="button" className="outline full" onClick={() => { setProfileSettingsOpen(false); logout() }} disabled={busy}><ArrowLeftRight size={16}/>Выйти из аккаунта</button>
+                <button type="button" className="profile-delete-button full" onClick={() => { setDeletePhrase(''); setDeleteDialogOpen(true) }} disabled={deleteBusy}><X size={16}/>Удалить аккаунт</button>
               </div>
               {deleteDialogOpen && <div className="profile-delete-confirm">
                 <h4>Удалить аккаунт навсегда?</h4>
