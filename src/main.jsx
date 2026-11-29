@@ -1067,6 +1067,19 @@ function App() {
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Інформація відображається із записів вашого облікового запису. Розділи реальних виплат і мікрообміну стануть доступними після підключення платіжного партнера.",
     "ЛИЧНИЙ КАБІНЕТ": "ОСОБИСТИЙ КАБІНЕТ",
     "ЛИЧНЫЙ КАБИНЕТ": "ОСОБИСТИЙ КАБІНЕТ",
+    "Небольшие суммы.": "Невеликі суми.",
+    "Большие возможности.": "Великі можливості.",
+    "Платформа для тех, кто ценит каждую выплату. Следите за операциями, управляйте своим аккаунтом и становитесь частью сообщества VORTEX UNIT.": "Платформа для тих, хто цінує кожну виплату. Стежте за операціями, керуйте обліковим записом і ставайте частиною спільноти VORTEX UNIT.",
+    "Начать сейчас": "Почати зараз",
+    "Уже есть аккаунт": "Вже маєте обліковий запис",
+    "Прозрачные условия. Контроль над аккаунтом. Поддержка.": "Прозорі умови. Контроль облікового запису. Підтримка.",
+    "Всё необходимое — в одном пространстве": "Усе необхідне — в одному просторі",
+    "Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.": "Зрозумілі інструменти, особистий кабінет і зв’язок зі спільнотою — без зайвої складності.",
+    "Прозрачность": "Прозорість",
+    "Следите за статусами заявок и историей действий в личном кабинете.": "Стежте за статусами заявок та історією дій в особистому кабінеті.",
+    "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Розвивайтеся разом з учасниками та отримуйте актуальну інформацію про платформу.",
+    "Ваш следующий шаг начинается здесь": "Ваш наступний крок починається тут",
+    "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Створіть обліковий запис і познайомтеся з можливостями платформи.",
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1422,6 +1435,19 @@ function App() {
     "Готово": "Done",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Information is displayed from your account records. Real payout and micro-exchange sections will become available after a payment partner is connected.",
     "ЛИЧНЫЙ КАБИНЕТ": "PERSONAL ACCOUNT",
+    "Небольшие суммы.": "Small amounts.",
+    "Большие возможности.": "Bigger possibilities.",
+    "Платформа для тех, кто ценит каждую выплату. Следите за операциями, управляйте своим аккаунтом и становитесь частью сообщества VORTEX UNIT.": "A platform for people who value every payout. Track activity, manage your account, and become part of the VORTEX UNIT community.",
+    "Начать сейчас": "Get started",
+    "Уже есть аккаунт": "I already have an account",
+    "Прозрачные условия. Контроль над аккаунтом. Поддержка.": "Clear terms. Account control. Support.",
+    "Всё необходимое — в одном пространстве": "Everything you need in one place",
+    "Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.": "Straightforward tools, a personal account, and a connected community — without unnecessary complexity.",
+    "Прозрачность": "Transparency",
+    "Следите за статусами заявок и историей действий в личном кабинете.": "Track request statuses and your activity history in your personal account.",
+    "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Grow with other members and stay up to date with the platform.",
+    "Ваш следующий шаг начинается здесь": "Your next step starts here",
+    "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Create an account and explore the platform.",
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1775,6 +1801,19 @@ function App() {
     "Готово": "Fertig",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Die Informationen stammen aus den Einträgen Ihres Kontos. Echte Auszahlungen und der Mikrotausch werden nach Anbindung eines Zahlungspartners verfügbar.",
     "ЛИЧНЫЙ КАБИНЕТ": "PERSÖNLICHER BEREICH",
+    "Небольшие суммы.": "Kleine Beträge.",
+    "Большие возможности.": "Große Möglichkeiten.",
+    "Платформа для тех, кто ценит каждую выплату. Следите за операциями, управляйте своим аккаунтом и становитесь частью сообщества VORTEX UNIT.": "Eine Plattform für alle, die jede Auszahlung schätzen. Behalten Sie Aktivitäten im Blick, verwalten Sie Ihr Konto und werden Sie Teil der VORTEX-UNIT-Community.",
+    "Начать сейчас": "Jetzt starten",
+    "Уже есть аккаунт": "Ich habe bereits ein Konto",
+    "Прозрачные условия. Контроль над аккаунтом. Поддержка.": "Klare Bedingungen. Kontokontrolle. Unterstützung.",
+    "Всё необходимое — в одном пространстве": "Alles Wichtige an einem Ort",
+    "Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.": "Übersichtliche Werkzeuge, persönlicher Bereich und eine verbundene Community – ohne unnötige Komplexität.",
+    "Прозрачность": "Transparenz",
+    "Следите за статусами заявок и историей действий в личном кабинете.": "Verfolgen Sie Anfragestatus und Aktivitätsverlauf in Ihrem persönlichen Bereich.",
+    "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Entwickeln Sie sich gemeinsam mit anderen Mitgliedern und bleiben Sie informiert.",
+    "Ваш следующий шаг начинается здесь": "Ihr nächster Schritt beginnt hier",
+    "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Erstellen Sie ein Konto und entdecken Sie die Plattform.",
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2112,6 +2151,19 @@ function App() {
     "Готово": "Terminé",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Les informations proviennent des enregistrements de votre compte. Les paiements réels et le micro-échange seront disponibles après l’intégration d’un partenaire de paiement.",
     "ЛИЧНЫЙ КАБИНЕТ": "ESPACE PERSONNEL",
+    "Небольшие суммы.": "De petits montants.",
+    "Большие возможности.": "De grandes possibilités.",
+    "Платформа для тех, кто ценит каждую выплату. Следите за операциями, управляйте своим аккаунтом и становитесь частью сообщества VORTEX UNIT.": "Une plateforme pour celles et ceux qui accordent de l’importance à chaque versement. Suivez vos opérations, gérez votre compte et rejoignez la communauté VORTEX UNIT.",
+    "Начать сейчас": "Commencer",
+    "Уже есть аккаунт": "J’ai déjà un compte",
+    "Прозрачные условия. Контроль над аккаунтом. Поддержка.": "Des conditions claires. Le contrôle de votre compte. Une assistance.",
+    "Всё необходимое — в одном пространстве": "Tout le nécessaire au même endroit",
+    "Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.": "Des outils simples, un espace personnel et une communauté connectée, sans complexité inutile.",
+    "Прозрачность": "Transparence",
+    "Следите за статусами заявок и историей действий в личном кабинете.": "Suivez le statut de vos demandes et votre historique dans votre espace personnel.",
+    "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Évoluez avec les membres et restez informé des actualités de la plateforme.",
+    "Ваш следующий шаг начинается здесь": "Votre prochaine étape commence ici",
+    "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Créez un compte et découvrez les possibilités de la plateforme.",
   },
 }
 
@@ -2869,29 +2921,40 @@ function App() {
             </div>
           </>}
         </section> : <>
-        <section className="public-hero">
+        <section className="public-hero public-hero-premium">
           <div className="public-copy">
-            <div className="pill"><Sparkles size={14} /> VORTEX · COLLECTOR COMMUNITY</div>
-            <h1>Твоя коллекция.<br /><span>Твои правила.</span></h1>
-            <p>Управляй своим аккаунтом, участвуй в игровых активностях и открывай новые возможности VORTEX UNIT.</p>
+            <div className="public-eyebrow"><span className="live-dot" /> VORTEX UNIT <i>·</i> DIGITAL PLATFORM</div>
+            <h1>Небольшие суммы.<br /><span>Большие возможности.</span></h1>
+            <p>Платформа для тех, кто ценит каждую выплату. Следите за операциями, управляйте своим аккаунтом и становитесь частью сообщества VORTEX UNIT.</p>
             <div className="public-cta">
-              <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Создать аккаунт</button>
-              <button type="button" className="outline" onClick={() => openPublicAuth('login')}>У меня уже есть аккаунт</button>
+              <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><Sparkles size={17} /> Начать сейчас</button>
+              <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Уже есть аккаунт</button>
             </div>
+            <div className="public-trust-line"><Shield size={16} /> Прозрачные условия. Контроль над аккаунтом. Поддержка.</div>
           </div>
-          <div className="hero-card public-card">
-            <div className="card-top"><span>VORTEX</span><span>COLLECTOR COMMUNITY</span></div>
-            <div className="card-geometry" aria-hidden="true">
-              <svg viewBox="0 0 64 64" focusable="false">
-                <path d="M32 4 54 17v30L32 60 10 47V17L32 4Z" />
-                <path d="M32 4v27m22-14L32 31 10 17m44 30L32 31 10 47m22-16v29" />
-                <path d="m20 23 12-7 12 7v18l-12 7-12-7V23Z" />
-                <path d="m20 23 12 8 12-8M32 31v17" />
-              </svg>
-            </div>
-            <div className="card-serial"><span>SERIAL NUMBER</span><b>№ 000001</b></div>
-            <div className="card-bottom"><b>VORTEX</b><span>COLLECT · CONNECT · TRADE</span></div>
+          <div className="public-brand-visual" aria-label="VORTEX UNIT">
+            <div className="brand-orbit brand-orbit-one" />
+            <div className="brand-orbit brand-orbit-two" />
+            <div className="brand-emblem"><svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#9a67ff" strokeWidth="22"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
+            <div className="brand-visual-name">VORTEX <b>UNIT</b></div>
+            <div className="brand-visual-caption">MOVE SMALL. THINK BIG.</div>
+            <div className="visual-chip visual-chip-top"><Wallet size={17}/> MICRO EXCHANGE</div>
+            <div className="visual-chip visual-chip-bottom"><Users size={17}/> COMMUNITY FIRST</div>
           </div>
+        </section>
+        <section className="public-intro">
+          <div className="public-section-kicker">VORTEX UNIT · PLATFORM</div>
+          <h2>Всё необходимое — в одном пространстве</h2>
+          <p>Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.</p>
+        </section>
+        <section className="public-features public-features-premium">
+          <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>Микрообмен</b><span>Направление для небольших сумм. Реальные операции станут доступны после подключения платёжного партнёра.</span></article>
+          <article><div className="feature-icon"><Shield size={22}/></div><b>Прозрачность</b><span>Следите за статусами заявок и историей действий в личном кабинете.</span></article>
+          <article><div className="feature-icon"><Users size={22}/></div><b>Сообщество</b><span>Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.</span></article>
+        </section>
+        <section className="public-bottom-cta">
+          <div><span className="public-section-kicker">VORTEX UNIT</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
+          <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Создать аккаунт <span>→</span></button>
         </section>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
