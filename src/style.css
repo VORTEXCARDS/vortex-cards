@@ -1128,3 +1128,29 @@ footer{margin-top:42px}
  .community-chat-composer .primary{min-width:46px;padding:10px;font-size:0}
  .community-chat-composer .primary svg{width:18px;height:18px}
 }
+
+
+/* Community is a first-class destination throughout VORTEX UNIT */
+.community-top-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 13px;border:1px solid #3a4260;border-radius:11px;background:linear-gradient(110deg,#21183b,#102e3b);color:#d9e9f2;font-size:12px;font-weight:700;white-space:nowrap}
+.community-top-link svg{color:#67e2dd}
+.community-top-link.active{border-color:#4d8b91;box-shadow:0 0 18px #31d8d522}
+.community-top-link>b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#8b4de0;color:#fff;font-size:10px}
+.overview-community-hub{width:100%;display:flex;align-items:center;gap:18px;text-align:left;padding:22px;margin:0 0 34px;border:1px solid #3a4663;border-radius:20px;background:radial-gradient(circle at 92% 50%,#163d4c 0,transparent 44%),linear-gradient(110deg,#19152f,#102031);color:inherit;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.overview-community-hub:hover{transform:translateY(-2px);border-color:#5a7e9a;box-shadow:0 12px 34px #070a173d}
+.overview-community-symbol{position:relative;display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#37205d,#10414b);border:1px solid #4e7e90;color:#6be4dc;box-shadow:0 0 24px #26d9d522}
+.overview-community-symbol i{position:absolute;width:9px;height:9px;right:5px;top:5px;border-radius:50%;background:#50e2ad;border:2px solid #172238}
+.overview-community-copy{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.overview-community-copy small{font-size:9px;letter-spacing:1.5px;color:#7adbd8;font-weight:800}
+.overview-community-copy>b{font-size:18px;color:#f0f1fa}
+.overview-community-copy>span{font-size:12px;line-height:1.6;color:#a8b2c6}
+.overview-community-copy>strong{font-size:11px;color:#70e1d8;margin-top:3px}
+.overview-community-count{max-width:160px;font-size:10px;line-height:1.5;letter-spacing:.6px;text-transform:uppercase;color:#9c9abf;text-align:right}
+@media(max-width:700px){
+ .community-top-link{min-height:34px;padding:0 9px;gap:5px;font-size:10px}
+ .community-top-link span{display:none}
+ .overview-community-hub{gap:12px;padding:15px;margin-bottom:25px;border-radius:16px}
+ .overview-community-symbol{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+ .overview-community-copy>b{font-size:15px}
+ .overview-community-copy>span{font-size:11px}
+ .overview-community-count{display:none}
+}
