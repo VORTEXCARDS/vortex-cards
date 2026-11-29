@@ -745,3 +745,96 @@ body{
 .admin-user-toolbar{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin-top:12px;width:100%}
 .admin-user-toolbar button{min-height:44px;min-width:150px;flex:1 1 180px;white-space:normal;line-height:1.3;padding:11px 16px}
 @media(max-width:600px){.admin-user-toolbar{display:grid;grid-template-columns:1fr;gap:10px}.admin-user-toolbar button{width:100%;min-width:0;flex:none}}
+
+
+/* VORTEX UNIT · unified fintech dashboards */
+.main{max-width:1240px;padding:30px clamp(18px,3vw,42px) 28px}
+.page-head{padding:4px 0 20px;border-bottom:1px solid #252c43;margin-bottom:24px}
+.page-head h1{font-size:clamp(25px,3vw,32px);letter-spacing:-.8px}
+.page-head .eyebrow{color:#65dce9}
+.avatar{width:44px;height:44px;border:1px solid #4b6b88;box-shadow:0 0 0 4px #19dcf20b}
+.sidebar{background:linear-gradient(180deg,#0c1020,#0a0e19);border-right:1px solid #26314a}
+.nav-item{min-height:44px;border:1px solid transparent;transition:background .18s,border-color .18s,transform .18s}
+.nav-item:hover{background:#172034;border-color:#263d57;transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(105deg,#30204e,#123142);border-color:#3a7183;box-shadow:inset 3px 0 #21dce8,0 8px 22px #0003}
+.hero{min-height:260px;padding:clamp(22px,3vw,34px);border-radius:22px;position:relative}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 55%,#20dbe50b)}
+.hero-copy{position:relative;z-index:1}
+.hero h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.4px}
+.hero p{max-width:520px;font-size:13px}
+.hero-card{margin-right:14px}
+.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quick{min-height:82px;padding:17px;border-radius:15px;transition:transform .18s,border-color .18s,background .18s}
+.quick:hover{transform:translateY(-2px);border-color:#456b83;background:linear-gradient(145deg,#182039,#102333)}
+.quick-icon{width:42px;height:42px;border:1px solid #3c5270}
+.quick b{font-size:13px}
+.quick span{font-size:11px;line-height:1.45}
+.panel,.balance-panel{border-radius:17px;border-color:#2b3852;background:linear-gradient(145deg,#141a2c,#0e1725);box-shadow:0 12px 30px #0002,inset 0 1px #ffffff09}
+.panel{padding:clamp(16px,2.2vw,24px)}
+.panel h3{font-size:16px}
+.profile-dashboard{gap:18px}
+.profile-dashboard>.panel{border-radius:18px}
+.profile-account{background:radial-gradient(circle at 95% 0%,#16465a55,transparent 35%),linear-gradient(145deg,#17152d,#101b2b)}
+.profile-summary{display:flex;align-items:center;gap:18px}
+.profile-summary-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.profile-summary-copy>b{font-size:19px}
+.profile-summary-copy>span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.profile-summary-copy .primary{margin-top:6px}
+.profile-financial .admin-head,.profile-cards .admin-head{padding-bottom:13px;border-bottom:1px solid #29344a}
+.profile-financial .admin-stats-grid{gap:11px}
+.profile-financial .stat{border-radius:13px;background:linear-gradient(145deg,#182238,#111a29);border-color:#2b4560;padding:14px}
+.profile-financial .stat-icon{background:#123746;color:#54e2ec}
+.profile-financial .stat span{font-size:9px;line-height:1.45}
+.profile-financial .stat b{font-size:20px}
+.profile-financial .listing{border-radius:11px;background:#0d1624;border-color:#27364c}
+.profile-cards .owned-card-count{font-size:38px}
+.profile-cards .empty-cards{background:#0c1724;border-color:#38536a}
+.owned-card{border-radius:16px;min-height:165px}
+.admin-head{gap:12px}
+.admin-head>svg{width:23px;height:23px;filter:drop-shadow(0 0 8px #19dcf255)}
+.admin-head h2{font-size:21px;letter-spacing:-.5px}
+.admin-section-toggle{background:linear-gradient(105deg,#1a2034,#112536)!important;border-color:#354b68!important;border-radius:12px!important;padding:13px 15px!important;font-size:13px;font-weight:800}
+.admin-section-toggle:hover{border-color:#3d8a98!important;background:linear-gradient(105deg,#242044,#123444)!important}
+.admin-stats-grid{gap:12px}
+.admin-stats-grid .stat{border-radius:14px;background:linear-gradient(145deg,#182238,#101a29);border-color:#2c4560}
+.admin-stats-grid .stat-icon{background:#123746;color:#4fe2e9}
+.admin-stats-grid .stat b{font-variant-numeric:tabular-nums}
+.admin-user-toolbar{gap:10px}
+.admin-user-toolbar button{border-radius:10px}
+.admin-row-action{margin:2px 4px 2px 0;min-height:34px;padding:7px 10px;font-size:10px}
+.panel table{border-collapse:separate!important;border-spacing:0;width:100%;overflow:hidden;border:1px solid #2a3850;border-radius:12px;background:#0d1523}
+.panel table th{background:#172338;color:#67dce8!important;font-size:10px;letter-spacing:.3px}
+.panel table td{color:#d6d9e7}
+.panel table tr:hover td{background:#162238}
+.panel input,.panel select,.panel textarea{border-radius:10px;background:#0a1220;border-color:#34435c}
+.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:#26cbdc;box-shadow:0 0 0 3px #26cbdc18}
+.primary{border-radius:11px;min-height:42px}
+.outline{border-radius:10px;transition:filter .15s,border-color .15s}
+.outline:hover{filter:brightness(1.15);border-color:#3e8a9c}
+.notice{border-radius:12px}
+footer{margin-top:42px}
+@media(max-width:900px){
+ .main{padding:22px 18px 18px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .profile-dashboard{gap:13px}
+}
+@media(max-width:600px){
+ .main{padding:18px 12px 14px}
+ .page-head{padding-bottom:15px;margin-bottom:17px}
+ .page-head h1{font-size:23px}
+ .hero{border-radius:17px;padding:19px;min-height:230px}
+ .hero h2{font-size:31px}
+ .hero-card{margin-right:0}
+ .quick-grid{grid-template-columns:1fr;gap:9px}
+ .quick{min-height:70px;padding:13px}
+ .profile-dashboard>.panel{padding:15px}
+ .profile-summary{align-items:flex-start}
+ .profile-summary-copy>b{font-size:16px}
+ .profile-financial .admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .profile-financial .stat{padding:10px}
+ .profile-financial .stat b{font-size:17px}
+ .admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .admin-stats-grid .stat{padding:10px}
+ .admin-stats-grid .stat b{font-size:17px}
+ .panel table{font-size:10px}
+}
