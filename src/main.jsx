@@ -1065,6 +1065,8 @@ function App() {
     "Отмена": "Скасувати",
     "Готово": "Готово",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Інформація відображається із записів вашого облікового запису. Розділи реальних виплат і мікрообміну стануть доступними після підключення платіжного партнера.",
+    "ЛИЧНИЙ КАБІНЕТ": "ОСОБИСТИЙ КАБІНЕТ",
+    "ЛИЧНЫЙ КАБИНЕТ": "ОСОБИСТИЙ КАБІНЕТ",
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1419,6 +1421,7 @@ function App() {
     "Отмена": "Cancel",
     "Готово": "Done",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Information is displayed from your account records. Real payout and micro-exchange sections will become available after a payment partner is connected.",
+    "ЛИЧНЫЙ КАБИНЕТ": "PERSONAL ACCOUNT",
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1771,6 +1774,7 @@ function App() {
     "Отмена": "Abbrechen",
     "Готово": "Fertig",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Die Informationen stammen aus den Einträgen Ihres Kontos. Echte Auszahlungen und der Mikrotausch werden nach Anbindung eines Zahlungspartners verfügbar.",
+    "ЛИЧНЫЙ КАБИНЕТ": "PERSÖNLICHER BEREICH",
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2107,6 +2111,7 @@ function App() {
     "Отмена": "Annuler",
     "Готово": "Terminé",
     "Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.": "Les informations proviennent des enregistrements de votre compte. Les paiements réels et le micro-échange seront disponibles après l’intégration d’un partenaire de paiement.",
+    "ЛИЧНЫЙ КАБИНЕТ": "ESPACE PERSONNEL",
   },
 }
 
@@ -2644,7 +2649,7 @@ function App() {
                 <div className="account-section-heading"><div><span className="eyebrow">ACCOUNT</span><h3>Данные аккаунта</h3></div><UserRound size={20}/></div>
                 <div className="account-detail-row"><span>Имя пользователя</span><b>{user?.user_metadata?.username || 'Не указано'}</b></div>
                 <div className="account-detail-row"><span>Электронная почта</span><b>{user?.email || '—'}</b></div>
-                <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(language === 'ru' ? 'ru-RU' : language === 'uk' ? 'uk-UA' : 'en-GB') : '—'}</b></div>
+                <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(({ ru: 'ru-RU', uk: 'uk-UA', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' })[language] || 'ru-RU') : '—'}</b></div>
                 <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
               </section>
               <div className="profile-account-actions">
