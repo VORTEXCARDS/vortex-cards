@@ -60,6 +60,11 @@ function App() {
   const [marketError, setMarketError] = useState('')
   const [price, setPrice] = useState('')
   const [assetCode, setAssetCode] = useState('')
+  const [microAsset, setMicroAsset] = useState('USDT')
+  const [microNetwork, setMicroNetwork] = useState('TRC20')
+  const [microAmount, setMicroAmount] = useState('1')
+  const [microBank, setMicroBank] = useState('Monobank')
+  const [microPayout, setMicroPayout] = useState('UAH')
   const [referrals] = useState(0)
   const [isAdmin, setIsAdmin] = useState(false)
   const [adminLoading, setAdminLoading] = useState(false)
@@ -2015,6 +2020,7 @@ function App() {
   const nav = [
     ['home', t('Обзор'), Home],
     ['market', t('Маркетплейс'), Store],
+    ['exchange', t('Микрообмен'), ArrowLeftRight],
     ['wanted', t('Ищу карточку'), Search],
     ['rare', t('Редкие карточки'), Gem],
     ['games', 'VORTEX GAMES', Gamepad2],
@@ -2103,6 +2109,7 @@ function App() {
           <div className="section-title">{t('БЫСТРЫЕ ДЕЙСТВИЯ')}</div>
           <div className="quick-grid">
             <Quick icon={<Store />} title={t('Маркетплейс')} desc={t('Покупка и продажа')} click={() => setTab('market')} />
+            <Quick icon={<ArrowLeftRight />} title={t('Микрообмен')} desc={t('Обмен небольших сумм от $1')} click={() => setTab('exchange')} />
             <Quick icon={<Search />} title={t('Ищу карточку')} desc={t('Запросы на недостающие карточки')} click={() => setTab('wanted')} />
             <Quick icon={<Gem />} title={t('Редкие карточки')} desc={t('Коллекция и редкие серии')} click={() => setTab('rare')} />
             <Quick icon={<Users />} title={t('Рефералы')} desc={t('Пригласить друга и награды')} click={() => setTab('referrals')} />
@@ -2112,6 +2119,63 @@ function App() {
             {!isInstalled && <Quick className="install-quick" icon={<Download />} title={t('Скачать приложение VORTEX UNIT')} desc={t('Установите приложение на устройство')} click={handleInstall} />}
           </div>
         </>}
+
+        {tab === 'exchange' && <section className="micro-exchange">
+          <div className="micro-hero">
+            <div>
+              <div className="pill"><ArrowLeftRight size={14}/> VORTEX UNIT · MICRO EXCHANGE</div>
+              <h2>Маленькая сумма.<br/><span>Удобный вывод.</span></h2>
+              <p>Планируйте обмен небольших криптовалютных остатков на получение средств через банковского партнёра.</p>
+            </div>
+            <div className="micro-minimum"><span>МИНИМАЛЬНАЯ СУММА</span><b>$1</b><small>Для предварительной заявки</small></div>
+          </div>
+          <div className="micro-layout">
+            <form className="panel micro-form" onSubmit={e => {
+              e.preventDefault()
+              const amount = Number(microAmount)
+              if (!Number.isFinite(amount) || amount < 1) { setNotice('Минимальная сумма предварительной заявки — $1.'); return }
+              setNotice('Форма микрообмена пока работает в демонстрационном режиме. Реальные заявки и выплаты будут включены после подключения проверенного платёжного партнёра.')
+            }}>
+              <div className="micro-form-heading"><div><span className="eyebrow">01 · ОБМЕН</span><h3>Создать заявку</h3></div><span className="micro-step">STEP 1 / 2</span></div>
+              <label>Отправляю криптовалюту
+                <select value={microAsset} onChange={e => setMicroAsset(e.target.value)}>
+                  <option value="USDT">USDT · Tether</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="TON">TON · Toncoin</option><option value="USDC">USDC · USD Coin</option>
+                </select>
+              </label>
+              <label>Сеть перевода
+                <select value={microNetwork} onChange={e => setMicroNetwork(e.target.value)}>
+                  {(microAsset === 'USDT' ? ['TRC20','ERC20','BEP20','TON'] : microAsset === 'USDC' ? ['ERC20','BEP20','SOL'] : microAsset === 'ETH' ? ['ERC20','Arbitrum','Optimism'] : microAsset === 'BTC' ? ['Bitcoin'] : ['TON']).map(network => <option key={network}>{network}</option>)}
+                </select>
+              </label>
+              <label>Сумма отправки (эквивалент USD)
+                <div className="micro-amount-input"><span>$</span><input type="number" min="1" step="0.01" value={microAmount} onChange={e => setMicroAmount(e.target.value)} required/><b>USD</b></div>
+                <small>Минимум $1. Итоговый расчёт будет показан по актуальному курсу партнёра.</small>
+              </label>
+              <div className="micro-divider"><span>ПОЛУЧЕНИЕ</span></div>
+              <label>Страна и валюта выплаты
+                <select value={microPayout} onChange={e => setMicroPayout(e.target.value)}><option value="UAH">Украина · UAH</option><option value="EUR">Евро · EUR</option><option value="USD">Доллар · USD</option></select>
+              </label>
+              <label>Банк получения
+                <select value={microBank} onChange={e => setMicroBank(e.target.value)}>
+                  <option>Monobank</option><option>ПриватБанк</option><option>Другой банк</option>
+                </select>
+              </label>
+              <div className="micro-estimate"><div><span>Сумма к получению</span><b>Рассчитается после подключения партнёра</b></div><div><span>Комиссия</span><b>Будет показана до подтверждения</b></div></div>
+              <button type="submit" className="primary full">Проверить заявку <ArrowLeftRight size={17}/></button>
+              <p className="micro-disclaimer">Сейчас это предварительная форма интерфейса. Она не принимает криптовалюту, не создаёт платёжную заявку и не инициирует банковский перевод.</p>
+            </form>
+            <aside className="micro-side">
+              <div className="panel micro-steps">
+                <h3>Как будет проходить обмен</h3>
+                <div className="micro-step-row"><i>1</i><div><b>Создаёте заявку</b><span>Выбираете монету, сеть и способ получения.</span></div></div>
+                <div className="micro-step-row"><i>2</i><div><b>Видите полный расчёт</b><span>Курс, комиссию и итоговую сумму до отправки.</span></div></div>
+                <div className="micro-step-row"><i>3</i><div><b>Подтверждаете перевод</b><span>После проверки партнёром заявка получает статус.</span></div></div>
+                <div className="micro-step-row"><i>4</i><div><b>Получаете выплату</b><span>Статус и история доступны в личном кабинете.</span></div></div>
+              </div>
+              <div className="panel micro-safety"><Shield size={22}/><b>Прозрачные условия</b><p>До запуска реального обмена мы подключим платёжного партнёра, проверку операций и понятные правила возврата. Не отправляйте средства на адреса, полученные вне официального интерфейса.</p></div>
+            </aside>
+          </div>
+        </section>}
 
         {tab === 'rare' && <section className="rare-archive">
           <div className="rare-hero">
