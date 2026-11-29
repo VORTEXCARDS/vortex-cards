@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import {
   Home, CreditCard, Users, Store, UserRound, Shield, ArrowLeftRight,
-  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag
+  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag, Pin, PinOff, ClipboardList
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
@@ -3090,6 +3090,9 @@ function App() {
 
 function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' }) {
   const [messages, setMessages] = useState([])
+  const [reports, setReports] = useState([])
+  const [reportsOpen, setReportsOpen] = useState(false)
+  const [adminBusy, setAdminBusy] = useState('')
   const [profiles, setProfiles] = useState({})
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(true)
@@ -3100,11 +3103,11 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
   const [reportReason, setReportReason] = useState('')
 
   const words = {
-    ru: { title:'Общий чат VORTEX', sub:'Общайтесь, знакомьтесь и помогайте друг другу. Администрация тоже здесь.', rules:'Уважайте участников. Не публикуйте пароли, личные данные, ссылки на сомнительные проекты и спам.', placeholder:'Напишите сообщение...', send:'Отправить', loading:'Загружаем сообщения...', empty:'Пока сообщений нет. Начните разговор первым!', login:'Войдите в аккаунт, чтобы читать и отправлять сообщения.', admin:'АДМИНИСТРАЦИЯ', member:'Участник', report:'Пожаловаться', remove:'Удалить', reportTitle:'Пожаловаться на сообщение', reason:'Причина жалобы', submitReport:'Отправить жалобу', cancel:'Отмена', reported:'Жалоба отправлена администрации.', deleted:'Сообщение удалено.', failed:'Не удалось выполнить действие.', max:'Сообщение должно содержать от 1 до 1000 символов.', today:'Сегодня', yesterday:'Вчера', online:'Общение в реальном времени', safety:'Не передавайте в чате пароли, коды подтверждения и финансовые реквизиты.' },
-    uk: { title:'Загальний чат VORTEX', sub:'Спілкуйтеся, знайомтеся та допомагайте одне одному. Адміністрація також тут.', rules:'Поважайте учасників. Не публікуйте паролі, особисті дані, сумнівні посилання та спам.', placeholder:'Напишіть повідомлення...', send:'Надіслати', loading:'Завантажуємо повідомлення...', empty:'Повідомлень поки немає. Почніть розмову!', login:'Увійдіть в обліковий запис, щоб читати й надсилати повідомлення.', admin:'АДМІНІСТРАЦІЯ', member:'Учасник', report:'Поскаржитися', remove:'Видалити', reportTitle:'Поскаржитися на повідомлення', reason:'Причина скарги', submitReport:'Надіслати скаргу', cancel:'Скасувати', reported:'Скаргу надіслано адміністрації.', deleted:'Повідомлення видалено.', failed:'Не вдалося виконати дію.', max:'Повідомлення має містити від 1 до 1000 символів.', today:'Сьогодні', yesterday:'Учора', online:'Спілкування в реальному часі', safety:'Не передавайте в чаті паролі, коди підтвердження та фінансові реквізити.' },
-    en: { title:'VORTEX Community Chat', sub:'Meet, talk and help each other. The VORTEX team is here too.', rules:'Be respectful. Do not post passwords, personal data, suspicious links or spam.', placeholder:'Write a message...', send:'Send', loading:'Loading messages...', empty:'No messages yet. Start the conversation!', login:'Sign in to read and send messages.', admin:'VORTEX TEAM', member:'Member', report:'Report', remove:'Delete', reportTitle:'Report message', reason:'Reason for report', submitReport:'Submit report', cancel:'Cancel', reported:'Your report was sent to the moderators.', deleted:'Message deleted.', failed:'The action could not be completed.', max:'A message must contain 1 to 1000 characters.', today:'Today', yesterday:'Yesterday', online:'Live community conversation', safety:'Never share passwords, verification codes or financial details in chat.' },
-    de: { title:'VORTEX Community-Chat', sub:'Lernen Sie andere kennen, tauschen Sie sich aus und helfen Sie einander. Das Team ist ebenfalls hier.', rules:'Behandeln Sie andere respektvoll. Keine Passwörter, persönlichen Daten, verdächtigen Links oder Spam.', placeholder:'Nachricht schreiben...', send:'Senden', loading:'Nachrichten werden geladen...', empty:'Noch keine Nachrichten. Beginnen Sie das Gespräch!', login:'Melden Sie sich an, um Nachrichten zu lesen und zu senden.', admin:'VORTEX-TEAM', member:'Mitglied', report:'Melden', remove:'Löschen', reportTitle:'Nachricht melden', reason:'Grund der Meldung', submitReport:'Meldung senden', cancel:'Abbrechen', reported:'Ihre Meldung wurde an die Moderation gesendet.', deleted:'Nachricht gelöscht.', failed:'Die Aktion konnte nicht ausgeführt werden.', max:'Eine Nachricht muss 1 bis 1000 Zeichen enthalten.', today:'Heute', yesterday:'Gestern', online:'Live-Unterhaltung der Community', safety:'Teilen Sie niemals Passwörter, Bestätigungscodes oder Finanzdaten im Chat.' },
-    fr: { title:'Chat communautaire VORTEX', sub:'Faites connaissance, échangez et entraidez-vous. L’équipe VORTEX est également présente.', rules:'Respectez les autres. Ne publiez pas de mots de passe, données personnelles, liens suspects ou spam.', placeholder:'Écrire un message...', send:'Envoyer', loading:'Chargement des messages...', empty:'Aucun message pour le moment. Lancez la conversation !', login:'Connectez-vous pour lire et envoyer des messages.', admin:'ÉQUIPE VORTEX', member:'Membre', report:'Signaler', remove:'Supprimer', reportTitle:'Signaler un message', reason:'Motif du signalement', submitReport:'Envoyer le signalement', cancel:'Annuler', reported:'Votre signalement a été envoyé à la modération.', deleted:'Message supprimé.', failed:'Impossible d’effectuer cette action.', max:'Un message doit contenir entre 1 et 1000 caractères.', today:'Aujourd’hui', yesterday:'Hier', online:'Conversation communautaire en direct', safety:'Ne partagez jamais de mots de passe, codes de vérification ou coordonnées financières dans le chat.' }
+    ru: { adminTools:'Управление чатом', reports:'Жалобы участников', noReports:'Новых жалоб нет.', pin:'Закрепить', unpin:'Открепить', pinned:'Закреплено администрацией', resolve:'Закрыть жалобу', adminOnly:'Инструменты доступны только администрации.', title:'Общий чат VORTEX', sub:'Общайтесь, знакомьтесь и помогайте друг другу. Администрация тоже здесь.', rules:'Уважайте участников. Не публикуйте пароли, личные данные, ссылки на сомнительные проекты и спам.', placeholder:'Напишите сообщение...', send:'Отправить', loading:'Загружаем сообщения...', empty:'Пока сообщений нет. Начните разговор первым!', login:'Войдите в аккаунт, чтобы читать и отправлять сообщения.', admin:'АДМИНИСТРАЦИЯ', member:'Участник', report:'Пожаловаться', remove:'Удалить', reportTitle:'Пожаловаться на сообщение', reason:'Причина жалобы', submitReport:'Отправить жалобу', cancel:'Отмена', reported:'Жалоба отправлена администрации.', deleted:'Сообщение удалено.', failed:'Не удалось выполнить действие.', max:'Сообщение должно содержать от 1 до 1000 символов.', today:'Сегодня', yesterday:'Вчера', online:'Общение в реальном времени', safety:'Не передавайте в чате пароли, коды подтверждения и финансовые реквизиты.' },
+    uk: { adminTools:'Керування чатом', reports:'Скарги учасників', noReports:'Нових скарг немає.', pin:'Закріпити', unpin:'Відкріпити', pinned:'Закріплено адміністрацією', resolve:'Закрити скаргу', adminOnly:'Інструменти доступні лише адміністрації.', title:'Загальний чат VORTEX', sub:'Спілкуйтеся, знайомтеся та допомагайте одне одному. Адміністрація також тут.', rules:'Поважайте учасників. Не публікуйте паролі, особисті дані, сумнівні посилання та спам.', placeholder:'Напишіть повідомлення...', send:'Надіслати', loading:'Завантажуємо повідомлення...', empty:'Повідомлень поки немає. Почніть розмову!', login:'Увійдіть в обліковий запис, щоб читати й надсилати повідомлення.', admin:'АДМІНІСТРАЦІЯ', member:'Учасник', report:'Поскаржитися', remove:'Видалити', reportTitle:'Поскаржитися на повідомлення', reason:'Причина скарги', submitReport:'Надіслати скаргу', cancel:'Скасувати', reported:'Скаргу надіслано адміністрації.', deleted:'Повідомлення видалено.', failed:'Не вдалося виконати дію.', max:'Повідомлення має містити від 1 до 1000 символів.', today:'Сьогодні', yesterday:'Учора', online:'Спілкування в реальному часі', safety:'Не передавайте в чаті паролі, коди підтвердження та фінансові реквізити.' },
+    en: { adminTools:'Chat management', reports:'Member reports', noReports:'No new reports.', pin:'Pin', unpin:'Unpin', pinned:'Pinned by moderators', resolve:'Resolve report', adminOnly:'These tools are available to administrators only.', title:'VORTEX Community Chat', sub:'Meet, talk and help each other. The VORTEX team is here too.', rules:'Be respectful. Do not post passwords, personal data, suspicious links or spam.', placeholder:'Write a message...', send:'Send', loading:'Loading messages...', empty:'No messages yet. Start the conversation!', login:'Sign in to read and send messages.', admin:'VORTEX TEAM', member:'Member', report:'Report', remove:'Delete', reportTitle:'Report message', reason:'Reason for report', submitReport:'Submit report', cancel:'Cancel', reported:'Your report was sent to the moderators.', deleted:'Message deleted.', failed:'The action could not be completed.', max:'A message must contain 1 to 1000 characters.', today:'Today', yesterday:'Yesterday', online:'Live community conversation', safety:'Never share passwords, verification codes or financial details in chat.' },
+    de: { adminTools:'Chatverwaltung', reports:'Meldungen der Mitglieder', noReports:'Keine neuen Meldungen.', pin:'Anheften', unpin:'Lösen', pinned:'Von der Administration angeheftet', resolve:'Meldung schließen', adminOnly:'Diese Werkzeuge sind nur für Administratoren verfügbar.', title:'VORTEX Community-Chat', sub:'Lernen Sie andere kennen, tauschen Sie sich aus und helfen Sie einander. Das Team ist ebenfalls hier.', rules:'Behandeln Sie andere respektvoll. Keine Passwörter, persönlichen Daten, verdächtigen Links oder Spam.', placeholder:'Nachricht schreiben...', send:'Senden', loading:'Nachrichten werden geladen...', empty:'Noch keine Nachrichten. Beginnen Sie das Gespräch!', login:'Melden Sie sich an, um Nachrichten zu lesen und zu senden.', admin:'VORTEX-TEAM', member:'Mitglied', report:'Melden', remove:'Löschen', reportTitle:'Nachricht melden', reason:'Grund der Meldung', submitReport:'Meldung senden', cancel:'Abbrechen', reported:'Ihre Meldung wurde an die Moderation gesendet.', deleted:'Nachricht gelöscht.', failed:'Die Aktion konnte nicht ausgeführt werden.', max:'Eine Nachricht muss 1 bis 1000 Zeichen enthalten.', today:'Heute', yesterday:'Gestern', online:'Live-Unterhaltung der Community', safety:'Teilen Sie niemals Passwörter, Bestätigungscodes oder Finanzdaten im Chat.' },
+    fr: { adminTools:'Gestion du chat', reports:'Signalements des membres', noReports:'Aucun nouveau signalement.', pin:'Épingler', unpin:'Désépingler', pinned:'Épinglé par la modération', resolve:'Clore le signalement', adminOnly:'Ces outils sont réservés aux administrateurs.', title:'Chat communautaire VORTEX', sub:'Faites connaissance, échangez et entraidez-vous. L’équipe VORTEX est également présente.', rules:'Respectez les autres. Ne publiez pas de mots de passe, données personnelles, liens suspects ou spam.', placeholder:'Écrire un message...', send:'Envoyer', loading:'Chargement des messages...', empty:'Aucun message pour le moment. Lancez la conversation !', login:'Connectez-vous pour lire et envoyer des messages.', admin:'ÉQUIPE VORTEX', member:'Membre', report:'Signaler', remove:'Supprimer', reportTitle:'Signaler un message', reason:'Motif du signalement', submitReport:'Envoyer le signalement', cancel:'Annuler', reported:'Votre signalement a été envoyé à la modération.', deleted:'Message supprimé.', failed:'Impossible d’effectuer cette action.', max:'Un message doit contenir entre 1 et 1000 caractères.', today:'Aujourd’hui', yesterday:'Hier', online:'Conversation communautaire en direct', safety:'Ne partagez jamais de mots de passe, codes de vérification ou coordonnées financières dans le chat.' }
   }
   const w = words[language] || words.ru
 
@@ -3112,7 +3115,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     if (!user?.id) { setLoading(false); return }
     const { data, error: queryError } = await supabaseClient
       .from('community_chat_messages')
-      .select('id, user_id, body, is_admin, created_at')
+      .select('id, user_id, body, is_admin, pinned, created_at')
       .order('created_at', { ascending: false })
       .limit(100)
     if (queryError) {
@@ -3133,6 +3136,14 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     }
     setProfiles(profileMap)
     setMessages(rows)
+    if (isAdmin) {
+      const { data: reportRows, error: reportError } = await supabaseClient
+        .from('community_chat_reports')
+        .select('id, message_id, reporter_id, reason, created_at')
+        .order('created_at', { ascending: false })
+        .limit(100)
+      if (!reportError) setReports(reportRows || [])
+    } else setReports([])
     setLoading(false)
   }
 
@@ -3150,7 +3161,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
       active = false
       supabaseClient.removeChannel(channel)
     }
-  }, [user?.id])
+  }, [user?.id, isAdmin])
 
   async function sendMessage(event) {
     event.preventDefault()
@@ -3185,6 +3196,30 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     setDeletingId('')
   }
 
+  async function togglePinned(message) {
+    if (!isAdmin) return
+    setAdminBusy(message.id)
+    const { error: updateError } = await supabaseClient
+      .from('community_chat_messages')
+      .update({ pinned: !message.pinned })
+      .eq('id', message.id)
+    if (updateError) setError(updateError.message || w.failed)
+    else setMessages(current => current.map(item => item.id === message.id ? { ...item, pinned: !message.pinned } : item))
+    setAdminBusy('')
+  }
+
+  async function resolveReport(reportId) {
+    if (!isAdmin) return
+    setAdminBusy(reportId)
+    const { error: resolveError } = await supabaseClient
+      .from('community_chat_reports')
+      .delete()
+      .eq('id', reportId)
+    if (resolveError) setError(resolveError.message || w.failed)
+    else setReports(current => current.filter(report => report.id !== reportId))
+    setAdminBusy('')
+  }
+
   function formatTime(value) {
     return new Date(value).toLocaleTimeString(({ru:'ru-RU',uk:'uk-UA',en:'en-GB',de:'de-DE',fr:'fr-FR'})[language] || 'ru-RU', { hour:'2-digit', minute:'2-digit' })
   }
@@ -3198,6 +3233,10 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
       <span className="community-chat-live"><i/>{w.online}</span>
     </div>
     <div className="community-chat-notice"><Shield size={17}/><span>{w.rules} {w.safety}</span></div>
+    {isAdmin && <section className="community-admin-tools">
+      <div className="community-admin-tools-head"><div><span className="eyebrow">VORTEX UNIT · ADMIN</span><h3>{w.adminTools}</h3></div><button type="button" className="outline" onClick={() => setReportsOpen(value => !value)}><ClipboardList size={15}/>{w.reports}<b>{reports.length}</b></button></div>
+      {reportsOpen && <div className="community-admin-reports">{reports.length === 0 ? <p>{w.noReports}</p> : reports.map(report => <article key={report.id}><div><b>{report.reason}</b><small>{new Date(report.created_at).toLocaleString(({ru:'ru-RU',uk:'uk-UA',en:'en-GB',de:'de-DE',fr:'fr-FR'})[language] || 'ru-RU')}</small><small>Message: {report.message_id}</small></div><button type="button" className="outline" disabled={adminBusy === report.id} onClick={() => resolveReport(report.id)}>{w.resolve}</button></article>)}</div>}
+    </section>}
     <div className="community-chat-panel">
       <div className="community-chat-messages" aria-live="polite">
         {loading ? <p className="community-chat-empty">{w.loading}</p>
@@ -3210,9 +3249,10 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
             return <article className={`community-message ${own ? 'own' : ''}`} key={message.id}>
               <div className="community-message-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt=""/> : (name?.[0] || 'V').toUpperCase()}</div>
               <div className="community-message-content">
-                <div className="community-message-meta"><b>{name}</b>{adminMessage && <span className="community-admin-badge">{w.admin}</span>}<time>{formatTime(message.created_at)}</time></div>
+                <div className="community-message-meta"><b>{name}</b>{adminMessage && <span className="community-admin-badge">{w.admin}</span>}{message.pinned && <span className="community-pinned-badge"><Pin size={10}/>{w.pinned}</span>}<time>{formatTime(message.created_at)}</time></div>
                 <p>{message.body}</p>
                 <div className="community-message-actions">
+                  {isAdmin && <button type="button" onClick={() => togglePinned(message)} disabled={adminBusy === message.id}>{message.pinned ? <PinOff size={13}/> : <Pin size={13}/ >}{message.pinned ? w.unpin : w.pin}</button>}
                   {(isAdmin || own) && <button type="button" onClick={() => deleteMessage(message.id)} disabled={deletingId === message.id}><Trash2 size={13}/>{w.remove}</button>}
                   {!own && <button type="button" onClick={() => { setReportingId(message.id); setReportReason('') }}><Flag size={13}/>{w.report}</button>}
                 </div>
