@@ -1080,6 +1080,11 @@ function App() {
     "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Розвивайтеся разом з учасниками та отримуйте актуальну інформацію про платформу.",
     "Ваш следующий шаг начинается здесь": "Ваш наступний крок починається тут",
     "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Створіть обліковий запис і познайомтеся з можливостями платформи.",
+    "DIGITAL PLATFORM": "ЦИФРОВА ПЛАТФОРМА",
+    "MOVE SMALL. THINK BIG.": "МАЛІ СУМИ. ВЕЛИКІ МОЖЛИВОСТІ.",
+    "MICRO EXCHANGE": "МІКРООБМІН",
+    "COMMUNITY FIRST": "СПІЛЬНОТА ПОНАД УСЕ",
+    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · ПЛАТФОРМА",
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1448,6 +1453,11 @@ function App() {
     "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Grow with other members and stay up to date with the platform.",
     "Ваш следующий шаг начинается здесь": "Your next step starts here",
     "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Create an account and explore the platform.",
+    "DIGITAL PLATFORM": "DIGITAL PLATFORM",
+    "MOVE SMALL. THINK BIG.": "MOVE SMALL. THINK BIG.",
+    "MICRO EXCHANGE": "MICRO EXCHANGE",
+    "COMMUNITY FIRST": "COMMUNITY FIRST",
+    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATFORM",
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1814,6 +1824,11 @@ function App() {
     "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Entwickeln Sie sich gemeinsam mit anderen Mitgliedern und bleiben Sie informiert.",
     "Ваш следующий шаг начинается здесь": "Ihr nächster Schritt beginnt hier",
     "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Erstellen Sie ein Konto und entdecken Sie die Plattform.",
+    "DIGITAL PLATFORM": "DIGITALE PLATTFORM",
+    "MOVE SMALL. THINK BIG.": "KLEIN ANFANGEN. GROSS DENKEN.",
+    "MICRO EXCHANGE": "MIKROTAUSCH",
+    "COMMUNITY FIRST": "GEMEINSCHAFT ZUERST",
+    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATTFORM",
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2164,6 +2179,11 @@ function App() {
     "Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.": "Évoluez avec les membres et restez informé des actualités de la plateforme.",
     "Ваш следующий шаг начинается здесь": "Votre prochaine étape commence ici",
     "Создайте аккаунт и познакомьтесь с возможностями платформы.": "Créez un compte et découvrez les possibilités de la plateforme.",
+    "DIGITAL PLATFORM": "PLATEFORME NUMÉRIQUE",
+    "MOVE SMALL. THINK BIG.": "PETITS MONTANTS. GRANDES AMBITIONS.",
+    "MICRO EXCHANGE": "MICRO-ÉCHANGE",
+    "COMMUNITY FIRST": "LA COMMUNAUTÉ D’ABORD",
+    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATEFORME",
   },
 }
 
