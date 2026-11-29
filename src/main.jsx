@@ -3252,7 +3252,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
                 <div className="community-message-meta"><b>{name}</b>{adminMessage && <span className="community-admin-badge">{w.admin}</span>}{message.pinned && <span className="community-pinned-badge"><Pin size={10}/>{w.pinned}</span>}<time>{formatTime(message.created_at)}</time></div>
                 <p>{message.body}</p>
                 <div className="community-message-actions">
-                  {isAdmin && <button type="button" onClick={() => togglePinned(message)} disabled={adminBusy === message.id}>{message.pinned ? <PinOff size={13}/> : <Pin size={13}/ >}{message.pinned ? w.unpin : w.pin}</button>}
+                  {isAdmin && <button type="button" onClick={() => togglePinned(message)} disabled={adminBusy === message.id}>{message.pinned ? <PinOff size={13}/> : <Pin size={13}/>}{message.pinned ? w.unpin : w.pin}</button>}
                   {(isAdmin || own) && <button type="button" onClick={() => deleteMessage(message.id)} disabled={deletingId === message.id}><Trash2 size={13}/>{w.remove}</button>}
                   {!own && <button type="button" onClick={() => { setReportingId(message.id); setReportReason('') }}><Flag size={13}/>{w.report}</button>}
                 </div>
