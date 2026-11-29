@@ -2241,7 +2241,7 @@ function App() {
               <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.")}</p>
               <div className="overview-actions">
                 <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
-                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? t('Мой кабинет') : t('Связаться с нами')}</button>
+                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
               </div>
               <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
             </div>
