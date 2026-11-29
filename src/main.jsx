@@ -2112,36 +2112,51 @@ function App() {
         {tab === 'games' && <GamesSection user={user} onNotice={setNotice} onReward={loadFinancialData} supabaseClient={supabase} />}
 
         {tab === 'home' && <>
-          <section className="hero">
-            <div className="hero-copy">
-              <div className="pill"><Sparkles size={13} /> VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО</div>
-              <h2>Одна единица.<br /><span>Своя ценность.</span></h2>
-              <p>Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.</p>
-            </div>
-            <div className="hero-card">
-              <div className="card-top"><span>VORTEX</span><span>GENESIS / 001</span></div>
-              <div className="card-geometry" aria-hidden="true">
-                <svg viewBox="0 0 64 64" focusable="false">
-                  <path d="M32 4 54 17v30L32 60 10 47V17L32 4Z" />
-                  <path d="M32 4v27m22-14L32 31 10 17m44 30L32 31 10 47m22-16v29" />
-                  <path d="m20 23 12-7 12 7v18l-12 7-12-7V23Z" />
-                  <path d="m20 23 12 8 12-8M32 31v17" />
-                </svg>
+          <section className="overview-hero">
+            <div className="overview-hero-glow overview-glow-one"/>
+            <div className="overview-hero-glow overview-glow-two"/>
+            <div className="overview-hero-content">
+              <div className="overview-kicker"><span className="overview-live-dot"/> VORTEX UNIT <i/> ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <h2>Маленькие суммы.<br/><span>Больше возможностей.</span></h2>
+              <p>Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.</p>
+              <div className="overview-actions">
+                <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> Перейти к микрообмену</button>
+                <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {user ? 'Мой кабинет' : 'Связаться с нами'}</button>
               </div>
-              <div className="card-bottom"><b>VORTEX UNIT</b><span>OWN THE DIGITAL FLOW</span></div>
+              <div className="overview-trust-line"><Shield size={15}/> Прозрачные условия и понятная история операций</div>
+            </div>
+            <div className="overview-visual" aria-hidden="true">
+              <div className="overview-orbit orbit-a"/>
+              <div className="overview-orbit orbit-b"/>
+              <div className="overview-core"><div className="overview-core-mark">V</div><b>VORTEX</b><span>UNIT</span></div>
+              <div className="overview-float float-top"><Wallet size={17}/><span>MICRO<br/>EXCHANGE</span></div>
+              <div className="overview-float float-bottom"><Users size={17}/><span>COMMUNITY<br/>FIRST</span></div>
             </div>
           </section>
-          <div className="section-title">{t('БЫСТРЫЕ ДЕЙСТВИЯ')}</div>
-          <div className="quick-grid">
-            <Quick icon={<ArrowLeftRight />} title={t('Микрообмен')} desc={t('Обмен небольших сумм от $1')} click={() => setTab('exchange')} />
-            <Quick icon={<Users />} title={t('Рефералы')} desc={t('Пригласить друга и награды')} click={() => setTab('referrals')} />
-            <Quick icon={<UserRound />} title={t('Профиль')} desc={t('Личные данные и настройки')} click={() => setTab('profile')} />
-            <Quick icon={<Mail />} title={t('Поддержка')} desc={t('Связаться со службой поддержки')} click={() => setTab('support')} />
-            {isAdmin && <Quick icon={<Shield />} title={t('Администрирование')} desc={t('Управление платформой')} click={() => setTab('admin')} />}
-            {!isInstalled && <Quick className="install-quick" icon={<Download />} title={t('Скачать приложение VORTEX UNIT')} desc={t('Установите приложение на устройство')} click={handleInstall} />}
-          </div>
-        </>}
 
+          <section className="overview-intro">
+            <div><span className="eyebrow">ПЛАТФОРМА VORTEX UNIT</span><h3>Всё важное — в одном месте</h3></div>
+            <p>Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.</p>
+          </section>
+          <div className="overview-feature-grid">
+            <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('exchange')}>
+              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / MICRO EXCHANGE</span><b>Микрообмен</b><p>Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.</p><span className="overview-feature-link">Подробнее <span>↗</span></span>
+            </button>
+            <button type="button" className="overview-feature feature-violet" onClick={() => setTab('referrals')}>
+              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / COMMUNITY</span><b>Сообщество</b><p>Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.</p><span className="overview-feature-link">К сообществу <span>↗</span></span>
+            </button>
+            <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
+              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / PERSONAL SPACE</span><b>Личный кабинет</b><p>Ваш профиль, настройки и доступная история активности в одном удобном разделе.</p><span className="overview-feature-link">Открыть кабинет <span>↗</span></span>
+            </button>
+          </div>
+
+          <section className="overview-bottom">
+            <div className="overview-bottom-icon"><Sparkles size={22}/></div>
+            <div><span className="eyebrow">VORTEX UNIT · ВАЖНОЕ</span><h3>Строим платформу, которой можно доверять</h3><p>Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.</p></div>
+            <button type="button" onClick={() => setTab('support')}>Поддержка <Mail size={16}/></button>
+          </section>
+        </>}
+ 
         {tab === 'exchange' && <section className="micro-exchange">
           <div className="micro-hero">
             <div>
