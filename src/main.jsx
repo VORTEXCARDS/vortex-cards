@@ -3116,6 +3116,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     const { data, error: queryError } = await supabaseClient
       .from('community_chat_messages')
       .select('id, user_id, body, is_admin, pinned, created_at')
+      .order('pinned', { ascending: false })
       .order('created_at', { ascending: false })
       .limit(100)
     if (queryError) {
@@ -3124,7 +3125,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
       setLoading(false)
       return
     }
-    const rows = (data || []).reverse()
+    const rows = [...(data || []).filter(row => row.pinned).reverse(), ...(data || []).filter(row => !row.pinned).reverse()]
     const ids = [...new Set(rows.map(row => row.user_id))]
     let profileMap = {}
     if (ids.length) {
@@ -3155,6 +3156,9 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
     const channel = supabaseClient.channel('vortex-community-chat')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'community_chat_messages' }, async () => {
         if (active) await loadMessages()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'community_chat_reports' }, async () => {
+        if (active && isAdmin) await loadMessages()
       })
       .subscribe()
     return () => {
