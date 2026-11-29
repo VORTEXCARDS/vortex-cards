@@ -80,7 +80,7 @@ function App() {
   const [adminUserSearch, setAdminUserSearch] = useState('')
   const [adminUserOffset, setAdminUserOffset] = useState(0)
   const [adminUsersHasMore, setAdminUsersHasMore] = useState(false)
-  const [financial, setFinancial] = useState({ ledger: [], cards: [], deposits: [], withdrawals: [], exchanges: [], error: '', loading: false })
+  const [financial, setFinancial] = useState({ ledger: [], deposits: [], withdrawals: [], exchanges: [], error: '', loading: false })
   const [historyTab, setHistoryTab] = useState('deposits')
   const [transferEmail, setTransferEmail] = useState('')
   const [transferQuantity, setTransferQuantity] = useState('1')
@@ -120,18 +120,16 @@ function App() {
     }
     setFinancial(v => ({ ...v, loading: true, error: '' }))
     try {
-      const [ledger, cardsResult, deposits, withdrawals, exchanges] = await Promise.all([
+      const [ledger, deposits, withdrawals, exchanges] = await Promise.all([
         supabase.from('wallet_ledger').select('id, asset_code, amount, entry_type, description, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(100),
-        supabase.from('card_inventory').select('id, serial_number, status, issued_at').eq('owner_id', user.id).order('issued_at', { ascending: false }).limit(100),
         supabase.from('crypto_deposit_requests').select('id, asset_code, network, amount_expected, amount_received, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20),
         supabase.from('crypto_withdrawal_requests').select('id, asset_code, network, amount, fee, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20),
         supabase.from('exchange_requests').select('id, from_asset, amount_in, to_asset, amount_out, status, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20)
       ])
-      const failed = [ledger, cardsResult, deposits, withdrawals, exchanges].find(result => result.error)
+      const failed = [ledger, deposits, withdrawals, exchanges].find(result => result.error)
       if (failed) throw failed.error
       setFinancial({
         ledger: ledger.data || [],
-        cards: cardsResult.data || [],
         deposits: deposits.data || [],
         withdrawals: withdrawals.data || [],
         exchanges: exchanges.data || [],
@@ -2219,7 +2217,7 @@ function App() {
 
           <div className="account-stat-grid">
             <div className="account-stat"><span className="account-stat-icon"><Wallet size={18}/></span><small>Записей в финансовом журнале</small><b>{financial.ledger.length}</b><em>Операции аккаунта</em></div>
-            <div className="account-stat"><span className="account-stat-icon purple"><Gem size={18}/></span><small>Юниты в коллекции</small><b>{financial.cards.length}</b><em>Доступные записи коллекции</em></div>
+            <div className="account-stat"><span className="account-stat-icon purple"><Users size={18}/></span><small>Реферальные приглашения</small><b>{referrals}</b><em>Приглашённые участники</em></div>
             <div className="account-stat"><span className="account-stat-icon green"><Download size={18}/></span><small>Заявки на пополнение</small><b>{financial.deposits.length}</b><em>История запросов</em></div>
             <div className="account-stat"><span className="account-stat-icon amber"><ArrowLeftRight size={18}/></span><small>Заявки на вывод и обмен</small><b>{financial.withdrawals.length + financial.exchanges.length}</b><em>История запросов</em></div>
           </div>
@@ -2252,10 +2250,6 @@ function App() {
             </section>
           </div>
 
-          <section className="panel account-collection">
-            <div className="account-section-heading"><div><span className="eyebrow">MY COLLECTION</span><h3>Мои юниты</h3><p>Коллекционные единицы, закреплённые за вашим аккаунтом</p></div><Layers size={21}/></div>
-            {financial.loading ? <div className="account-empty">Загружаем коллекцию...</div> : financial.cards.length ? <div className="account-unit-grid">{financial.cards.map(card => <div className="account-unit" key={card.id}><span className="account-unit-mark"><Gem size={20}/></span><div><small>VORTEX UNIT</small><b>№ {card.serial_number || '—'}</b></div><span className="account-unit-status">{card.status || 'В коллекции'}</span></div>)}</div> : <div className="account-collection-empty"><Gem size={25}/><b>Коллекция пока пуста</b><span>Когда на аккаунт будут выпущены юниты, они появятся здесь.</span></div>}
-          </section>
           <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
         </section>}
 
