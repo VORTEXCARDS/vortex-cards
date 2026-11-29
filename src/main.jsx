@@ -87,6 +87,8 @@ function App() {
   const [adminActionBusy, setAdminActionBusy] = useState(false)
   const [issueOwnerId, setIssueOwnerId] = useState('')
   const [issueSerial, setIssueSerial] = useState('')
+  const [microAdminSettings, setMicroAdminSettings] = useState({ enabled: false, min_amount_usd: '1', max_amount_usd: '500', fee_percent: '0', provider_ready: false })
+  const [microSettingsSaving, setMicroSettingsSaving] = useState(false)
 
   const adminTables = [
     { name: 'market_listings', label: 'Объявления маркетплейса' },
@@ -96,7 +98,9 @@ function App() {
     { name: 'wallet_ledger', label: 'Финансовый журнал' },
     { name: 'crypto_deposit_requests', label: 'Заявки на пополнение криптовалютой' },
     { name: 'crypto_withdrawal_requests', label: 'Заявки на вывод криптовалюты' },
-    { name: 'exchange_requests', label: 'Заявки на обмен в VTX' }
+    { name: 'exchange_requests', label: 'Заявки на обмен в VTX' },
+    { name: 'micro_exchange_requests', label: 'Заявки Micro Exchange' },
+    { name: 'micro_exchange_settings', label: 'Настройки Micro Exchange' }
   ]
 
   async function loadAnalytics() {
@@ -166,6 +170,32 @@ function App() {
     } catch (error) {
       setNotice('Не удалось передать юниты: ' + (error.message || 'ошибка операции'))
     } finally { setBusy(false) }
+  }
+
+  async function saveMicroAdminSettings(e) {
+    e.preventDefault()
+    if (!isAdmin || microSettingsSaving) return
+    const min = Number(microAdminSettings.min_amount_usd)
+    const max = Number(microAdminSettings.max_amount_usd)
+    const fee = Number(microAdminSettings.fee_percent)
+    if (!Number.isFinite(min) || min < 1 || !Number.isFinite(max) || max < min || !Number.isFinite(fee) || fee < 0 || fee > 25) {
+      setNotice('Проверьте лимиты и комиссию: минимум от $1, максимум не ниже минимума, комиссия 0–25%.')
+      return
+    }
+    setMicroSettingsSaving(true)
+    try {
+      const { error } = await supabase.rpc('admin_update_micro_exchange_settings', {
+        p_enabled: microAdminSettings.enabled,
+        p_min_amount_usd: min,
+        p_max_amount_usd: max,
+        p_fee_percent: fee
+      })
+      if (error) throw error
+      setNotice('Настройки Micro Exchange сохранены.')
+      await loadAdminData()
+    } catch (error) {
+      setNotice('Не удалось сохранить настройки Micro Exchange: ' + (error.message || 'ошибка сервера'))
+    } finally { setMicroSettingsSaving(false) }
   }
 
   async function issueCard(e) {
@@ -301,7 +331,13 @@ function App() {
   }
 
   useEffect(() => {
-    if (tab === 'admin' && isAdmin) { loadAdminData(); loadAdminUsers(''); loadAnalytics() }
+    if (tab === 'admin' && isAdmin) {
+      loadAdminData(); loadAdminUsers(''); loadAnalytics()
+      supabase.from('micro_exchange_settings').select('*').eq('id', true).maybeSingle().then(({ data, error }) => {
+        if (error) { setNotice('Настройки Micro Exchange: ' + error.message); return }
+        if (data) setMicroAdminSettings({ enabled: data.enabled, min_amount_usd: String(data.min_amount_usd), max_amount_usd: String(data.max_amount_usd), fee_percent: String(data.fee_percent), provider_ready: data.provider_ready })
+      })
+    }
   }, [tab, isAdmin])
 
   useEffect(() => {
@@ -2475,6 +2511,22 @@ function App() {
               </>}
           </div>
           {user && isAdmin && <div className="panel">
+            <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'micro-settings'} onClick={() => setAdminOpenSection(value => value === 'micro-settings' ? '' : 'micro-settings')}>
+              <span>Управление Micro Exchange</span><span>{adminOpenSection === 'micro-settings' ? '↑' : '↓'}</span>
+            </button>
+            {adminOpenSection === 'micro-settings' && <>
+              <p className="muted">Настройки сохраняются в Supabase. Включение приёма заявок защищено: без подтверждённого платёжного партнёра система не разрешит активировать обмен.</p>
+              <form className="listing-form" onSubmit={saveMicroAdminSettings}>
+                <label>Минимальная сумма, USD<input type="number" min="1" step="0.01" value={microAdminSettings.min_amount_usd} onChange={e => setMicroAdminSettings(v => ({ ...v, min_amount_usd: e.target.value }))} required /></label>
+                <label>Максимальная сумма, USD<input type="number" min="1" step="0.01" value={microAdminSettings.max_amount_usd} onChange={e => setMicroAdminSettings(v => ({ ...v, max_amount_usd: e.target.value }))} required /></label>
+                <label>Комиссия, %<input type="number" min="0" max="25" step="0.01" value={microAdminSettings.fee_percent} onChange={e => setMicroAdminSettings(v => ({ ...v, fee_percent: e.target.value }))} required /></label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><input type="checkbox" checked={microAdminSettings.enabled} onChange={e => setMicroAdminSettings(v => ({ ...v, enabled: e.target.checked }))} /> Разрешить приём заявок</label>
+                <div className="micro-estimate"><div><span>Платёжный партнёр</span><b>{microAdminSettings.provider_ready ? 'Подключён и подтверждён' : 'Не подключён — приём заявок заблокирован'}</b></div><div><span>Режим</span><b>{microAdminSettings.enabled && microAdminSettings.provider_ready ? 'Активен' : 'Приём заявок выключен'}</b></div></div>
+                <button type="submit" className="primary" disabled={microSettingsSaving}>{microSettingsSaving ? 'Сохраняем...' : 'Сохранить настройки'}</button>
+              </form>
+            </>}
+          </div>}
+          {user && isAdmin && <div className="panel">
             <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'users'} onClick={() => setAdminOpenSection(value => value === 'users' ? '' : 'users')}>
               <span>Зарегистрированные пользователи</span><span>{adminUsers.length} в выборке {adminOpenSection === 'users' ? '↑' : '↓'}</span>
             </button>
@@ -2599,6 +2651,10 @@ function App() {
                                 <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_withdrawal', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка на вывод отклонена.')}>Отклонить</button>
                               </>}
                               {table.name === 'exchange_requests' && ['pending','quoted'].includes(row.status) && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_reject_exchange', { p_request_id: row.id, p_note: 'Обмен отклонён администратором.' }, 'Заявка на обмен отклонена.')}>Отклонить</button>}
+                              {table.name === 'micro_exchange_requests' && ['pending','reviewing'].includes(row.status) && <>
+                                {row.status === 'pending' && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'reviewing', p_note: 'Заявка взята на ручную проверку.' }, 'Заявка Micro Exchange взята на проверку.')}>На проверку</button>}
+                                <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_review_micro_exchange', { p_request_id: row.id, p_status: 'rejected', p_note: 'Отклонено администратором.' }, 'Заявка Micro Exchange отклонена.')}>Отклонить</button>
+                              </>}
                             </td>
                           </tr>)}
                         </tbody>
