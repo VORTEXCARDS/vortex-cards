@@ -1523,3 +1523,12 @@ body{
 .public-auth-panel form{width:100%!important}
 .public-auth-heading{min-height:34px!important}
 @media(max-width:520px){.public-auth-panel{min-height:min(520px,calc(100dvh - 20px))!important}}
+
+/* Make the trust note as compact as the overview action buttons */
+.overview-bottom{min-height:68px;height:68px;box-sizing:border-box;display:flex;align-items:center;flex-wrap:nowrap;gap:12px;margin-top:9px;padding:10px 13px;border-radius:13px}
+.overview-bottom-icon{width:39px;height:39px;flex:0 0 39px;border-radius:11px}
+.overview-bottom>div:nth-child(2){min-width:0;flex:1}
+.overview-bottom .eyebrow{font-size:9px;letter-spacing:1.2px}
+.overview-bottom h3{margin:3px 0 0;font-size:13px;line-height:1.25}
+.overview-bottom p{display:none}
+@media(max-width:760px){.overview-bottom{height:68px;min-height:68px;align-items:center;flex-wrap:nowrap;padding:10px 13px}.overview-bottom>div:nth-child(2){min-width:0}.overview-bottom h3{font-size:12px}}
