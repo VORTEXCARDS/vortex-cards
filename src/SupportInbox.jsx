@@ -33,7 +33,8 @@ export default function SupportInbox({supabaseClient,user,isAdmin=false,isModera
    .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_support_messages'},()=>{loadThreads();if(selected)loadMessages(selected.id)})
    .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_support_threads'},()=>loadThreads())
    .subscribe()
-  return()=>{supabaseClient.removeChannel(channel)}
+  const timer=window.setInterval(()=>{loadThreads();if(selected)loadMessages(selected.id)},8000)
+  return()=>{window.clearInterval(timer);supabaseClient.removeChannel(channel)}
  },[supabaseClient,loadThreads,loadMessages,selected?.id])
  async function createThread(e){
   e.preventDefault();if(!subject.trim()||first.trim().length<3)return
