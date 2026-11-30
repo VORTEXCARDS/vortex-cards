@@ -729,6 +729,7 @@ function App() {
 
   const translations = {
   "uk": {
+    "Скачать приложение": "Завантажити застосунок",
     "Маленькие суммы.": "Малі суми.",
     "Понятный обмен.": "Зрозумілий обмін.",
     "Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.": "Дошка оголошень для купівлі та продажу криптовалюти. Розміщуйте пропозиції від еквівалента $1 — без зайвих розділів і складних умов.",
@@ -1133,6 +1134,7 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Керуйте профілем і власними оголошеннями."
   },
   "en": {
+    "Скачать приложение": "Install app",
     "Маленькие суммы.": "Small amounts.",
     "Понятный обмен.": "Simple exchanges.",
     "Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.": "A board for buying and selling cryptocurrency. Post offers from the equivalent of $1, with clear terms and no clutter.",
@@ -1543,6 +1545,7 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Manage your profile and your listings."
   },
   "de": {
+    "Скачать приложение": "App installieren",
     "Маленькие суммы.": "Kleine Beträge.",
     "Понятный обмен.": "Einfacher Tausch.",
     "Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.": "Eine Plattform für Kauf- und Verkaufsangebote von Kryptowährungen ab 1 $ – übersichtlich und ohne unnötige Bereiche.",
@@ -1951,6 +1954,7 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Verwalten Sie Ihr Profil und Ihre Anzeigen."
   },
   "fr": {
+    "Скачать приложение": "Installer l’application",
     "Маленькие суммы.": "Petits montants.",
     "Понятный обмен.": "Échanges simples.",
     "Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.": "Une plateforme d’annonces pour acheter et vendre des cryptomonnaies dès l’équivalent de 1 $ — simplement et sans rubriques inutiles.",
@@ -2980,6 +2984,7 @@ function App() {
         <div className="brand-mark"><span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+          <button type="button" className="outline public-install-button" onClick={handleInstall}>{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
           <button type="button" className="outline" onClick={() => openPublicAuth('login')}>Войти</button>
           <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Зарегистрироваться</button>
         </div>
