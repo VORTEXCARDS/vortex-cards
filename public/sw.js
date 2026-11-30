@@ -1,4 +1,4 @@
-// VORTEX UNIT Push Service Worker
+// 100¢ЕНТОВ Push Service Worker
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
@@ -11,11 +11,11 @@ self.addEventListener('push', event => {
   let payload = {};
   try { payload = event.data ? event.data.json() : {}; }
   catch (_) { payload = { body: event.data ? event.data.text() : '' }; }
-  const title = payload.title || 'VORTEX UNIT';
+  const title = payload.title || '100¢ЕНТОВ';
   const options = {
     body: payload.body || 'У вас новое уведомление.',
-    icon: '/vortex-cards/icon-vortex-unit-20261126-v2.svg',
-    badge: '/vortex-cards/icon-vortex-unit-20261126-v2.svg',
+    icon: '/vortex-cards/favicon.svg?v=4',
+    badge: '/vortex-cards/favicon.svg?v=4',
     data: { url: payload.url || '/vortex-cards/' },
     tag: payload.tag || 'vortex-unit-notification'
   };
