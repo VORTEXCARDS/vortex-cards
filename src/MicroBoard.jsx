@@ -183,12 +183,13 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       .select('id,user_id,username,direction,asset_code,network,amount,target_asset_code,target_network,target_amount,usd_value,premium_percent,status,created_at')
       .order('created_at',{ascending:false}).limit(200)
     if(view==='mine') query=query.eq('user_id',user?.id || '00000000-0000-0000-0000-000000000000')
+    else if(isAdmin || isModerator) query=query.in('status',['active','hidden'])
     else query=query.eq('status','active')
     const {data,error}=await query
     if(error) { onNotice(t.failed+' '+error.message); setRows([]) }
     else setRows(data||[])
     setLoading(false)
-  },[supabaseClient,user?.id,view,onNotice,t.failed])
+  },[supabaseClient,user?.id,view,isAdmin,isModerator,onNotice,t.failed])
 
   const loadReports = useCallback(async () => {
     if(!isAdmin && !isModerator) return
@@ -313,7 +314,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       <div className="mb-form-heading"><h3>{t.create}</h3><button type="button" className="mb-icon" onClick={()=>setShowForm(false)}><X size={18}/></button></div>
       <div className="mb-direction-select"><button type="button" className={direction==='sell'?'active':''} onClick={()=>setDirection('sell')}>{t.sell}</button><button type="button" className={direction==='buy'?'active':''} onClick={()=>setDirection('buy')}>{t.buy}</button></div>
       <div className="mb-form-grid">
-        <label>{direction==='sell'?t.sellAsset:t.buyAsset}<select value={asset} onChange={e=>{setAsset(e.target.value);setNetwork(ASSETS[e.target.value].networks[0])}}>{Object.keys(ASSETS).map(code=><option key={code}>{code}</option>)}</select></label>
+        <label>{direction==='sell'?t.sellAsset:t.buyAsset}<select value={asset} onChange={e=>{const next=e.target.value;setAsset(next);setNetwork(ASSETS[next].networks[0]);if(next===target){const alternative=Object.keys(ASSETS).find(code=>code!==next);setTarget(alternative);setTargetNetwork(ASSETS[alternative].networks[0])}}}>{Object.keys(ASSETS).map(code=><option key={code}>{code}</option>)}</select></label>
         <label>{t.network}<select value={network} onChange={e=>setNetwork(e.target.value)}>{ASSETS[asset].networks.map(n=><option key={n}>{n}</option>)}</select></label>
         <label>{t.amount}<input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)} required/></label>
         <label>{direction==='sell'?t.receive:t.pay}<select value={target} onChange={e=>{setTarget(e.target.value);setTargetNetwork(ASSETS[e.target.value].networks[0])}}>{Object.keys(ASSETS).filter(code=>code!==asset).map(code=><option key={code}>{code}</option>)}</select></label>
