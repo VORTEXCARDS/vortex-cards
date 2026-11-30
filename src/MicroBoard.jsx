@@ -292,7 +292,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     if(error) onNotice(error.message)
     else {
       onNotice(t.delete+' — OK')
-      await Promise.all([loadListings(),loadStaffListings(),loadReports(),loadAudit()])
+      await Promise.all([loadListings(),loadStaffListings(),loadReports(),isAdmin?loadAudit():Promise.resolve()])
     }
   }
 
