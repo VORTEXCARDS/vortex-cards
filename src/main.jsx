@@ -2911,38 +2911,38 @@ function App() {
         </section> : <>
         <section className="public-hero public-hero-premium">
           <div className="public-copy">
-            <div className="public-eyebrow"><span className="live-dot" /> 100¢ЕНТОВ <i>·</i> DIGITAL PLATFORM</div>
-            <h1>Небольшие суммы.<br /><span>Большие возможности.</span></h1>
-            <p>Доска объявлений для небольших обменов криптовалюты. Минимальная сумма — эквивалент $1.</p>
+            <div className="public-eyebrow"><span className="live-dot" /> 100¢ЕНТОВ <i>·</i> МИКРООБМЕН</div>
+            <h1>Маленькие суммы.<br /><span>Понятный обмен.</span></h1>
+            <p>Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.</p>
             <div className="public-cta">
-              <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><Sparkles size={17} /> Начать сейчас</button>
-              <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Уже есть аккаунт</button>
+              <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={18} /> Создать аккаунт</button>
+              <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Войти</button>
             </div>
-            <div className="public-trust-line"><Shield size={16} /> Прозрачные условия. Контроль над аккаунтом. Поддержка.</div>
+            <div className="public-trust-line"><Shield size={17} /> Объявления модерируются. Поддержка — внутри платформы.</div>
           </div>
           <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
             <div className="brand-orbit brand-orbit-one" />
             <div className="brand-orbit brand-orbit-two" />
             <div className="brand-emblem" aria-hidden="true"><span className="hero-cent-coin">¢</span></div>
             <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
-            <div className="brand-visual-caption">MOVE SMALL. THINK BIG.</div>
-            <div className="visual-chip visual-chip-top"><Wallet size={17}/> ОБМЕН ОТ $1</div>
-            <div className="visual-chip visual-chip-bottom"><Shield size={17}/> ПОДДЕРЖКА И МОДЕРАЦИЯ</div>
+            <div className="brand-visual-caption">ОБМЕН ОТ $1</div>
+            <div className="visual-chip visual-chip-top"><Wallet size={17}/> ПРОДАМ · КУПЛЮ</div>
+            <div className="visual-chip visual-chip-bottom"><Shield size={17}/> ПОДДЕРЖКА КОМАНДЫ</div>
           </div>
         </section>
         <section className="public-intro">
-          <div className="public-section-kicker">100¢ЕНТОВ · МИКРООБМЕН</div>
-          <h2>Два направления. Одна простая доска.</h2>
-          <p>Публикуйте объявления «Продам» и «Куплю», выбирайте валюту и сеть. Минимальная сумма — эквивалент $1.</p>
+          <div className="public-section-kicker">КАК ЭТО РАБОТАЕТ</div>
+          <h2>Всё просто — три шага</h2>
+          <p>Только необходимые функции для небольших криптовалютных сумм.</p>
         </section>
         <section className="public-features public-features-premium">
-          <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>Продам и Куплю</b><span>Два простых раздела для объявлений о покупке и продаже криптовалюты от $1.</span></article>
-          <article><div className="feature-icon"><Shield size={22}/></div><b>Понятные условия</b><span>В объявлении видны сумма, криптовалюта, сеть и расчётная сумма получения.</span></article>
-          <article><div className="feature-icon"><Users size={22}/></div><b>Поддержка и модерация</b><span>Вопросы и жалобы рассматривают администратор и модераторы через внутреннюю поддержку. Прямого общения между пользователями нет.</span></article>
+          <article><div className="feature-icon"><UserRound size={22}/></div><b>1. Создайте аккаунт</b><span>Зарегистрируйтесь, чтобы размещать объявления и управлять ими.</span></article>
+          <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>2. Выберите направление</b><span>Опубликуйте объявление «Продам» или «Куплю», укажите валюту, сеть и сумму.</span></article>
+          <article><div className="feature-icon"><Shield size={22}/></div><b>3. Получите поддержку</b><span>Объявления проходят модерацию. Для вопросов и жалоб есть внутренняя служба поддержки. Прямого общения между пользователями нет.</span></article>
         </section>
         <section className="public-bottom-cta">
-          <div><span className="public-section-kicker">100¢ЕНТОВ</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
-          <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Создать аккаунт <span>→</span></button>
+          <div><span className="public-section-kicker">МИНИМУМ ЛИШНЕГО</span><h2>Начните с небольшого обмена</h2><p>Минимальная сумма объявления — эквивалент 1 доллара США. Платформа не хранит и не переводит криптовалюту.</p></div>
+          <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Зарегистрироваться <span>→</span></button>
         </section>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
