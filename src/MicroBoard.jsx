@@ -334,7 +334,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       <div className="mb-quote"><span>{t.rate}: <b>{format(targetAmount)} {target}</b></span><span>{t.premium}: <b>5%</b></span></div>
       <p className="mb-muted">{t.premiumInfo} {t.quoteTime}</p>
       {publishError&&<div className="mb-alert" role="alert"><AlertCircle size={16}/>{publishError}</div>}
-      <button type="submit" className="mb-primary" disabled={!canPublish}>{saving?t.publishing:t.publish}</button>
+      <button type="button" className="mb-primary" disabled={!canPublish} onClick={publish}>{saving?t.publishing:t.publish}</button>
     </form>}
     {reporting&&<div className="mb-modal"><form onSubmit={reportListing}><h3>{t.report}</h3><textarea value={reportReason} onChange={e=>setReportReason(e.target.value)} minLength={3} maxLength={500} placeholder={t.reason} required/><div><button type="button" className="mb-ghost" onClick={()=>{setReporting(null);setReportReason('')}}>{t.cancel}</button><button type="submit" className="mb-primary">{t.send}</button></div></form></div>}
     {loading?<p className="mb-muted">{t.loading}</p>:visibleRows.length===0?<div className="mb-empty">{t.empty}</div>:<div className="mb-list">{visibleRows.map(row=><Listing key={row.id} row={row}/>)}</div>}
