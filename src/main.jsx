@@ -1108,6 +1108,8 @@ function App() {
     "Место встреч VORTEX UNIT": "Місце зустрічей VORTEX UNIT",
     "Общайтесь, задавайте вопросы, делитесь опытом и помогайте друг другу. Здесь участники и команда VORTEX UNIT на связи.": "Спілкуйтеся, ставте запитання, діліться досвідом і допомагайте одне одному. Тут учасники та команда VORTEX UNIT на зв’язку.",
     "Общий чат — сердце сообщества": "Загальний чат — серце спільноти",
+    "Обмен от $1": "Обмін від $1",
+    "Минимальная сумма обмена — эквивалент 1 доллара США.": "Мінімальна сума обміну — еквівалент 1 долара США.",
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1487,6 +1489,8 @@ function App() {
     "Место встреч VORTEX UNIT": "The VORTEX UNIT meeting place",
     "Общайтесь, задавайте вопросы, делитесь опытом и помогайте друг другу. Здесь участники и команда VORTEX UNIT на связи.": "Chat, ask questions, share experience and help each other. Members and the VORTEX UNIT team are here.",
     "Общий чат — сердце сообщества": "The community is at the heart of VORTEX UNIT",
+    "Обмен от $1": "Exchange from $1",
+    "Минимальная сумма обмена — эквивалент 1 доллара США.": "Minimum exchange amount: the equivalent of 1 US dollar.",
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1864,6 +1868,8 @@ function App() {
     "Место встреч VORTEX UNIT": "Der Treffpunkt von VORTEX UNIT",
     "Общайтесь, задавайте вопросы, делитесь опытом и помогайте друг другу. Здесь участники и команда VORTEX UNIT на связи.": "Tauschen Sie sich aus, stellen Sie Fragen und helfen Sie einander. Mitglieder und das VORTEX UNIT-Team sind hier.",
     "Общий чат — сердце сообщества": "Der Community-Chat ist das Herz der Gemeinschaft",
+    "Обмен от $1": "Tausch ab $1",
+    "Минимальная сумма обмена — эквивалент 1 доллара США.": "Mindesttauschbetrag: Gegenwert von 1 US-Dollar.",
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2225,6 +2231,8 @@ function App() {
     "Место встреч VORTEX UNIT": "Le lieu de rencontre de VORTEX UNIT",
     "Общайтесь, задавайте вопросы, делитесь опытом и помогайте друг другу. Здесь участники и команда VORTEX UNIT на связи.": "Discutez, posez vos questions, partagez votre expérience et entraidez-vous. Les membres et l’équipe VORTEX UNIT sont présents ici.",
     "Общий чат — сердце сообщества": "Le chat est au cœur de la communauté",
+    "Обмен от $1": "Échange dès 1 $",
+    "Минимальная сумма обмена — эквивалент 1 доллара США.": "Montant minimum d’échange : l’équivalent de 1 dollar américain.",
   },
 }
 
@@ -2539,6 +2547,7 @@ function App() {
         <span>VORTEX <b>UNIT</b></span>
       </div>
       <div className="top-actions">
+        <div className="exchange-from-badge" title={t('Минимальная сумма обмена — эквивалент 1 доллара США.')}><b>{t('Обмен от $1')}</b><span>{t('Минимальная сумма обмена — эквивалент 1 доллара США.')}</span></div>
         {user && <button type="button" className={`community-top-link ${tab === 'chat' ? 'active' : ''}`} onClick={() => { setTab('chat'); setChatUnread(0); setMenu(false) }}>
           <MessageCircle size={17}/><span>{t('Чат сообщества')}</span>{chatUnread > 0 && <b>{chatUnread > 99 ? '99+' : chatUnread}</b>}
         </button>}
@@ -2635,7 +2644,7 @@ function App() {
               <h2>Маленькая сумма.<br/><span>Удобный вывод.</span></h2>
               <p>Планируйте обмен небольших криптовалютных остатков на получение средств через банковского партнёра.</p>
             </div>
-            <div className="micro-minimum"><span>МИНИМАЛЬНАЯ СУММА</span><b>$1</b><small>Для предварительной заявки</small></div>
+            <div className="micro-minimum"><span>{t('Обмен от $1')}</span><b>$1</b><small>{t('Минимальная сумма обмена — эквивалент 1 доллара США.')}</small></div>
           </div>
           <div className="micro-layout">
             <form className="panel micro-form" onSubmit={e => {
