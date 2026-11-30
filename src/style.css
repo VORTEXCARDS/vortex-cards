@@ -1264,3 +1264,27 @@ footer{margin-top:42px}
 @media(max-width:800px){
  .brand-gem{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;flex:0 0 34px!important}
 }
+
+
+/* Hero emblem updated to match the 100¢ЕНТОВ coin identity */
+.public-brand-visual .brand-emblem{
+  width:184px;height:184px;flex:0 0 184px;
+  display:grid;place-items:center;
+  border:2px solid #e8b957;border-radius:50%;
+  background:radial-gradient(circle at 34% 27%,#34465b 0%,#14243a 54%,#071326 100%);
+  box-shadow:inset 0 0 0 7px #ffffff0a,inset 0 0 26px #f5bd4b16,0 0 0 5px #dca63a20,0 0 38px #e5ad3c35;
+  transform:none;
+}
+.public-brand-visual .hero-cent-coin{
+  display:grid;place-items:center;width:72%;height:72%;
+  border:2px solid #f5cd7b;border-radius:50%;
+  color:#ffda83;font-family:Arial,sans-serif;font-size:112px;
+  font-weight:900;line-height:1;text-shadow:0 2px 5px #0008,0 0 20px #f5bd4b66;
+  box-shadow:inset 0 0 0 3px #ffffff0d;
+}
+.public-brand-visual .brand-visual-name{letter-spacing:0}
+.public-brand-visual .brand-visual-name span{color:#ffc64d}
+@media(max-width:800px){
+ .public-brand-visual .brand-emblem{width:156px;height:156px;flex-basis:156px}
+ .public-brand-visual .hero-cent-coin{font-size:94px}
+}
