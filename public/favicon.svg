@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#090910"/>
-  <path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" stroke-width="24" stroke-linejoin="round"/>
-  <path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe49a"/><stop offset=".5" stop-color="#e8a832"/><stop offset="1" stop-color="#8e5711"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9bb4d2"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#071326"/>
+<circle cx="256" cy="256" r="202" fill="none" stroke="#126bb1" stroke-width="9" opacity=".7"/>
+<path d="M94 178a180 180 0 0 1 306-48l26 31" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+<path d="m390 111 38 50-63 5" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M418 334a180 180 0 0 1-306 48l-26-31" fill="none" stroke="#168fe8" stroke-width="20" stroke-linecap="round"/>
+<path d="m122 401-38-50 63-5" fill="none" stroke="#168fe8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50%" y="55%" text-anchor="middle" font-family="Arial,sans-serif" font-size="138" font-weight="900" fill="url(#silver)">100</text>
+<text x="50%" y="76%" text-anchor="middle" font-family="Arial,sans-serif" font-size="108" font-weight="900" fill="url(#gold)">¢</text>
 </svg>
