@@ -9,6 +9,7 @@ import {
 import './style.css'
 import WantedSection from './WantedSection.jsx'
 import MicroBoard from './MicroBoard.jsx'
+import SupportInbox from './SupportInbox.jsx'
 
 try { sessionStorage.removeItem('vortex-startup-reload') } catch (_) {}
 
@@ -2729,7 +2730,7 @@ function App() {
         </section>}
 
 
-        {tab === 'support' && <SupportCenter userEmail={user?.email} language={language} />}
+        {tab === 'support' && <SupportInbox supabaseClient={supabase} user={user} isAdmin={isAdmin} isModerator={isModerator} language={language} onNotice={setNotice} />}
 
         {tab === 'admin' && <div>
           <div className="panel">
