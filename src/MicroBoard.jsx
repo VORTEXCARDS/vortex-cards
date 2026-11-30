@@ -28,7 +28,7 @@ const COPY = {
     sameAsset:'Выберите две разные криптовалюты.', networkError:'Выберите сеть для каждой криптовалюты.',
     success:'Объявление опубликовано.', close:'Снять объявление', closed:'Объявление снято.', report:'Пожаловаться',
     reported:'Жалоба отправлена модераторам.', reason:'Причина жалобы', send:'Отправить', cancel:'Отмена',
-    moderation:'Модерация объявлений', pending:'Активные объявления', reports:'Жалобы', hide:'Скрыть объявление',
+    moderation:'Модерация объявлений', tabListings:'Объявления', tabReports:'Жалобы', tabModerators:'Модераторы', tabAudit:'Журнал действий', audit:'Журнал действий', noAudit:'Записей пока нет.', pending:'Активные объявления', reports:'Жалобы', hide:'Скрыть объявление',
     restore:'Вернуть объявление', noReports:'Новых жалоб нет.', noMine:'У вас пока нет объявлений.',
     staff:'Команда площадки', moderatorId:'UUID пользователя для назначения модератором',
     addModerator:'Назначить модератора', removeModerator:'Снять права', moderators:'Модераторы',
@@ -51,7 +51,7 @@ const COPY = {
     sameAsset:'Оберіть дві різні криптовалюти.', networkError:'Оберіть мережу для кожної криптовалюти.',
     success:'Оголошення опубліковано.', close:'Зняти оголошення', closed:'Оголошення знято.', report:'Поскаржитися',
     reported:'Скаргу надіслано модераторам.', reason:'Причина скарги', send:'Надіслати', cancel:'Скасувати',
-    moderation:'Модерація оголошень', pending:'Активні оголошення', reports:'Скарги', hide:'Приховати оголошення',
+    moderation:'Модерація оголошень', tabListings:'Оголошення', tabReports:'Скарги', tabModerators:'Модератори', tabAudit:'Журнал дій', audit:'Журнал дій', noAudit:'Записів поки немає.', pending:'Активні оголошення', reports:'Скарги', hide:'Приховати оголошення',
     restore:'Повернути оголошення', noReports:'Нових скарг немає.', noMine:'У вас поки немає оголошень.',
     staff:'Команда майданчика', moderatorId:'UUID користувача для призначення модератором',
     addModerator:'Призначити модератора', removeModerator:'Зняти права', moderators:'Модератори',
@@ -74,7 +74,7 @@ const COPY = {
     sameAsset:'Choose two different cryptocurrencies.', networkError:'Choose a network for each cryptocurrency.',
     success:'Listing published.', close:'Close listing', closed:'Listing closed.', report:'Report',
     reported:'Your report was sent to moderators.', reason:'Report reason', send:'Send', cancel:'Cancel',
-    moderation:'Listing moderation', pending:'Active listings', reports:'Reports', hide:'Hide listing',
+    moderation:'Listing moderation', tabListings:'Listings', tabReports:'Reports', tabModerators:'Moderators', tabAudit:'Activity log', audit:'Activity log', noAudit:'No activity yet.', pending:'Active listings', reports:'Reports', hide:'Hide listing',
     restore:'Restore listing', noReports:'No new reports.', noMine:'You have no listings yet.',
     staff:'Marketplace team', moderatorId:'User UUID to appoint as moderator',
     addModerator:'Appoint moderator', removeModerator:'Remove role', moderators:'Moderators',
@@ -97,7 +97,7 @@ const COPY = {
     sameAsset:'Wählen Sie zwei verschiedene Kryptowährungen.', networkError:'Wählen Sie für jede Kryptowährung ein Netzwerk.',
     success:'Anzeige veröffentlicht.', close:'Anzeige schließen', closed:'Anzeige geschlossen.', report:'Melden',
     reported:'Meldung an die Moderation gesendet.', reason:'Meldegrund', send:'Senden', cancel:'Abbrechen',
-    moderation:'Anzeigenmoderation', pending:'Aktive Anzeigen', reports:'Meldungen', hide:'Anzeige ausblenden',
+    moderation:'Anzeigenmoderation', tabListings:'Anzeigen', tabReports:'Meldungen', tabModerators:'Moderatoren', tabAudit:'Aktivitätsprotokoll', audit:'Aktivitätsprotokoll', noAudit:'Noch keine Einträge.', pending:'Aktive Anzeigen', reports:'Meldungen', hide:'Anzeige ausblenden',
     restore:'Anzeige wiederherstellen', noReports:'Keine neuen Meldungen.', noMine:'Sie haben noch keine Anzeigen.',
     staff:'Plattformteam', moderatorId:'Benutzer-UUID für die Moderatorenrolle',
     addModerator:'Moderator ernennen', removeModerator:'Rolle entfernen', moderators:'Moderatoren',
@@ -120,7 +120,7 @@ const COPY = {
     sameAsset:'Choisissez deux cryptomonnaies différentes.', networkError:'Choisissez un réseau pour chaque cryptomonnaie.',
     success:'Annonce publiée.', close:'Clore l’annonce', closed:'Annonce clôturée.', report:'Signaler',
     reported:'Votre signalement a été envoyé aux modérateurs.', reason:'Motif du signalement', send:'Envoyer', cancel:'Annuler',
-    moderation:'Modération des annonces', pending:'Annonces actives', reports:'Signalements', hide:'Masquer l’annonce',
+    moderation:'Modération des annonces', tabListings:'Annonces', tabReports:'Signalements', tabModerators:'Modérateurs', tabAudit:'Journal', audit:'Journal d’activité', noAudit:'Aucune activité pour le moment.', pending:'Annonces actives', reports:'Signalements', hide:'Masquer l’annonce',
     restore:'Restaurer l’annonce', noReports:'Aucun nouveau signalement.', noMine:'Vous n’avez pas encore d’annonces.',
     staff:'Équipe de la plateforme', moderatorId:'UUID de l’utilisateur à nommer modérateur',
     addModerator:'Nommer modérateur', removeModerator:'Retirer le rôle', moderators:'Modérateurs',
@@ -141,6 +141,8 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
   const [view,setView] = useState('all')
   const [rows,setRows] = useState([])
   const [reports,setReports] = useState([])
+  const [staffTab,setStaffTab] = useState('listings')
+  const [auditRows,setAuditRows] = useState([])
   const [moderators,setModerators] = useState([])
   const [quotes,setQuotes] = useState({})
   const [quoteError,setQuoteError] = useState('')
@@ -203,10 +205,20 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     else setModerators(data||[])
   },[supabaseClient,isAdmin,onNotice])
 
+  const loadAudit = useCallback(async () => {
+    if(!isAdmin) return
+    const {data,error}=await supabaseClient.from('micro_board_audit_log')
+      .select('id,actor_id,action,listing_id,target_user_id,details,created_at')
+      .order('created_at',{ascending:false}).limit(100)
+    if(error) onNotice(error.message)
+    else setAuditRows(data||[])
+  },[supabaseClient,isAdmin,onNotice])
+
   useEffect(()=>{loadListings()},[loadListings])
   useEffect(()=>{loadQuotes()},[loadQuotes])
   useEffect(()=>{if(isAdmin||isModerator) loadReports()},[isAdmin,isModerator,loadReports])
   useEffect(()=>{if(isAdmin) loadModerators()},[isAdmin,loadModerators])
+  useEffect(()=>{if(isAdmin) loadAudit()},[isAdmin,loadAudit])
   useEffect(()=>{
     const channel=supabaseClient.channel('micro-board-live')
       .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_listings'},()=>loadListings())
@@ -340,9 +352,25 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     {loading?<p className="mb-muted">{t.loading}</p>:visibleRows.length===0?<div className="mb-empty">{t.empty}</div>:<div className="mb-list">{visibleRows.map(row=><Listing key={row.id} row={row}/>)}</div>}
     {(isAdmin||isModerator)&&<section className="mb-staff">
       <h3><Shield size={18}/>{t.moderation}</h3>
-      <div className="mb-staff-tools"><span>{t.reports}: {reports.length}</span><button className="mb-ghost" onClick={loadReports}>{t.refresh}</button></div>
-      {reports.length===0?<p className="mb-muted">{t.noReports}</p>:reports.map(report=><div className="mb-report" key={report.report_id}><div><b>{report.username||report.user_id}</b><p>{report.reason}</p><small>{report.asset_code} → {report.target_asset_code}</small></div><button className="mb-danger" onClick={()=>moderate(report.listing_id,'hidden')}>{t.hide}</button></div>)}
-      {isAdmin&&<div className="mb-moderators"><h4>{t.moderators}</h4><form onSubmit={setModerator}><input value={moderatorId} onChange={e=>setModeratorId(e.target.value)} placeholder={t.moderatorId}/><button className="mb-primary">{t.addModerator}</button></form>{moderators.map(m=><div className="mb-report" key={m.user_id}><span>{m.username||m.user_id}</span><button className="mb-danger" onClick={()=>removeModerator(m.user_id)}>{t.removeModerator}</button></div>)}</div>}
+      <div className="mb-staff-tabs">
+        <button className={staffTab==='listings'?'active':''} onClick={()=>setStaffTab('listings')}>{t.tabListings} ({rows.filter(r=>r.status==='active'||r.status==='hidden').length})</button>
+        <button className={staffTab==='reports'?'active':''} onClick={()=>setStaffTab('reports')}>{t.tabReports} ({reports.length})</button>
+        {isAdmin&&<button className={staffTab==='moderators'?'active':''} onClick={()=>setStaffTab('moderators')}>{t.tabModerators}</button>}
+        {isAdmin&&<button className={staffTab==='audit'?'active':''} onClick={()=>setStaffTab('audit')}>{t.tabAudit}</button>}
+      </div>
+      {staffTab==='listings'&&<>
+        <div className="mb-staff-tools"><span>{t.pending}: {rows.filter(r=>r.status==='active'||r.status==='hidden').length}</span><button className="mb-ghost" onClick={loadListings}>{t.refresh}</button></div>
+        {rows.filter(r=>r.status==='active'||r.status==='hidden').length===0?<p className="mb-muted">{t.empty}</p>:<div className="mb-list">{rows.filter(r=>r.status==='active'||r.status==='hidden').map(row=><Listing key={'staff-'+row.id} row={row}/>)}</div>}
+      </>}
+      {staffTab==='reports'&&<>
+        <div className="mb-staff-tools"><span>{t.reports}: {reports.length}</span><button className="mb-ghost" onClick={loadReports}>{t.refresh}</button></div>
+        {reports.length===0?<p className="mb-muted">{t.noReports}</p>:reports.map(report=><div className="mb-report" key={report.report_id}><div><b>{report.username||report.user_id}</b><p>{report.reason}</p><small>{report.asset_code} → {report.target_asset_code}</small></div><button className="mb-danger" onClick={()=>moderate(report.listing_id,'hidden')}>{t.hide}</button></div>)}
+      </>}
+      {isAdmin&&staffTab==='moderators'&&<div className="mb-moderators"><h4>{t.moderators}</h4><form onSubmit={setModerator}><input value={moderatorId} onChange={e=>setModeratorId(e.target.value)} placeholder={t.moderatorId}/><button className="mb-primary">{t.addModerator}</button></form>{moderators.length===0?<p className="mb-muted">—</p>:moderators.map(m=><div className="mb-report" key={m.user_id}><span>{m.username||m.user_id}</span><button className="mb-danger" onClick={()=>removeModerator(m.user_id)}>{t.removeModerator}</button></div>)}</div>}
+      {isAdmin&&staffTab==='audit'&&<>
+        <div className="mb-staff-tools"><span>{t.audit}: {auditRows.length}</span><button className="mb-ghost" onClick={loadAudit}>{t.refresh}</button></div>
+        {auditRows.length===0?<p className="mb-muted">{t.noAudit}</p>:<div className="mb-audit-list">{auditRows.map(item=><div className="mb-audit-row" key={item.id}><b>{item.action}</b><span>{new Date(item.created_at).toLocaleString()}</span><small>Actor: {item.actor_id||'—'}{item.listing_id?' · Listing: '+item.listing_id:''}{item.target_user_id?' · User: '+item.target_user_id:''}</small>{item.details&&Object.keys(item.details).length>0&&<small>{JSON.stringify(item.details)}</small>}</div>)}</div>}
+      </>}
     </section>}
   </section>
 }
