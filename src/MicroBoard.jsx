@@ -159,7 +159,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
 
   const loadQuotes = useCallback(async () => {
     try {
-      const {data,error}=await supabaseClient.functions.invoke('micro-board-rates')
+      const {data,error}=await supabaseClient.functions.invoke('super-function')
       if(error) throw error
       const next={}
       for(const code of Object.keys(ASSETS)){
