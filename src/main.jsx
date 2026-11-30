@@ -729,6 +729,8 @@ function App() {
 
   const translations = {
   "uk": {
+    "Продам": "Продам",
+    "Куплю": "Куплю",
     "Скачать приложение": "Завантажити застосунок",
     "Маленькие суммы.": "Малі суми.",
     "Понятный обмен.": "Зрозумілий обмін.",
@@ -1134,6 +1136,8 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Керуйте профілем і власними оголошеннями."
   },
   "en": {
+    "Продам": "Sell",
+    "Куплю": "Buy",
     "Скачать приложение": "Install app",
     "Маленькие суммы.": "Small amounts.",
     "Понятный обмен.": "Simple exchanges.",
@@ -1545,6 +1549,8 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Manage your profile and your listings."
   },
   "de": {
+    "Продам": "Verkaufe",
+    "Куплю": "Kaufe",
     "Скачать приложение": "App installieren",
     "Маленькие суммы.": "Kleine Beträge.",
     "Понятный обмен.": "Einfacher Tausch.",
@@ -1954,6 +1960,8 @@ function App() {
     "Управляйте профилем и своими объявлениями.": "Verwalten Sie Ihr Profil und Ihre Anzeigen."
   },
   "fr": {
+    "Продам": "Vendre",
+    "Куплю": "Acheter",
     "Скачать приложение": "Installer l’application",
     "Маленькие суммы.": "Petits montants.",
     "Понятный обмен.": "Échanges simples.",
@@ -2632,7 +2640,8 @@ function App() {
 
   const nav = [
     ['home', t('Обзор'), Home],
-    ['exchange', t('Объявления'), ArrowLeftRight],
+    ['sellBoard', t('Продам'), ArrowLeftRight],
+    ['buyBoard', t('Куплю'), ArrowLeftRight],
     ['profile', t('Профиль'), UserRound],
     ['support', t('Поддержка'), Mail]
   ]
@@ -2701,7 +2710,7 @@ function App() {
               <h2>{t("Маленькие суммы.")}<br/><span>{t("Больше возможностей.")}</span></h2>
               <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.")}</p>
               <div className="overview-actions">
-                <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
+                <button type="button" className="overview-primary" onClick={() => setTab('sellBoard')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
                 <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
               </div>
               <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
@@ -2721,7 +2730,7 @@ function App() {
             <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
           </section>
           <div className="overview-feature-grid">
-            <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('exchange')}>
+            <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('sellBoard')}>
               <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / 100¢ЕНТОВ</span><b>{t("Продам и Куплю")}</b><p>{t("Размещайте объявления о покупке и продаже криптовалюты от $1.")}</p><span className="overview-feature-link">{t("Открыть объявления")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
@@ -2736,7 +2745,8 @@ function App() {
           </section>
         </>}
  
-        {tab === 'exchange' && <MicroBoard supabaseClient={supabase} user={user} isAdmin={isAdmin} isModerator={isModerator} language={language} onNotice={setNotice} />}
+        {tab === 'sellBoard' && <MicroBoard key="sell-board" directionFilter="sell" supabaseClient={supabase} user={user} isAdmin={isAdmin} isModerator={isModerator} language={language} onNotice={setNotice} />}
+        {tab === 'buyBoard' && <MicroBoard key="buy-board" directionFilter="buy" supabaseClient={supabase} user={user} isAdmin={isAdmin} isModerator={isModerator} language={language} onNotice={setNotice} />}
 
         {tab === 'profile' && <section className="account-page">
           <div className="account-hero">
@@ -2751,14 +2761,14 @@ function App() {
             </div>
             <div className="account-hero-actions">
               <button type="button" className="outline" onClick={() => setProfileSettingsOpen(true)}><UserRound size={16}/>Настройки профиля</button>
-              <button type="button" className="primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={16}/>Мои объявления</button>
+              <button type="button" className="primary" onClick={() => setTab('sellBoard')}><ArrowLeftRight size={16}/>Мои объявления</button>
             </div>
           </div>
 
           <section className="panel account-activity">
             <div className="account-section-heading"><div><span className="eyebrow">100¢ЕНТОВ</span><h3>Ваши объявления</h3></div><ArrowLeftRight size={20}/></div>
             <p className="muted">Здесь вы можете управлять своими предложениями о покупке и продаже криптовалюты.</p>
-            <button type="button" className="primary" onClick={() => setTab('exchange')}>Открыть мои объявления</button>
+            <button type="button" className="primary" onClick={() => setTab('sellBoard')}>Открыть мои объявления</button>
           </section>
 
           {profileSettingsOpen && <div className="profile-settings-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setProfileSettingsOpen(false) }}>
