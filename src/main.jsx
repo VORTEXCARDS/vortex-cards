@@ -21,7 +21,6 @@ const supabase = createClient(supabaseUrl, supabaseKey, { auth: { storageKey: au
 
 function App() {
   const [tab, setTab] = useState('home')
-  const [chatUnread, setChatUnread] = useState(0)
   const [rareView, setRareView] = useState('gallery')
   const [language, setLanguage] = useState(() => localStorage.getItem('vortex-language') || 'ru')
   const [analytics, setAnalytics] = useState({ total: 0, today: 0, week: 0, unique: 0, error: '' })
@@ -362,19 +361,6 @@ function App() {
     }
   }
 
-  // Community chat stays connected across the app and counts incoming messages while another section is open.
-  useEffect(() => {
-    if (!user?.id) { setChatUnread(0); return }
-    const channel = supabase.channel('vortex-community-global-' + user.id)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'community_chat_messages' }, payload => {
-        if (payload.new?.user_id !== user.id && tab !== 'chat') setChatUnread(count => Math.min(count + 1, 99))
-      })
-      .subscribe()
-    return () => { supabase.removeChannel(channel) }
-  }, [user?.id, tab])
-
-  useEffect(() => { if (tab === 'chat') setChatUnread(0) }, [tab])
-
   // Global Wanted chat notifications: keep active on every app tab, not only WantedSection.
   useEffect(() => {
     if (!user?.id) return
@@ -704,7 +690,7 @@ function App() {
       .then(({ data, error }) => {
         if (error) throw error
         setUser(data.session?.user || null)
-        if (data.session?.user) setTab('chat')
+        if (data.session?.user) setTab('home')
         setAuthLoading(false)
       })
       .catch(error => {
@@ -715,8 +701,8 @@ function App() {
 
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user || null)
-      if (event === 'SIGNED_IN') setTab('chat')
-      if (event === 'SIGNED_OUT') { setTab('home'); setChatUnread(0) }
+      if (event === 'SIGNED_IN') setTab('home')
+      if (event === 'SIGNED_OUT') setTab('home')
       setAuthLoading(false)
       if (event === 'PASSWORD_RECOVERY') {
         setAuthMode('reset')
@@ -2520,7 +2506,6 @@ function App() {
 
   const nav = [
     ['home', t('Обзор'), Home],
-    ['chat', t('Общий чат'), MessageCircle],
     ['exchange', t('Микрообмен'), ArrowLeftRight],
     ['games', 'VORTEX GAMES', Gamepad2],
     ['referrals', t('Рефералы'), Users],
@@ -2548,9 +2533,6 @@ function App() {
       </div>
       <div className="top-actions">
         <div className="exchange-from-badge" title={t('Минимальная сумма обмена — эквивалент 1 доллара США.')}><b>{t('Обмен от $1')}</b><span>{t('Минимальная сумма обмена — эквивалент 1 доллара США.')}</span></div>
-        {user && <button type="button" className={`community-top-link ${tab === 'chat' ? 'active' : ''}`} onClick={() => { setTab('chat'); setChatUnread(0); setMenu(false) }}>
-          <MessageCircle size={17}/><span>{t('Чат сообщества')}</span>{chatUnread > 0 && <b>{chatUnread > 99 ? '99+' : chatUnread}</b>}
-        </button>}
         <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
         <span className="status"><i /> ONLINE</span>
 
@@ -2609,11 +2591,6 @@ function App() {
             </div>
           </section>
 
-          {user && <button type="button" className="overview-community-hub" onClick={() => { setTab('chat'); setChatUnread(0) }}>
-            <span className="overview-community-symbol"><MessageCircle size={25}/><i/></span>
-            <span className="overview-community-copy"><small>VORTEX UNIT · COMMUNITY</small><b>{t('Место встреч VORTEX UNIT')}</b><span>{t('Общайтесь, задавайте вопросы, делитесь опытом и помогайте друг другу. Здесь участники и команда VORTEX UNIT на связи.')}</span><strong>{t('Открыть общий чат')} ↗</strong></span>
-            <span className="overview-community-count">{t('Общий чат — сердце сообщества')}</span>
-          </button>}
           <section className="overview-intro">
             <div><span className="eyebrow">{t("ПЛАТФОРМА VORTEX UNIT")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
             <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
@@ -2806,7 +2783,6 @@ function App() {
           <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
         </section>}
 
-        {tab === 'chat' && <CommunityChat supabaseClient={supabase} user={user} isAdmin={isAdmin} language={language} />}
 
         {tab === 'support' && <SupportCenter userEmail={user?.email} language={language} />}
 
