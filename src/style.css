@@ -1466,11 +1466,11 @@ body{
 /* Keep the app install action visibly available on the landing hero */
 .public-hero-premium .public-install-hero{
   display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
-  min-height:54px;padding:0 22px;border-radius:14px;
-  border:1px solid rgba(239,194,102,.65);
-  color:#ffdc8a;background:linear-gradient(135deg,#59421d,#2b2630);
-  font-weight:700;font-size:14px;cursor:pointer;
-  box-shadow:0 8px 24px rgba(219,164,63,.13);
+  min-height:44px;margin-top:18px;padding:0 18px;border-radius:12px;
+  border:1px solid rgba(239,194,102,.5);
+  color:#ffdc8a;background:rgba(89,66,29,.22);
+  font-weight:650;font-size:13px;cursor:pointer;
+  box-shadow:0 5px 18px rgba(219,164,63,.08);
 }
 .public-hero-premium .public-install-hero:active{transform:translateY(1px)}
 .public-top-actions .public-install-button{display:inline-flex!important;visibility:visible!important;opacity:1!important}
@@ -1478,5 +1478,5 @@ body{
  .public-top-actions{grid-template-columns:1fr 1fr!important}
  .public-top-actions .public-install-button{grid-column:1/-1!important;width:100%!important}
  .public-hero-premium .public-cta{display:grid!important;grid-template-columns:1fr 1fr!important}
- .public-hero-premium .public-install-hero{grid-column:1/-1!important;width:100%!important}
+ .public-hero-premium .public-install-hero{width:auto!important;grid-column:auto!important}
 }
