@@ -286,6 +286,16 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     if(error) onNotice(error.message)
     else {onNotice(t.reported);setReporting(null);setReportReason('');await loadReports()}
   }
+  async function deleteListing(id) {
+    if(!window.confirm(t.delete+'? Это действие нельзя отменить.')) return
+    const {error}=await supabaseClient.rpc('micro_board_delete_listing',{p_listing_id:id})
+    if(error) onNotice(error.message)
+    else {
+      onNotice(t.delete+' — OK')
+      await Promise.all([loadListings(),loadStaffListings(),loadReports(),loadAudit()])
+    }
+  }
+
   async function moderate(id,status) {
     const reason=window.prompt(t.hideReason,'Нарушение правил площадки')
     if(status==='hidden' && !reason?.trim()) return
@@ -329,6 +339,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
         {!staffView&&!own&&row.status==='active'&&user&&<button className="mb-ghost" onClick={()=>setReporting(row.id)}><Flag size={15}/>{t.report}</button>}
         {staffView&&row.status==='active'&&(isAdmin||isModerator)&&<button className="mb-danger" onClick={()=>moderate(row.id,'hidden')}><Shield size={15}/>{t.hide}</button>}
         {staffView&&hidden&&(isAdmin||isModerator)&&<button className="mb-ghost" onClick={()=>moderate(row.id,'active')}><CheckCircle2 size={15}/>{t.restore}</button>}
+        {staffView&&(isAdmin||isModerator)&&<button className="mb-danger" onClick={()=>deleteListing(row.id)}><X size={15}/>{t.delete}</button>}
       </div>
     </article>
   }
