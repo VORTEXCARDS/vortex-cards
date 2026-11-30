@@ -803,6 +803,7 @@ function App() {
     "Установите приложение на устройство": "Встановіть застосунок на свій пристрій",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Відкрийте меню браузера та виберіть «Додати на головний екран» або «Встановити застосунок».",
     "Приложение уже установлено": "Застосунок уже встановлено",
+    "Приложение установлено": "Застосунок встановлено",
     "Установка приложения запущена": "Встановлення застосунку розпочато",
     "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "100¢ЕНТОВ · МАЛІ СУМИ",
     "Вход или регистрация": "Вхід або реєстрація",
@@ -1210,6 +1211,7 @@ function App() {
     "Установите приложение на устройство": "Install the app on your device",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Open your browser menu and choose “Add to Home screen” or “Install app”.",
     "Приложение уже установлено": "The app is already installed",
+    "Приложение установлено": "App installed",
     "Установка приложения запущена": "App installation started",
     "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COLLECTOR COMMUNITY",
     "Вход или регистрация": "Sign in or register",
@@ -1623,6 +1625,7 @@ function App() {
     "Установите приложение на устройство": "Installieren Sie die App auf Ihrem Gerät",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Öffnen Sie das Browsermenü und wählen Sie „Zum Startbildschirm hinzufügen“ oder „App installieren“.",
     "Приложение уже установлено": "Die App ist bereits installiert",
+    "Приложение установлено": "App installiert",
     "Установка приложения запущена": "App-Installation gestartet",
     "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · SAMMLER-COMMUNITY",
     "Вход или регистрация": "Anmelden oder registrieren",
@@ -2034,6 +2037,7 @@ function App() {
     "Установите приложение на устройство": "Installez l’application sur votre appareil",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Ouvrez le menu du navigateur et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».",
     "Приложение уже установлено": "L’application est déjà installée",
+    "Приложение установлено": "Application installée",
     "Установка приложения запущена": "Installation de l’application lancée",
     "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COMMUNAUTÉ DE COLLECTIONNEURS",
     "Вход или регистрация": "Connexion ou inscription",
@@ -2681,7 +2685,7 @@ function App() {
             <Icon size={19} />{label}
           </button>
         ))}
-        <button type="button" className="nav-item install-menu-item" onClick={() => { handleInstall(); setMenu(false) }}><Download size={19} />{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
+        <button type="button" className="nav-item install-menu-item" onClick={() => { handleInstall(); setMenu(false) }}><Download size={19} />{isInstalled ? t('Приложение установлено') : t('Скачать приложение')}</button>
         <div className="side-spacer" />
         {isAdmin && <button type="button" className={`nav-item ${tab === 'admin' ? 'active' : ''}`}
           onClick={() => { setTab('admin'); setMenu(false) }}>
