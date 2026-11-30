@@ -1,20 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="100¢ЕНТОВ">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142b43"/><stop offset=".55" stop-color="#0b1b31"/><stop offset="1" stop-color="#17132f"/></linearGradient>
-  <radialGradient id="coin" cx=".32" cy=".22" r=".8"><stop stop-color="#fff0b5"/><stop offset=".35" stop-color="#f4c65f"/><stop offset=".72" stop-color="#c98522"/><stop offset="1" stop-color="#75420f"/></radialGradient>
-  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bfaff"/><stop offset=".45" stop-color="#24c8ef"/><stop offset="1" stop-color="#2366df"/></linearGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".5" stop-color="#f4bb4e"/><stop offset="1" stop-color="#b36a18"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10263d"/><stop offset=".52" stop-color="#071426"/><stop offset="1" stop-color="#17132e"/></linearGradient>
+ <linearGradient id="gold" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#fff4bd"/><stop offset=".22" stop-color="#ffd76c"/><stop offset=".55" stop-color="#e99b24"/><stop offset=".82" stop-color="#ffcf57"/><stop offset="1" stop-color="#8e4d12"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ffff"/><stop offset=".38" stop-color="#28e1f2"/><stop offset=".72" stop-color="#168fdc"/><stop offset="1" stop-color="#6154df"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3a6ff"/><stop offset=".45" stop-color="#a65cff"/><stop offset=".78" stop-color="#6358ee"/><stop offset="1" stop-color="#24c9ed"/></linearGradient>
+ <linearGradient id="coin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff5c7"/><stop offset=".28" stop-color="#ffd56c"/><stop offset=".63" stop-color="#e99a24"/><stop offset="1" stop-color="#78400e"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect x="8" y="8" width="496" height="496" rx="118" fill="url(#bg)" stroke="#49617b" stroke-width="5"/>
-<circle cx="256" cy="256" r="218" fill="none" stroke="#4e91c9" stroke-width="2" opacity=".22"/>
-<path d="M105 213a166 166 0 0 1 282-89l27 30" fill="none" stroke="url(#blue)" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
-<path d="m382 105 36 49-61 4" fill="none" stroke="url(#blue)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M407 299a166 166 0 0 1-282 89l-27-30" fill="none" stroke="url(#gold)" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
-<path d="m130 407-36-49 61-4" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="256" cy="256" r="117" fill="#08182b" opacity=".85"/>
-<circle cx="256" cy="256" r="108" fill="url(#coin)" stroke="#ffe6a0" stroke-width="7"/>
-<circle cx="256" cy="256" r="91" fill="none" stroke="#8c5317" stroke-width="3" opacity=".65"/>
-<circle cx="256" cy="256" r="82" fill="none" stroke="#fff0b7" stroke-width="2" opacity=".55"/>
-<text x="256" y="298" text-anchor="middle" font-family="Arial,sans-serif" font-size="138" font-weight="900" fill="#17263a" stroke="#fff0b5" stroke-width="2" paint-order="stroke">¢</text>
+<rect x="8" y="8" width="496" height="496" rx="116" fill="url(#night)" stroke="#35516d" stroke-width="4"/>
+<circle cx="256" cy="256" r="224" fill="none" stroke="#2376aa" stroke-width="1.5" opacity=".2"/>
+<circle cx="256" cy="256" r="205" fill="none" stroke="#5d60bd" stroke-width="1.2" stroke-dasharray="2 13" opacity=".35"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+ <path d="M92 244C104 146 183 82 281 82c52 0 96 18 132 51" stroke="url(#cyan)" stroke-width="23"/>
+ <path d="m376 91 48 47-66 8" stroke="url(#cyan)" stroke-width="21"/>
+ <path d="M420 270c-12 98-91 162-189 162-52 0-96-18-132-51" stroke="url(#violet)" stroke-width="23"/>
+ <path d="m136 421-48-47 66-8" stroke="url(#violet)" stroke-width="21"/>
+</g>
+<circle cx="256" cy="256" r="132" fill="#020b19" opacity=".65"/>
+<circle cx="256" cy="256" r="119" fill="url(#coin)" stroke="#fff0b1" stroke-width="5"/>
+<circle cx="256" cy="256" r="103" fill="none" stroke="#8d5015" stroke-width="3"/>
+<circle cx="256" cy="256" r="94" fill="none" stroke="#fff0b5" stroke-width="2" opacity=".7"/>
+<path d="M303 178c-13-11-29-17-48-17-43 0-72 26-72 61 0 30 21 47 66 59 33 9 47 18 47 36 0 20-18 33-44 33-22 0-42-9-59-26" fill="none" stroke="#fff0b7" stroke-width="16" stroke-linecap="round"/>
+<path d="M262 142 235 371" stroke="#fff0b7" stroke-width="17" stroke-linecap="round"/>
+<path d="M262 142 235 371" stroke="#9c5a16" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<circle cx="423" cy="137" r="5" fill="#b7ffff"/><circle cx="89" cy="374" r="5" fill="#c99aff"/>
 </svg>
