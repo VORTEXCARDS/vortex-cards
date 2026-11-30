@@ -1,0 +1,307 @@
+-- VORTEX UNIT · Micro Exchange public listings board
+-- Run this complete migration in Supabase SQL Editor.
+-- This board stores listings and moderation records only. It never holds or transfers assets.
+
+create table if not exists public.micro_board_moderators (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  granted_by uuid not null references auth.users(id),
+  granted_at timestamptz not null default now()
+);
+
+create table if not exists public.micro_board_listings (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  username text not null default 'VORTEX user',
+  direction text not null check (direction in ('sell','buy')),
+  asset_code text not null check (asset_code in ('USDT','USDC','BTC','ETH','TON','TRX','BNB','SOL','LTC','DOGE','XRP')),
+  network text not null,
+  amount numeric(30,12) not null check (amount > 0),
+  target_asset_code text not null check (target_asset_code in ('USDT','USDC','BTC','ETH','TON','TRX','BNB','SOL','LTC','DOGE','XRP')),
+  target_network text not null,
+  target_amount numeric(30,12) not null check (target_amount > 0),
+  usd_value numeric(20,8) not null check (usd_value >= 1),
+  premium_percent numeric(5,2) not null default 5 check (premium_percent = 5),
+  status text not null default 'active' check (status in ('active','hidden','closed')),
+  moderation_reason text,
+  moderated_by uuid references auth.users(id),
+  moderated_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (asset_code <> target_asset_code)
+);
+
+create index if not exists micro_board_listings_active_idx
+  on public.micro_board_listings(status, created_at desc);
+create index if not exists micro_board_listings_user_idx
+  on public.micro_board_listings(user_id, created_at desc);
+
+create table if not exists public.micro_board_reports (
+  id uuid primary key default gen_random_uuid(),
+  listing_id uuid not null references public.micro_board_listings(id) on delete cascade,
+  reporter_id uuid not null references auth.users(id) on delete cascade,
+  reason text not null check (char_length(btrim(reason)) between 3 and 500),
+  status text not null default 'open' check (status in ('open','resolved')),
+  created_at timestamptz not null default now(),
+  resolved_at timestamptz,
+  resolved_by uuid references auth.users(id),
+  unique(listing_id, reporter_id)
+);
+
+create table if not exists public.micro_board_audit_log (
+  id uuid primary key default gen_random_uuid(),
+  actor_id uuid references auth.users(id) on delete set null,
+  action text not null,
+  listing_id uuid references public.micro_board_listings(id) on delete set null,
+  target_user_id uuid references auth.users(id) on delete set null,
+  details jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.micro_board_moderators enable row level security;
+alter table public.micro_board_listings enable row level security;
+alter table public.micro_board_reports enable row level security;
+alter table public.micro_board_audit_log enable row level security;
+
+create or replace function public.is_micro_board_moderator()
+returns boolean
+language sql stable security definer
+set search_path = public, auth
+as $$
+  select exists (
+    select 1 from public.micro_board_moderators m where m.user_id = auth.uid()
+  );
+$$;
+
+create or replace function public.is_micro_board_staff()
+returns boolean
+language sql stable security definer
+set search_path = public, auth
+as $$
+  select coalesce(public.is_admin(), false) or public.is_micro_board_moderator();
+$$;
+
+drop policy if exists "Micro board public active listings" on public.micro_board_listings;
+create policy "Micro board public active listings"
+  on public.micro_board_listings for select to anon, authenticated
+  using (status = 'active' or user_id = auth.uid() or public.is_micro_board_staff());
+
+drop policy if exists "Micro board staff read moderators" on public.micro_board_moderators;
+create policy "Micro board staff read moderators"
+  on public.micro_board_moderators for select to authenticated
+  using (public.is_admin());
+
+drop policy if exists "Micro board staff read reports" on public.micro_board_reports;
+create policy "Micro board staff read reports"
+  on public.micro_board_reports for select to authenticated
+  using (public.is_micro_board_staff());
+
+drop policy if exists "Micro board users create reports" on public.micro_board_reports;
+create policy "Micro board users create reports"
+  on public.micro_board_reports for insert to authenticated
+  with check (reporter_id = auth.uid());
+
+drop policy if exists "Micro board admins read audit" on public.micro_board_audit_log;
+create policy "Micro board admins read audit"
+  on public.micro_board_audit_log for select to authenticated
+  using (public.is_admin());
+
+revoke all on public.micro_board_moderators from anon, authenticated;
+revoke all on public.micro_board_listings from anon, authenticated;
+revoke all on public.micro_board_reports from anon, authenticated;
+revoke all on public.micro_board_audit_log from anon, authenticated;
+grant select on public.micro_board_listings to anon, authenticated;
+grant select, insert on public.micro_board_reports to authenticated;
+grant select on public.micro_board_moderators, public.micro_board_audit_log to authenticated;
+
+create or replace function public.micro_board_create_listing(
+  p_direction text,
+  p_asset_code text,
+  p_network text,
+  p_amount numeric,
+  p_target_asset_code text,
+  p_target_network text,
+  p_target_amount numeric,
+  p_usd_value numeric,
+  p_premium_percent numeric default 5
+) returns uuid
+language plpgsql security definer
+set search_path = public, auth
+as $$
+declare
+  v_username text;
+  v_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Необходимо войти в аккаунт'; end if;
+  if p_direction not in ('sell','buy') then raise exception 'Некорректный тип объявления'; end if;
+  if p_asset_code not in ('USDT','USDC','BTC','ETH','TON','TRX','BNB','SOL','LTC','DOGE','XRP')
+     or p_target_asset_code not in ('USDT','USDC','BTC','ETH','TON','TRX','BNB','SOL','LTC','DOGE','XRP') then
+    raise exception 'Неподдерживаемая криптовалюта';
+  end if;
+  if p_asset_code = p_target_asset_code then raise exception 'Выберите две разные криптовалюты'; end if;
+  if p_amount is null or p_amount <= 0 or p_target_amount is null or p_target_amount <= 0 then
+    raise exception 'Укажите корректное количество';
+  end if;
+  if p_usd_value is null or p_usd_value < 1 then raise exception 'Минимальная сумма объявления — эквивалент $1'; end if;
+  if p_premium_percent is distinct from 5::numeric then raise exception 'Автоматическая разница фиксирована на уровне 5%'; end if;
+  if char_length(coalesce(trim(p_network),'')) not between 2 and 24
+     or char_length(coalesce(trim(p_target_network),'')) not between 2 and 24 then
+    raise exception 'Укажите сети обеих криптовалют';
+  end if;
+
+  select coalesce(nullif(trim(username),''), 'VORTEX user')
+    into v_username from public.user_profiles where user_id = auth.uid();
+  v_username := coalesce(v_username, nullif(auth.jwt()->'user_metadata'->>'username',''), 'VORTEX user');
+
+  insert into public.micro_board_listings(
+    user_id,username,direction,asset_code,network,amount,
+    target_asset_code,target_network,target_amount,usd_value,premium_percent
+  ) values (
+    auth.uid(),left(v_username,40),p_direction,p_asset_code,trim(p_network),p_amount,
+    p_target_asset_code,trim(p_target_network),p_target_amount,p_usd_value,5
+  ) returning id into v_id;
+
+  insert into public.micro_board_audit_log(actor_id,action,listing_id,details)
+  values(auth.uid(),'listing_created',v_id,jsonb_build_object('direction',p_direction,'asset',p_asset_code,'target',p_target_asset_code));
+  return v_id;
+end;
+$$;
+
+create or replace function public.micro_board_close_own_listing(p_listing_id uuid)
+returns boolean
+language plpgsql security definer
+set search_path = public, auth
+as $$
+begin
+  update public.micro_board_listings
+    set status='closed',updated_at=now()
+  where id=p_listing_id and user_id=auth.uid() and status='active';
+  if not found then raise exception 'Объявление не найдено или уже закрыто'; end if;
+  insert into public.micro_board_audit_log(actor_id,action,listing_id)
+  values(auth.uid(),'listing_closed',p_listing_id);
+  return true;
+end;
+$$;
+
+create or replace function public.micro_board_report_listing(p_listing_id uuid,p_reason text)
+returns uuid
+language plpgsql security definer
+set search_path = public, auth
+as $$
+declare v_report uuid;
+begin
+  if auth.uid() is null then raise exception 'Необходимо войти в аккаунт'; end if;
+  if char_length(trim(coalesce(p_reason,''))) not between 3 and 500 then raise exception 'Укажите причину жалобы'; end if;
+  if not exists(select 1 from public.micro_board_listings where id=p_listing_id and status='active') then
+    raise exception 'Объявление недоступно';
+  end if;
+  insert into public.micro_board_reports(listing_id,reporter_id,reason)
+  values(p_listing_id,auth.uid(),trim(p_reason))
+  returning id into v_report;
+  insert into public.micro_board_audit_log(actor_id,action,listing_id,details)
+  values(auth.uid(),'listing_reported',p_listing_id,jsonb_build_object('report_id',v_report));
+  return v_report;
+exception when unique_violation then
+  raise exception 'Вы уже отправляли жалобу на это объявление';
+end;
+$$;
+
+create or replace function public.micro_board_moderate_listing(
+  p_listing_id uuid,
+  p_status text,
+  p_reason text default null
+) returns boolean
+language plpgsql security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_micro_board_staff() then raise exception 'Недостаточно прав'; end if;
+  if p_status not in ('active','hidden') then raise exception 'Недопустимый статус'; end if;
+  update public.micro_board_listings
+    set status=p_status, moderation_reason=nullif(trim(coalesce(p_reason,'')), ''),
+        moderated_by=auth.uid(), moderated_at=now(), updated_at=now()
+  where id=p_listing_id and status in ('active','hidden');
+  if not found then raise exception 'Объявление не найдено'; end if;
+  update public.micro_board_reports
+    set status='resolved',resolved_at=now(),resolved_by=auth.uid()
+  where listing_id=p_listing_id and status='open';
+  insert into public.micro_board_audit_log(actor_id,action,listing_id,details)
+  values(auth.uid(),'listing_moderated',p_listing_id,jsonb_build_object('status',p_status,'reason',p_reason));
+  return true;
+end;
+$$;
+
+create or replace function public.micro_board_staff_reports()
+returns table(
+  report_id uuid, listing_id uuid, user_id uuid, username text, reason text,
+  asset_code text, target_asset_code text, created_at timestamptz
+)
+language plpgsql stable security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_micro_board_staff() then raise exception 'Недостаточно прав'; end if;
+  return query
+    select r.id,l.id,l.user_id,l.username,r.reason,l.asset_code,l.target_asset_code,r.created_at
+    from public.micro_board_reports r
+    join public.micro_board_listings l on l.id=r.listing_id
+    where r.status='open'
+    order by r.created_at asc
+    limit 200;
+end;
+$$;
+
+create or replace function public.admin_set_micro_board_moderator(p_user_id uuid,p_enabled boolean)
+returns boolean
+language plpgsql security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_admin() then raise exception 'Только администратор может назначать модераторов'; end if;
+  if p_user_id is null or p_user_id=auth.uid() then raise exception 'Некорректный пользователь'; end if;
+  if p_enabled then
+    insert into public.micro_board_moderators(user_id,granted_by)
+    values(p_user_id,auth.uid())
+    on conflict(user_id) do update set granted_by=excluded.granted_by,granted_at=now();
+  else
+    delete from public.micro_board_moderators where user_id=p_user_id;
+  end if;
+  insert into public.micro_board_audit_log(actor_id,action,target_user_id,details)
+  values(auth.uid(),case when p_enabled then 'moderator_granted' else 'moderator_revoked' end,p_user_id,'{}'::jsonb);
+  return true;
+end;
+$$;
+
+create or replace function public.admin_list_micro_board_moderators()
+returns table(user_id uuid,username text,granted_at timestamptz)
+language plpgsql stable security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_admin() then raise exception 'Недостаточно прав'; end if;
+  return query
+    select m.user_id,coalesce(p.username,'VORTEX user'),m.granted_at
+    from public.micro_board_moderators m
+    left join public.user_profiles p on p.user_id=m.user_id
+    order by m.granted_at desc;
+end;
+$$;
+
+revoke all on function public.is_micro_board_moderator() from public;
+revoke all on function public.is_micro_board_staff() from public;
+revoke all on function public.micro_board_create_listing(text,text,text,numeric,text,text,numeric,numeric,numeric) from public;
+revoke all on function public.micro_board_close_own_listing(uuid) from public;
+revoke all on function public.micro_board_report_listing(uuid,text) from public;
+revoke all on function public.micro_board_moderate_listing(uuid,text,text) from public;
+revoke all on function public.micro_board_staff_reports() from public;
+revoke all on function public.admin_set_micro_board_moderator(uuid,boolean) from public;
+revoke all on function public.admin_list_micro_board_moderators() from public;
+
+grant execute on function public.is_micro_board_moderator() to authenticated;
+grant execute on function public.is_micro_board_staff() to authenticated;
+grant execute on function public.micro_board_create_listing(text,text,text,numeric,text,text,numeric,numeric,numeric) to authenticated;
+grant execute on function public.micro_board_close_own_listing(uuid) to authenticated;
+grant execute on function public.micro_board_report_listing(uuid,text) to authenticated;
+grant execute on function public.micro_board_moderate_listing(uuid,text,text) to authenticated;
+grant execute on function public.micro_board_staff_reports() to authenticated;
+grant execute on function public.admin_set_micro_board_moderator(uuid,boolean) to authenticated;
+grant execute on function public.admin_list_micro_board_moderators() to authenticated;
