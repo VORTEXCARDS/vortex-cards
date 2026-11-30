@@ -1502,3 +1502,8 @@ body{
   .public-top-actions .language-picker select{max-width:78px!important}
   .public-topbar .brand-wordmark{font-size:12px}
 }
+
+/* Keep the app-install action visually consistent with the other sidebar links */
+.install-menu-item{color:#aaa7bc!important;border:1px solid transparent!important;background:transparent!important;margin-top:0!important;box-shadow:none!important;min-height:44px}
+.install-menu-item svg{color:inherit!important;flex-shrink:0}
+.install-menu-item:hover{background:#172034!important;border-color:#263d57!important;color:#fff!important}
