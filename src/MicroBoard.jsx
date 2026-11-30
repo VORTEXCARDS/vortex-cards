@@ -159,23 +159,20 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
 
   const loadQuotes = useCallback(async () => {
     try {
-      const ids = [...new Set(Object.values(ASSETS).map(x=>x.id))].join(',')
-      const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+encodeURIComponent(ids)+'&vs_currencies=usd',{cache:'no-store'})
-      if(!response.ok) throw new Error('HTTP '+response.status)
-      const data = await response.json()
-      const next = {}
-      for(const [code,meta] of Object.entries(ASSETS)) {
-        const price = Number(data?.[meta.id]?.usd)
-        if(Number.isFinite(price) && price>0) next[code]=price
+      const {data,error}=await supabaseClient.functions.invoke('micro-board-rates')
+      if(error) throw error
+      const next={}
+      for(const code of Object.keys(ASSETS)){
+        const price=Number(data?.rates?.[code])
+        if(Number.isFinite(price)&&price>0)next[code]=price
       }
-      if(!next.USDT) next.USDT=1
-      if(!next.USDC) next.USDC=1
+      if(Object.keys(next).length!==Object.keys(ASSETS).length)throw new Error('Incomplete rate snapshot')
       setQuotes(next)
       setQuoteError('')
     } catch(error) {
-      setQuoteError(t.rateFailed)
+      setQuoteError(t.rateFailed+' '+(error.message||''))
     }
-  },[t.rateFailed])
+  },[supabaseClient,t.rateFailed])
 
   const loadListings = useCallback(async () => {
     setLoading(true)
@@ -231,8 +228,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     setSaving(true)
     const payload={
       p_direction:direction,p_asset_code:asset,p_network:network,p_amount:amountNum,
-      p_target_asset_code:target,p_target_network:targetNetwork,p_target_amount:targetAmount,
-      p_usd_value:usdValue,p_premium_percent:5
+      p_target_asset_code:target,p_target_network:targetNetwork
     }
     const {error}=await supabaseClient.rpc('micro_board_create_listing',payload)
     setSaving(false)
