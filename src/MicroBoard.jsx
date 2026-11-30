@@ -135,9 +135,9 @@ const COPY = {
 const format = (n) => Number(n).toLocaleString(undefined,{maximumFractionDigits:8})
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
-export default function MicroBoard({ supabaseClient, user, isAdmin=false, isModerator=false, language='ru', onNotice=()=>{} }) {
+export default function MicroBoard({ supabaseClient, user, isAdmin=false, isModerator=false, language='ru', onNotice=()=>{}, directionFilter='sell' }) {
   const t = COPY[language] || COPY.ru
-  const [direction,setDirection] = useState('sell')
+  const direction = directionFilter
   const [view,setView] = useState('all')
   const [rows,setRows] = useState([])
   const [staffListings,setStaffListings] = useState([])
@@ -182,6 +182,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     setLoading(true)
     let query = supabaseClient.from('micro_board_listings')
       .select('id,user_id,username,direction,asset_code,network,amount,target_asset_code,target_network,target_amount,usd_value,premium_percent,status,created_at')
+      .eq('direction',directionFilter)
       .order('created_at',{ascending:false}).limit(200)
     if(view==='mine') query=query.eq('user_id',user?.id || '00000000-0000-0000-0000-000000000000')
     else if(isAdmin || isModerator) query=query.in('status',['active','hidden'])
@@ -190,7 +191,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     if(error) { onNotice(t.failed+' '+error.message); setRows([]) }
     else setRows(data||[])
     setLoading(false)
-  },[supabaseClient,user?.id,view,isAdmin,isModerator,onNotice,t.failed])
+  },[supabaseClient,user?.id,view,isAdmin,isModerator,onNotice,t.failed,directionFilter])
 
   const loadStaffListings = useCallback(async () => {
     if(!isAdmin && !isModerator) return
@@ -357,7 +358,6 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     {quoteError&&<div className="mb-alert"><AlertCircle size={16}/>{quoteError}</div>}
     {showForm&&<form className="mb-form" onSubmit={publish}>
       <div className="mb-form-heading"><h3>{t.create}</h3><button type="button" className="mb-icon" onClick={()=>setShowForm(false)}><X size={18}/></button></div>
-      <div className="mb-direction-select"><button type="button" className={direction==='sell'?'active':''} onClick={()=>setDirection('sell')}>{t.sell}</button><button type="button" className={direction==='buy'?'active':''} onClick={()=>setDirection('buy')}>{t.buy}</button></div>
       <div className="mb-form-grid">
         <label>{direction==='sell'?t.sellAsset:t.buyAsset}<select value={asset} onChange={e=>{const next=e.target.value;setAsset(next);setNetwork(ASSETS[next].networks[0]);if(next===target){const alternative=Object.keys(ASSETS).find(code=>code!==next);setTarget(alternative);setTargetNetwork(ASSETS[alternative].networks[0])}}}>{Object.keys(ASSETS).map(code=><option key={code}>{code}</option>)}</select></label>
         <label>{t.network}<select value={network} onChange={e=>setNetwork(e.target.value)}>{ASSETS[asset].networks.map(n=><option key={n}>{n}</option>)}</select></label>
