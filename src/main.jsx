@@ -2665,7 +2665,7 @@ function App() {
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
-        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=1" alt="" />
+        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=2" alt="" />
         <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
@@ -2722,7 +2722,7 @@ function App() {
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
-              <div className="overview-core"><div className="overview-core-mark"><img src="/vortex-cards/brand-logo.svg?v=1" alt="" /></div><b>100¢ЕНТОВ</b><span>ОБМЕН ОТ $1</span></div>
+              <div className="overview-core"><div className="overview-core-mark"><img src="/vortex-cards/brand-logo.svg?v=2" alt="" /></div><b>100¢ЕНТОВ</b><span>ОБМЕН ОТ $1</span></div>
               <div className="overview-float float-top"><Wallet size={17}/><span>{t('MICRO EXCHANGE')}</span></div>
               <div className="overview-float float-bottom"><Users size={17}/><span>{t('PLATFORM FIRST')}</span></div>
             </div>
@@ -2991,7 +2991,7 @@ function App() {
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=1" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=2" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -3001,7 +3001,7 @@ function App() {
     }
     const publicPage = <div className="public-shell">
       <header className="public-topbar">
-        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=1" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=2" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
         </div>
@@ -3037,7 +3037,7 @@ function App() {
           <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
             <div className="brand-orbit brand-orbit-one" />
             <div className="brand-orbit brand-orbit-two" />
-            <div className="brand-emblem" aria-hidden="true"><img src="/vortex-cards/brand-logo.svg?v=1" alt="" /></div>
+            <div className="brand-emblem" aria-hidden="true"><img src="/vortex-cards/brand-logo.svg?v=2" alt="" /></div>
             <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
             <div className="brand-visual-caption">ОБМЕН ОТ $1</div>
             <div className="visual-chip visual-chip-top"><Wallet size={17}/> ПРОДАМ · КУПЛЮ</div>
