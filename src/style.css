@@ -1425,3 +1425,39 @@ footer{margin-top:42px}
  .public-bottom-cta{align-items:flex-start;flex-direction:column;padding:24px 22px}
  .public-auth-panel{padding:22px 18px!important}
 }
+
+
+/* Restore natural page scrolling on touch devices */
+html,body,#root{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body{
+  position:relative!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+}
+#root,.public-shell,.public-main{
+  min-height:100vh!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.public-shell{
+  flex:1 0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.public-main{
+  flex:1 0 auto!important;
+  padding-bottom:64px!important;
+}
+.public-footer{flex-shrink:0!important}
+.public-topbar{flex-shrink:0!important}
+.public-auth-backdrop{
+  position:fixed!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  touch-action:pan-y!important;
+}
