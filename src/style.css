@@ -1288,3 +1288,29 @@ footer{margin-top:42px}
  .public-brand-visual .brand-emblem{width:156px;height:156px;flex-basis:156px}
  .public-brand-visual .hero-cent-coin{font-size:94px}
 }
+
+
+/* 100¢ЕНТОВ landing page: focused micro-exchange, no legacy marketplace visuals */
+.public-hero-premium{align-items:center}
+.public-hero-premium .public-copy{max-width:650px}
+.public-hero-premium .public-copy>p{max-width:590px;font-size:17px;line-height:1.75}
+.public-hero-premium .public-eyebrow{color:#80e4dc}
+.public-hero-premium .public-brand-visual .brand-emblem{
+ width:184px;height:184px;flex:0 0 184px;border-radius:50%;
+ border:2px solid #e9b957;background:radial-gradient(circle at 34% 27%,#34465b 0%,#14243a 54%,#071326 100%);
+ box-shadow:inset 0 0 0 7px #ffffff0a,inset 0 0 26px #f5bd4b16,0 0 0 5px #dca63a20,0 0 38px #e5ad3c35;
+ transform:none;
+}
+.public-hero-premium .hero-cent-coin{width:72%;height:72%;border:2px solid #f5cd7b;border-radius:50%;font-size:112px;color:#ffda83;display:grid;place-items:center;line-height:1}
+.public-hero-premium .brand-visual-name{letter-spacing:0}
+.public-hero-premium .visual-chip-bottom{color:#80e4dc;max-width:210px}
+.public-features-premium{grid-template-columns:repeat(3,minmax(0,1fr))}
+.public-features-premium article{min-height:220px}
+.public-auth-panel .public-board-preview{display:none!important}
+@media(max-width:760px){
+ .public-hero-premium{gap:10px}
+ .public-hero-premium .public-brand-visual{height:280px;flex-basis:280px}
+ .public-hero-premium .public-brand-visual .brand-emblem{width:150px;height:150px;flex-basis:150px}
+ .public-hero-premium .hero-cent-coin{font-size:90px}
+ .public-features-premium{grid-template-columns:1fr}
+}
