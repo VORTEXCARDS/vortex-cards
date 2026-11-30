@@ -1540,3 +1540,7 @@ body{
 .brand-emblem{overflow:hidden;background:transparent!important;border:0!important;box-shadow:none!important}
 .brand-emblem img{display:block;width:100%;height:100%;object-fit:contain;border-radius:26px;filter:drop-shadow(0 0 20px #e9b84b55)}
 @media(max-width:520px){.brand-symbol-img{width:34px;height:34px;min-width:34px;flex-basis:34px}}
+
+/* Unified 100centov mark: tuned cyan, violet and gold glow */
+.brand-symbol-img{object-fit:contain!important;border-radius:12px!important;filter:drop-shadow(0 0 12px #28dff244)!important}
+.overview-core-mark img,.brand-emblem img{object-fit:contain!important;filter:drop-shadow(0 0 16px #28dff244)!important}
