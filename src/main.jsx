@@ -3014,6 +3014,7 @@ function App() {
             <div className="public-cta">
               <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={18} /> Создать аккаунт</button>
               <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Войти</button>
+              <button type="button" className="public-install-hero" onClick={handleInstall}><Download size={18} /> {isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
             </div>
             <div className="public-trust-line"><Shield size={17} /> Объявления модерируются. Поддержка — внутри платформы.</div>
           </div>
