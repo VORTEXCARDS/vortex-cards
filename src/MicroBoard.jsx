@@ -210,8 +210,10 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     const channel=supabaseClient.channel('micro-board-live')
       .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_listings'},()=>loadListings())
       .subscribe()
-    return ()=>{supabaseClient.removeChannel(channel)}
-  },[supabaseClient,loadListings])
+    const timer=window.setInterval(()=>loadListings(),20000)
+    const quoteTimer=window.setInterval(()=>loadQuotes(),60000)
+    return ()=>{window.clearInterval(timer);window.clearInterval(quoteTimer);supabaseClient.removeChannel(channel)}
+  },[supabaseClient,loadListings,loadQuotes])
 
   const amountNum=Number(amount)
   const usdValue=amountNum*(quotes[asset]||0)
