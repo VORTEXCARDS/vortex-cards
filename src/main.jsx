@@ -2733,12 +2733,15 @@ function App() {
             <div><span className="eyebrow">{t("ПЛАТФОРМА 100¢ЕНТОВ")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
             <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
           </section>
-          <div className="overview-feature-grid">
-            <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('sellBoard')}>
-              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / 100¢ЕНТОВ</span><b>{t("Продам и Куплю")}</b><p>{t("Размещайте объявления о покупке и продаже криптовалюты от $1.")}</p><span className="overview-feature-link">{t("Открыть объявления")} <span>↗</span></span>
+          <div className="overview-feature-grid overview-feature-grid-compact">
+            <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => setTab('sellBoard')}>
+              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Продам и Куплю")}</b><small>{t("Открыть объявления")}</small></span><span className="overview-feature-arrow">↗</span>
             </button>
-            <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
-              <span className="overview-feature-icon"><UserRound size={21}/></span><span className="overview-feature-label">02 / 100¢ЕНТОВ</span><b>{t("Личный кабинет")}</b><p>{t("Управляйте профилем и своими объявлениями.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
+            <button type="button" className="overview-feature overview-feature-compact feature-green" onClick={() => setTab('profile')}>
+              <span className="overview-feature-icon"><UserRound size={20}/></span><span className="overview-feature-copy"><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><span className="overview-feature-arrow">↗</span>
+            </button>
+            <button type="button" className="overview-feature overview-feature-compact feature-violet" onClick={handleInstall}>
+              <span className="overview-feature-icon"><Download size={20}/></span><span className="overview-feature-copy"><b>{isInstalled ? t("Приложение установлено") : t("Скачать приложение")}</b><small>{t("Удобный доступ с главного экрана")}</small></span><span className="overview-feature-arrow">↗</span>
             </button>
           </div>
 
