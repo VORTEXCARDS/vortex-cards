@@ -2924,7 +2924,7 @@ function App() {
           <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
             <div className="brand-orbit brand-orbit-one" />
             <div className="brand-orbit brand-orbit-two" />
-            <div className="brand-emblem"><svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#9a67ff" strokeWidth="22"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
+            <div className="brand-emblem" aria-hidden="true"><span className="hero-cent-coin">¢</span></div>
             <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
             <div className="brand-visual-caption">MOVE SMALL. THINK BIG.</div>
             <div className="visual-chip visual-chip-top"><Wallet size={17}/> MICRO EXCHANGE</div>
