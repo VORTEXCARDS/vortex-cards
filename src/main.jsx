@@ -2718,7 +2718,6 @@ function App() {
                 <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
               </div>
               <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
-              <button type="button" className="overview-install" onClick={handleInstall}><Download size={17}/>{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
             </div>
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
@@ -2735,20 +2734,22 @@ function App() {
           </section>
           <div className="overview-feature-grid overview-feature-grid-compact">
             <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => setTab('sellBoard')}>
-              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Продам и Куплю")}</b><small>{t("Открыть объявления")}</small></span><span className="overview-feature-arrow">↗</span>
+              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Продам")}</b><small>{t("Открыть объявления")}</small></span><span className="overview-feature-arrow">↗</span>
             </button>
-            <button type="button" className="overview-feature overview-feature-compact feature-green" onClick={() => setTab('profile')}>
+            <button type="button" className="overview-feature overview-feature-compact feature-green" onClick={() => setTab('buyBoard')}>
+              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Куплю")}</b><small>{t("Открыть объявления")}</small></span><span className="overview-feature-arrow">↗</span>
+            </button>
+            <button type="button" className="overview-feature overview-feature-compact feature-violet" onClick={() => setTab('profile')}>
               <span className="overview-feature-icon"><UserRound size={20}/></span><span className="overview-feature-copy"><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><span className="overview-feature-arrow">↗</span>
             </button>
-            <button type="button" className="overview-feature overview-feature-compact feature-violet" onClick={handleInstall}>
-              <span className="overview-feature-icon"><Download size={20}/></span><span className="overview-feature-copy"><b>{isInstalled ? t("Приложение установлено") : t("Скачать приложение")}</b><small>{t("Удобный доступ с главного экрана")}</small></span><span className="overview-feature-arrow">↗</span>
+            <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => setTab('support')}>
+              <span className="overview-feature-icon"><Mail size={20}/></span><span className="overview-feature-copy"><b>{t("Поддержка")}</b><small>{t("Связаться с нами")}</small></span><span className="overview-feature-arrow">↗</span>
             </button>
           </div>
 
           <section className="overview-bottom">
             <div className="overview-bottom-icon"><Sparkles size={22}/></div>
             <div><span className="eyebrow">{t("100¢ЕНТОВ · ВАЖНОЕ")}</span><h3>{t("Строим платформу, которой можно доверять")}</h3><p>{t("Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.")}</p></div>
-            <button type="button" onClick={() => setTab('support')}>{t("Поддержка")} <Mail size={16}/></button>
           </section>
         </>}
  
