@@ -10,7 +10,7 @@
   "theme_color": "#080d1b",
   "icons": [
     {
-      "src": "/vortex-cards/brand-logo.svg?v=1",
+      "src": "/vortex-cards/brand-logo.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
