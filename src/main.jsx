@@ -94,7 +94,6 @@ function App() {
 
   const adminTables = [
     { name: 'admin_audit_log', label: 'Журнал действий администратора' },
-    { name: 'wallet_ledger', label: 'Финансовый журнал' },
   ]
 
   async function loadAnalytics() {
@@ -2630,36 +2629,15 @@ function App() {
             </div>
             <div className="account-hero-actions">
               <button type="button" className="outline" onClick={() => setProfileSettingsOpen(true)}><UserRound size={16}/>Настройки профиля</button>
-              <button type="button" className="outline" onClick={loadFinancialData} disabled={financial.loading}><History size={16}/>{financial.loading ? 'Обновляем...' : 'Обновить данные'}</button>
-              <button type="button" className="primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={16}/>Микрообмен</button>
+              <button type="button" className="primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={16}/>Мои объявления</button>
             </div>
           </div>
 
-          <div className="account-stat-grid">
-            <div className="account-stat"><span className="account-stat-icon"><Wallet size={18}/></span><small>Записей в финансовом журнале</small><b>{financial.ledger.length}</b><em>Операции аккаунта</em></div>
-            <div className="account-stat"><span className="account-stat-icon purple"><Users size={18}/></span><small>Реферальные приглашения</small><b>{referrals}</b><em>Приглашённые участники</em></div>
-            <div className="account-stat"><span className="account-stat-icon green"><Download size={18}/></span><small>Заявки на пополнение</small><b>{financial.deposits.length}</b><em>История запросов</em></div>
-            <div className="account-stat"><span className="account-stat-icon amber"><ArrowLeftRight size={18}/></span><small>Заявки на вывод и обмен</small><b>{financial.withdrawals.length + financial.exchanges.length}</b><em>История запросов</em></div>
-          </div>
-
-          <div className="account-content-grid">
-            <section className="panel account-activity">
-              <div className="account-section-heading"><div><span className="eyebrow">ACTIVITY</span><h3>История операций</h3></div><History size={20}/></div>
-              <div className="account-history-tabs">
-                {[
-                  ['ledger','Журнал'],['deposits','Пополнения'],['withdrawals','Выводы'],['exchanges','Обмены']
-                ].map(([key,label]) => <button type="button" key={key} className={historyTab === key ? 'active' : ''} onClick={() => setHistoryTab(key)}>{label}</button>)}
-              </div>
-              {financial.loading ? <div className="account-empty"><span className="account-loader" />Загружаем историю операций...</div>
-                : financial.error ? <div className="account-error">{financial.error}<button type="button" onClick={loadFinancialData}>Повторить</button></div>
-                : <div className="account-history-list">
-                  {historyTab === 'ledger' && (financial.ledger.length ? financial.ledger.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><Wallet size={16}/></span><div className="account-history-copy"><b>{item.description || item.entry_type || 'Операция'}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.asset_code || '—'}</small></div><strong className={Number(item.amount) >= 0 ? 'positive' : 'negative'}>{Number(item.amount) > 0 ? '+' : ''}{item.amount} {item.asset_code || ''}</strong></div>) : <div className="account-empty">Финансовых операций пока нет.</div>)}
-                  {historyTab === 'deposits' && (financial.deposits.length ? financial.deposits.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><Download size={16}/></span><div className="account-history-copy"><b>Пополнение · {item.asset_code}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.network || 'Сеть не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на пополнение пока нет.</div>)}
-                  {historyTab === 'withdrawals' && (financial.withdrawals.length ? financial.withdrawals.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><ArrowLeftRight size={16}/></span><div className="account-history-copy"><b>Вывод · {item.asset_code}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'} · {item.network || 'Сеть не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на вывод пока нет.</div>)}
-                  {historyTab === 'exchanges' && (financial.exchanges.length ? financial.exchanges.map(item => <div className="account-history-item" key={item.id}><span className="account-history-icon"><ArrowLeftRight size={16}/></span><div className="account-history-copy"><b>{item.from_asset} → {item.to_asset}</b><small>{item.created_at ? new Date(item.created_at).toLocaleString() : 'Дата не указана'}</small></div><span className="account-operation-status">{t(item.status || 'pending')}</span></div>) : <div className="account-empty">Заявок на обмен пока нет.</div>)}
-                </div>}
-            </section>
-          </div>
+          <section className="panel account-activity">
+            <div className="account-section-heading"><div><span className="eyebrow">VORTEX UNIT</span><h3>Ваши объявления</h3></div><ArrowLeftRight size={20}/></div>
+            <p className="muted">Здесь вы можете управлять своими предложениями о покупке и продаже криптовалюты.</p>
+            <button type="button" className="primary" onClick={() => setTab('exchange')}>Открыть мои объявления</button>
+          </section>
 
           {profileSettingsOpen && <div className="profile-settings-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setProfileSettingsOpen(false) }}>
             <section className="profile-settings-panel" role="dialog" aria-modal="true" aria-labelledby="profile-settings-title">
@@ -2726,7 +2704,7 @@ function App() {
               <button type="button" className="outline full" onClick={() => setProfileSettingsOpen(false)}>Готово</button>
             </section>
           </div>}
-          <p className="account-footnote">Информация отображается из записей вашего аккаунта. Разделы реальных выплат и микрообмена станут доступны после подключения платёжного партнёра.</p>
+          <p className="account-footnote">Ваш аккаунт, имя пользователя и настройки профиля. Объявления доступны в отдельном разделе.</p>
         </section>}
 
 
@@ -2782,7 +2760,7 @@ function App() {
                           <td style={{ padding: '9px', borderBottom: '1px solid #252438', maxWidth: '190px', overflowWrap: 'anywhere' }}>{row.user_id}</td>
                           <td style={{ padding: '9px', borderBottom: '1px solid #252438' }}>{blocked ? 'Заблокирован' : 'Активен'}</td>
                           <td style={{ padding: '9px', borderBottom: '1px solid #252438' }}>
-                            <button type="button" className="outline admin-row-action" onClick={() => { setIssueOwnerId(row.user_id); setNotice('Пользователь выбран для выдачи юнита.'); }}>Выбрать</button>{row.user_id !== user.id && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_set_user_block', { p_user_id: row.user_id, p_blocked: !blocked, p_reason: blocked ? null : 'Блокировка администратором' }, blocked ? 'Аккаунт разблокирован.' : 'Аккаунт заблокирован.')}>{blocked ? 'Разблокировать' : 'Заблокировать'}</button>}
+                            {row.user_id !== user.id && <button type="button" className="outline admin-row-action" disabled={adminActionBusy} onClick={() => runAdminAction('admin_set_user_block', { p_user_id: row.user_id, p_blocked: !blocked, p_reason: blocked ? null : 'Блокировка администратором' }, blocked ? 'Аккаунт разблокирован.' : 'Аккаунт заблокирован.')}>{blocked ? 'Разблокировать' : 'Заблокировать'}</button>}
                           </td>
                         </tr>
                       })}
