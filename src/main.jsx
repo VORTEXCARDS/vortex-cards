@@ -2986,8 +2986,6 @@ function App() {
         <div className="brand-mark"><span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <button type="button" className="outline" onClick={() => openPublicAuth('login')}>Войти</button>
-          <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Зарегистрироваться</button>
         </div>
       </header>
       <main className="public-main">
@@ -3040,7 +3038,6 @@ function App() {
         </section>
         <section className="public-bottom-cta">
           <div><span className="public-section-kicker">МИНИМУМ ЛИШНЕГО</span><h2>Начните с небольшого обмена</h2><p>Минимальная сумма объявления — эквивалент 1 доллара США. Платформа не хранит и не переводит криптовалюту.</p></div>
-          <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Зарегистрироваться <span>→</span></button>
         </section>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
