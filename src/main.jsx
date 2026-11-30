@@ -2897,12 +2897,11 @@ function App() {
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
             <h1>Пользовательское соглашение</h1>
-            <p>На этой странице будет размещён полный текст пользовательского соглашения 100¢ЕНТОВ.</p>
-            <p>Документ подготовим отдельно, чтобы точно описать правила использования платформы, аккаунтов, цифровых юнитов и доступных функций.</p>
+            <p>Здесь будут опубликованы правила размещения объявлений, использования аккаунта и обращения в службу поддержки.</p>
           </> : <>
             <h1>FAQ — Частые вопросы</h1>
             <div className="public-faq-list">
-              <article><h3>Что такое 100¢ЕНТОВ?</h3><p>100¢ЕНТОВ — платформа для управления цифровыми юнитами, участия в сообществе и использования доступных функций маркетплейса.</p></article>
+              <article><h3>Что такое 100¢ЕНТОВ?</h3><p>100¢ЕНТОВ — доска объявлений для небольших обменов криптовалюты. Доступны два раздела: «Продам» и «Куплю». Минимальная сумма — эквивалент $1.</p></article>
               <article><h3>Как создать аккаунт?</h3><p>Нажмите «Зарегистрироваться» в верхней части сайта и следуйте инструкциям на экране.</p></article>
               <article><h3>Как войти в свой аккаунт?</h3><p>Нажмите «Войти» и укажите email и пароль, использованные при регистрации.</p></article>
               <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и откройте раздел «Поддержка» в меню сайта.</p></article>
@@ -2914,7 +2913,7 @@ function App() {
           <div className="public-copy">
             <div className="public-eyebrow"><span className="live-dot" /> 100¢ЕНТОВ <i>·</i> DIGITAL PLATFORM</div>
             <h1>Небольшие суммы.<br /><span>Большие возможности.</span></h1>
-            <p>Платформа для небольших сумм, понятных условий и удобного управления аккаунтом.</p>
+            <p>Доска объявлений для небольших обменов криптовалюты. Минимальная сумма — эквивалент $1.</p>
             <div className="public-cta">
               <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><Sparkles size={17} /> Начать сейчас</button>
               <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Уже есть аккаунт</button>
@@ -2927,19 +2926,19 @@ function App() {
             <div className="brand-emblem" aria-hidden="true"><span className="hero-cent-coin">¢</span></div>
             <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
             <div className="brand-visual-caption">MOVE SMALL. THINK BIG.</div>
-            <div className="visual-chip visual-chip-top"><Wallet size={17}/> MICRO EXCHANGE</div>
-            <div className="visual-chip visual-chip-bottom"><Users size={17}/> PLATFORM FIRST</div>
+            <div className="visual-chip visual-chip-top"><Wallet size={17}/> ОБМЕН ОТ $1</div>
+            <div className="visual-chip visual-chip-bottom"><Shield size={17}/> ПОДДЕРЖКА И МОДЕРАЦИЯ</div>
           </div>
         </section>
         <section className="public-intro">
-          <div className="public-section-kicker">100¢ЕНТОВ · PLATFORM</div>
-          <h2>Всё необходимое — в одном пространстве</h2>
-          <p>Понятные инструменты и личный кабинет — без лишней сложности.</p>
+          <div className="public-section-kicker">100¢ЕНТОВ · МИКРООБМЕН</div>
+          <h2>Два направления. Одна простая доска.</h2>
+          <p>Публикуйте объявления «Продам» и «Куплю», выбирайте валюту и сеть. Минимальная сумма — эквивалент $1.</p>
         </section>
         <section className="public-features public-features-premium">
           <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>Продам и Куплю</b><span>Два простых раздела для объявлений о покупке и продаже криптовалюты от $1.</span></article>
-          <article><div className="feature-icon"><Shield size={22}/></div><b>Просто и прозрачно</b><span>Сумма, криптовалюта, сеть и автоматически рассчитанные условия объявления.</span></article>
-          <article><div className="feature-icon"><Users size={22}/></div><b>Самостоятельный обмен</b><span>Пользователи самостоятельно договариваются и рассчитываются напрямую.</span></article>
+          <article><div className="feature-icon"><Shield size={22}/></div><b>Понятные условия</b><span>В объявлении видны сумма, криптовалюта, сеть и расчётная сумма получения.</span></article>
+          <article><div className="feature-icon"><Users size={22}/></div><b>Поддержка и модерация</b><span>Вопросы и жалобы рассматривают администратор и модераторы через внутреннюю поддержку. Прямого общения между пользователями нет.</span></article>
         </section>
         <section className="public-bottom-cta">
           <div><span className="public-section-kicker">100¢ЕНТОВ</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
@@ -2976,7 +2975,7 @@ function App() {
             <h2 id="public-auth-title">{authMode === 'signup' ? 'Регистрация 100¢ЕНТОВ' : authMode === 'forgot' ? 'Восстановление пароля' : authMode === 'reset' ? 'Новый пароль' : 'Вход в аккаунт'}</h2>
             <button type="button" className="outline" onClick={() => { setPublicAuthOpen(false); setNotice('') }}>Закрыть</button>
           </div>
-          <section className="public-board-preview"><MicroBoard supabaseClient={supabase} user={null} language={language} onNotice={setNotice} /></section>
+          
          {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
           {authMode === 'forgot' ? <form onSubmit={sendPasswordReset}>
             <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
