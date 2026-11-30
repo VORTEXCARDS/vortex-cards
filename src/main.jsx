@@ -2557,7 +2557,7 @@ function App() {
       </button>
       <div className="brand-mark">
         <span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
-        <span>VORTEX <b>UNIT</b></span>
+        <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
         <div className="exchange-from-badge" title={t('Минимальная сумма обмена — эквивалент 1 доллара США.')}><b>{t('Обмен от $1')}</b><span>{t('Минимальная сумма обмена — эквивалент 1 доллара США.')}</span></div>
@@ -2581,7 +2581,7 @@ function App() {
           onClick={() => { setTab('admin'); setMenu(false) }}>
           <Shield size={19} /> {t('Администрирование')}
         </button>}
-        <div className="sidebar-foot">VORTEX UNIT <span>v1.0 PWA</span></div>
+        <div className="sidebar-foot">100¢ЕНТОВ <span>v1.0 PWA</span></div>
       </aside>
 
       <main className="main">
@@ -2600,7 +2600,7 @@ function App() {
             <div className="overview-hero-glow overview-glow-one"/>
             <div className="overview-hero-glow overview-glow-two"/>
             <div className="overview-hero-content">
-              <div className="overview-kicker"><span className="overview-live-dot"/> VORTEX UNIT <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
+              <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
               <h2>{t("Маленькие суммы.")}<br/><span>{t("Больше возможностей.")}</span></h2>
               <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.")}</p>
               <div className="overview-actions">
@@ -2612,7 +2612,7 @@ function App() {
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
-              <div className="overview-core"><div className="overview-core-mark">V</div><b>VORTEX</b><span>UNIT</span></div>
+              <div className="overview-core"><div className="overview-core-mark">¢</div><b>100¢ЕНТОВ</b><span>ОБМЕН ОТ $1</span></div>
               <div className="overview-float float-top"><Wallet size={17}/><span>{t('MICRO EXCHANGE')}</span></div>
               <div className="overview-float float-bottom"><Users size={17}/><span>{t('PLATFORM FIRST')}</span></div>
             </div>
@@ -2870,12 +2870,12 @@ function App() {
             <button type="button" className="outline full" disabled={pushBusy} onClick={() => savePushPreference(false)}>Не согласен</button>
           </section>
         </div>}
-        <footer>© 2026 VORTEX UNIT <span>VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО</span></footer>
+        <footer>© 2026 100¢ЕНТОВ <span>МАЛЕНЬКИЕ СУММЫ · ПРОСТЫЕ ОБМЕНЫ</span></footer>
       </main>
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span>VORTEX <b>UNIT</b></span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -2885,7 +2885,7 @@ function App() {
     }
     const publicPage = <div className="public-shell">
       <header className="public-topbar">
-        <div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span>VORTEX <b>UNIT</b></span></div>
+        <div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
           <button type="button" className="outline" onClick={() => openPublicAuth('login')}>Войти</button>
@@ -2925,7 +2925,7 @@ function App() {
             <div className="brand-orbit brand-orbit-one" />
             <div className="brand-orbit brand-orbit-two" />
             <div className="brand-emblem"><svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#9a67ff" strokeWidth="22"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
-            <div className="brand-visual-name">VORTEX <b>UNIT</b></div>
+            <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
             <div className="brand-visual-caption">MOVE SMALL. THINK BIG.</div>
             <div className="visual-chip visual-chip-top"><Wallet size={17}/> MICRO EXCHANGE</div>
             <div className="visual-chip visual-chip-bottom"><Users size={17}/> PLATFORM FIRST</div>
