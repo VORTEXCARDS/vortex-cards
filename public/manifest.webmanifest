@@ -1,7 +1,7 @@
 {
-  "name": "VORTEX UNIT",
-  "short_name": "VORTEX UNIT",
-  "description": "VORTEX UNIT",
+  "name": "100¢ЕНТОВ",
+  "short_name": "100¢ЕНТОВ",
+  "description": "Небольшие обмены криптовалюты от $1",
   "start_url": "/vortex-cards/",
   "scope": "/vortex-cards/",
   "display": "standalone",
@@ -10,7 +10,7 @@
   "theme_color": "#080d1b",
   "icons": [
     {
-      "src": "/vortex-cards/favicon.svg",
+      "src": "/vortex-cards/favicon.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
