@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
-import GamesSection from './GamesSection.jsx'
+import MicroBoard from './MicroBoard.jsx'
 
 try { sessionStorage.removeItem('vortex-startup-reload') } catch (_) {}
 
@@ -67,6 +67,7 @@ function App() {
   const [microPayout, setMicroPayout] = useState('UAH')
   const [referrals] = useState(0)
   const [isAdmin, setIsAdmin] = useState(false)
+  const [isModerator, setIsModerator] = useState(false)
   const [adminLoading, setAdminLoading] = useState(false)
   const [adminData, setAdminData] = useState([])
   const [adminDataLoading, setAdminDataLoading] = useState(false)
@@ -93,7 +94,6 @@ function App() {
   const adminTables = [
     { name: 'admin_audit_log', label: 'Журнал действий администратора' },
     { name: 'wallet_ledger', label: 'Финансовый журнал' },
-    { name: 'micro_exchange_requests', label: 'Заявки Micro Exchange' },
   ]
 
   async function loadAnalytics() {
@@ -345,17 +345,23 @@ function App() {
   async function checkAdmin(currentUser) {
     if (!currentUser) {
       setIsAdmin(false)
+      setIsModerator(false)
       setAdminLoading(false)
       return
     }
     setAdminLoading(true)
     try {
-      const { data, error } = await supabase.rpc('is_admin')
-      if (error) throw error
-      setIsAdmin(data === true)
+      const [adminResult, moderatorResult] = await Promise.all([
+        supabase.rpc('is_admin'),
+        supabase.rpc('is_micro_board_moderator')
+      ])
+      if (adminResult.error) throw adminResult.error
+      setIsAdmin(adminResult.data === true)
+      setIsModerator(moderatorResult.error ? false : moderatorResult.data === true)
     } catch (error) {
-      console.error('Ошибка проверки администратора:', error)
+      console.error('Ошибка проверки прав доступа:', error)
       setIsAdmin(false)
+      setIsModerator(false)
     } finally {
       setAdminLoading(false)
     }
@@ -985,7 +991,7 @@ function App() {
     "ЦИФРОВАЯ ПЛАТФОРМА": "ЦИФРОВА ПЛАТФОРМА",
     "Маленькие суммы.": "Малі суми.",
     "Больше возможностей.": "Більше можливостей.",
-    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Простір для тих, хто цінує кожну виплату. Об’єднуйте невеликі криптовалютні залишки, стежте за заявками та розвивайтеся разом зі спільнотою VORTEX UNIT.",
+    "Простая площадка для объявлений о покупке и продаже криптовалюты. Размещайте предложения от $1 и самостоятельно договаривайтесь с другими участниками.": "Простір для тих, хто цінує кожну виплату. Об’єднуйте невеликі криптовалютні залишки, стежте за заявками та розвивайтеся разом зі спільнотою VORTEX UNIT.",
     "Перейти к микрообмену": "Перейти до мікрообміну",
     "Мой кабинет": "Мій кабінет",
     "Связаться с нами": "Зв’язатися з нами",
@@ -2506,9 +2512,7 @@ function App() {
 
   const nav = [
     ['home', t('Обзор'), Home],
-    ['exchange', t('Микрообмен'), ArrowLeftRight],
-    ['games', 'VORTEX GAMES', Gamepad2],
-    ['referrals', t('Рефералы'), Users],
+    ['exchange', t('Объявления'), ArrowLeftRight],
     ['profile', t('Профиль'), UserRound],
     ['support', t('Поддержка'), Mail]
   ]
@@ -2566,7 +2570,6 @@ function App() {
           <span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button>
         </div>}
 
-        {tab === 'games' && <GamesSection user={user} onNotice={setNotice} onReward={loadFinancialData} supabaseClient={supabase} />}
 
         {tab === 'home' && <>
           <section className="overview-hero">
@@ -2597,13 +2600,10 @@ function App() {
           </section>
           <div className="overview-feature-grid">
             <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('exchange')}>
-              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / {t("MICRO EXCHANGE")}</span><b>{t("Микрообмен")}</b><p>{t("Направление для небольших сумм. Условия и доступность операций будут зависеть от подключения платёжного партнёра.")}</p><span className="overview-feature-link">{t("Подробнее")} <span>↗</span></span>
-            </button>
-            <button type="button" className="overview-feature feature-violet" onClick={() => setTab('referrals')}>
-              <span className="overview-feature-icon"><Users size={21}/></span><span className="overview-feature-label">02 / {t("COMMUNITY")}</span><b>{t("Сообщество")}</b><p>{t("Приглашайте знакомых, знакомьтесь с участниками и следите за развитием платформы.")}</p><span className="overview-feature-link">{t("К сообществу")} <span>↗</span></span>
+              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / VORTEX UNIT</span><b>{t("Продам и Куплю")}</b><p>{t("Размещайте объявления о покупке и продаже криптовалюты от $1.")}</p><span className="overview-feature-link">{t("Открыть объявления")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
-              <span className="overview-feature-icon"><History size={21}/></span><span className="overview-feature-label">03 / {t("PERSONAL SPACE")}</span><b>{t("Личный кабинет")}</b><p>{t("Ваш профиль, настройки и доступная история активности в одном удобном разделе.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
+              <span className="overview-feature-icon"><UserRound size={21}/></span><span className="overview-feature-label">02 / VORTEX UNIT</span><b>{t("Личный кабинет")}</b><p>{t("Управляйте профилем и своими объявлениями.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
             </button>
           </div>
 
@@ -2614,62 +2614,7 @@ function App() {
           </section>
         </>}
  
-        {tab === 'exchange' && <section className="micro-exchange">
-          <div className="micro-hero">
-            <div>
-              <div className="pill"><ArrowLeftRight size={14}/> VORTEX UNIT · MICRO EXCHANGE</div>
-              <h2>Маленькая сумма.<br/><span>Удобный вывод.</span></h2>
-              <p>Планируйте обмен небольших криптовалютных остатков на получение средств через банковского партнёра.</p>
-            </div>
-            <div className="micro-minimum"><span>{t('Обмен от $1')}</span><b>$1</b><small>{t('Минимальная сумма обмена — эквивалент 1 доллара США.')}</small></div>
-          </div>
-          <div className="micro-layout">
-            <form className="panel micro-form" onSubmit={e => {
-              e.preventDefault()
-              const amount = Number(microAmount)
-              if (!Number.isFinite(amount) || amount < 1) { setNotice('Минимальная сумма предварительной заявки — $1.'); return }
-              setNotice('Форма микрообмена пока работает в демонстрационном режиме. Реальные заявки и выплаты будут включены после подключения проверенного платёжного партнёра.')
-            }}>
-              <div className="micro-form-heading"><div><span className="eyebrow">01 · ОБМЕН</span><h3>Создать заявку</h3></div><span className="micro-step">STEP 1 / 2</span></div>
-              <label>Отправляю криптовалюту
-                <select value={microAsset} onChange={e => setMicroAsset(e.target.value)}>
-                  <option value="USDT">USDT · Tether</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="TON">TON · Toncoin</option><option value="USDC">USDC · USD Coin</option>
-                </select>
-              </label>
-              <label>Сеть перевода
-                <select value={microNetwork} onChange={e => setMicroNetwork(e.target.value)}>
-                  {(microAsset === 'USDT' ? ['TRC20','ERC20','BEP20','TON'] : microAsset === 'USDC' ? ['ERC20','BEP20','SOL'] : microAsset === 'ETH' ? ['ERC20','Arbitrum','Optimism'] : microAsset === 'BTC' ? ['Bitcoin'] : ['TON']).map(network => <option key={network}>{network}</option>)}
-                </select>
-              </label>
-              <label>Сумма отправки (эквивалент USD)
-                <div className="micro-amount-input"><span>$</span><input type="number" min="1" step="0.01" value={microAmount} onChange={e => setMicroAmount(e.target.value)} required/><b>USD</b></div>
-                <small>Минимум $1. Итоговый расчёт будет показан по актуальному курсу партнёра.</small>
-              </label>
-              <div className="micro-divider"><span>ПОЛУЧЕНИЕ</span></div>
-              <label>Страна и валюта выплаты
-                <select value={microPayout} onChange={e => setMicroPayout(e.target.value)}><option value="UAH">Украина · UAH</option><option value="EUR">Евро · EUR</option><option value="USD">Доллар · USD</option></select>
-              </label>
-              <label>Банк получения
-                <select value={microBank} onChange={e => setMicroBank(e.target.value)}>
-                  <option>Monobank</option><option>ПриватБанк</option><option>Другой банк</option>
-                </select>
-              </label>
-              <div className="micro-estimate"><div><span>Сумма к получению</span><b>Рассчитается после подключения партнёра</b></div><div><span>Комиссия</span><b>Будет показана до подтверждения</b></div></div>
-              <button type="submit" className="primary full">Проверить заявку <ArrowLeftRight size={17}/></button>
-              <p className="micro-disclaimer">Сейчас это предварительная форма интерфейса. Она не принимает криптовалюту, не создаёт платёжную заявку и не инициирует банковский перевод.</p>
-            </form>
-            <aside className="micro-side">
-              <div className="panel micro-steps">
-                <h3>Как будет проходить обмен</h3>
-                <div className="micro-step-row"><i>1</i><div><b>Создаёте заявку</b><span>Выбираете монету, сеть и способ получения.</span></div></div>
-                <div className="micro-step-row"><i>2</i><div><b>Видите полный расчёт</b><span>Курс, комиссию и итоговую сумму до отправки.</span></div></div>
-                <div className="micro-step-row"><i>3</i><div><b>Подтверждаете перевод</b><span>После проверки партнёром заявка получает статус.</span></div></div>
-                <div className="micro-step-row"><i>4</i><div><b>Получаете выплату</b><span>Статус и история доступны в личном кабинете.</span></div></div>
-              </div>
-              <div className="panel micro-safety"><Shield size={22}/><b>Прозрачные условия</b><p>До запуска реального обмена мы подключим платёжного партнёра, проверку операций и понятные правила возврата. Не отправляйте средства на адреса, полученные вне официального интерфейса.</p></div>
-            </aside>
-          </div>
-        </section>}
+        {tab === 'exchange' && <MicroBoard supabaseClient={supabase} user={user} isAdmin={isAdmin} isModerator={isModerator} language={language} onNotice={setNotice} />}
 
         {tab === 'profile' && <section className="account-page">
           <div className="account-hero">
@@ -2799,22 +2744,6 @@ function App() {
                 </button>
               </>}
           </div>
-          {user && isAdmin && <div className="panel">
-            <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'micro-settings'} onClick={() => setAdminOpenSection(value => value === 'micro-settings' ? '' : 'micro-settings')}>
-              <span>Управление Micro Exchange</span><span>{adminOpenSection === 'micro-settings' ? '↑' : '↓'}</span>
-            </button>
-            {adminOpenSection === 'micro-settings' && <>
-              <p className="muted">Настройки сохраняются в Supabase. Включение приёма заявок защищено: без подтверждённого платёжного партнёра система не разрешит активировать обмен.</p>
-              <form className="listing-form" onSubmit={saveMicroAdminSettings}>
-                <label>Минимальная сумма, USD<input type="number" min="1" step="0.01" value={microAdminSettings.min_amount_usd} onChange={e => setMicroAdminSettings(v => ({ ...v, min_amount_usd: e.target.value }))} required /></label>
-                <label>Максимальная сумма, USD<input type="number" min="1" step="0.01" value={microAdminSettings.max_amount_usd} onChange={e => setMicroAdminSettings(v => ({ ...v, max_amount_usd: e.target.value }))} required /></label>
-                <label>Комиссия, %<input type="number" min="0" max="25" step="0.01" value={microAdminSettings.fee_percent} onChange={e => setMicroAdminSettings(v => ({ ...v, fee_percent: e.target.value }))} required /></label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><input type="checkbox" checked={microAdminSettings.enabled} onChange={e => setMicroAdminSettings(v => ({ ...v, enabled: e.target.checked }))} /> Разрешить приём заявок</label>
-                <div className="micro-estimate"><div><span>Платёжный партнёр</span><b>{microAdminSettings.provider_ready ? 'Подключён и подтверждён' : 'Не подключён — приём заявок заблокирован'}</b></div><div><span>Режим</span><b>{microAdminSettings.enabled && microAdminSettings.provider_ready ? 'Активен' : 'Приём заявок выключен'}</b></div></div>
-                <button type="submit" className="primary" disabled={microSettingsSaving}>{microSettingsSaving ? 'Сохраняем...' : 'Сохранить настройки'}</button>
-              </form>
-            </>}
-          </div>}
           {user && isAdmin && <div className="panel">
             <button type="button" className="outline admin-section-toggle" style={{ width: '100%', minHeight: '44px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left' }} aria-expanded={adminOpenSection === 'users'} onClick={() => setAdminOpenSection(value => value === 'users' ? '' : 'users')}>
               <span>Зарегистрированные пользователи</span><span>{adminUsers.length} в выборке {adminOpenSection === 'users' ? '↑' : '↓'}</span>
@@ -3005,9 +2934,9 @@ function App() {
           <p>Понятные инструменты, личный кабинет и связь с сообществом — без лишней сложности.</p>
         </section>
         <section className="public-features public-features-premium">
-          <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>Микрообмен</b><span>Направление для небольших сумм. Реальные операции станут доступны после подключения платёжного партнёра.</span></article>
-          <article><div className="feature-icon"><Shield size={22}/></div><b>Прозрачность</b><span>Следите за статусами заявок и историей действий в личном кабинете.</span></article>
-          <article><div className="feature-icon"><Users size={22}/></div><b>Сообщество</b><span>Развивайтесь вместе с участниками и получайте актуальную информацию о платформе.</span></article>
+          <article><div className="feature-icon"><ArrowLeftRight size={22}/></div><b>Продам и Куплю</b><span>Два простых раздела для объявлений о покупке и продаже криптовалюты от $1.</span></article>
+          <article><div className="feature-icon"><Shield size={22}/></div><b>Просто и прозрачно</b><span>Сумма, криптовалюта, сеть и автоматически рассчитанные условия объявления.</span></article>
+          <article><div className="feature-icon"><Users size={22}/></div><b>Самостоятельный обмен</b><span>Пользователи самостоятельно договариваются и рассчитываются напрямую.</span></article>
         </section>
         <section className="public-bottom-cta">
           <div><span className="public-section-kicker">VORTEX UNIT</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
@@ -3044,7 +2973,8 @@ function App() {
             <h2 id="public-auth-title">{authMode === 'signup' ? 'Регистрация VORTEX UNIT' : authMode === 'forgot' ? 'Восстановление пароля' : authMode === 'reset' ? 'Новый пароль' : 'Вход в аккаунт'}</h2>
             <button type="button" className="outline" onClick={() => { setPublicAuthOpen(false); setNotice('') }}>Закрыть</button>
           </div>
-          {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
+          <section className="public-board-preview"><MicroBoard supabaseClient={supabase} user={null} language={language} onNotice={setNotice} /></section>
+         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
           {authMode === 'forgot' ? <form onSubmit={sendPasswordReset}>
             <label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" /></label>
             <button type="submit" className="primary full" disabled={busy}>{busy ? 'Отправляем...' : 'Отправить ссылку'}</button>
