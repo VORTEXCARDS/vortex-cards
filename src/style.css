@@ -1197,3 +1197,10 @@ footer{margin-top:42px}
 
 /* Hide the native resize grip on the community message composer. */
 .community-chat-composer textarea{resize:none;}
+
+
+/* Clear minimum exchange threshold in the main header */
+.exchange-from-badge{display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #287f7c;border-radius:11px;background:linear-gradient(120deg,#12343a,#17182b);color:#e8ffff;white-space:nowrap}
+.exchange-from-badge b{font-size:12px;font-weight:900;letter-spacing:.35px;color:#69e5d8}
+.exchange-from-badge span{font-size:9px;color:#a9b9c9;max-width:180px;white-space:normal;line-height:1.35}
+@media(max-width:800px){.exchange-from-badge{padding:6px 8px;gap:5px}.exchange-from-badge span{display:none}.exchange-from-badge b{font-size:10px}}
