@@ -146,6 +146,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
   const [quoteError,setQuoteError] = useState('')
   const [loading,setLoading] = useState(true)
   const [saving,setSaving] = useState(false)
+  const [publishError,setPublishError] = useState('')
   const [showForm,setShowForm] = useState(false)
   const [asset,setAsset] = useState('USDT')
   const [network,setNetwork] = useState('TRC20')
@@ -222,20 +223,32 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
 
   async function publish(e) {
     e.preventDefault()
-    if(!user) {onNotice(t.login);return}
-    if(!quotes[asset] || !quotes[target]) {onNotice(t.rateFailed);return}
-    if(!Number.isFinite(usdValue) || usdValue<1) {onNotice(t.amountError);return}
-    if(asset===target) {onNotice(t.sameAsset);return}
-    if(!ASSETS[asset].networks.includes(network)||!ASSETS[target].networks.includes(targetNetwork)){onNotice(t.networkError);return}
+    setPublishError('')
+    if(!user) {setPublishError(t.login);return}
+    if(!quotes[asset] || !quotes[target]) {setPublishError(t.rateFailed);return}
+    if(!Number.isFinite(usdValue) || usdValue<1) {setPublishError(t.amountError);return}
+    if(asset===target) {setPublishError(t.sameAsset);return}
+    if(!ASSETS[asset].networks.includes(network)||!ASSETS[target].networks.includes(targetNetwork)){setPublishError(t.networkError);return}
     setSaving(true)
-    const payload={
-      p_direction:direction,p_asset_code:asset,p_network:network,p_amount:amountNum,
-      p_target_asset_code:target,p_target_network:targetNetwork
+    try {
+      const payload={
+        p_direction:direction,p_asset_code:asset,p_network:network,p_amount:amountNum,
+        p_target_asset_code:target,p_target_network:targetNetwork
+      }
+      const {data,error}=await supabaseClient.rpc('micro_board_create_listing',payload)
+      if(error) throw error
+      if(!data) throw new Error('База данных не подтвердила создание объявления. Повторите попытку.')
+      onNotice(t.success)
+      setShowForm(false)
+      setAmount('1')
+      setView('all')
+      await loadListings()
+    } catch(error) {
+      const message=error?.message||error?.details||'Неизвестная ошибка при публикации.'
+      setPublishError('Не удалось опубликовать объявление: '+message)
+    } finally {
+      setSaving(false)
     }
-    const {error}=await supabaseClient.rpc('micro_board_create_listing',payload)
-    setSaving(false)
-    if(error){onNotice(error.message);return}
-    onNotice(t.success);setShowForm(false);setAmount('1');setView('all');await loadListings()
   }
 
   async function closeListing(id) {
@@ -320,6 +333,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       </div>
       <div className="mb-quote"><span>{t.rate}: <b>{format(targetAmount)} {target}</b></span><span>{t.premium}: <b>5%</b></span></div>
       <p className="mb-muted">{t.premiumInfo} {t.quoteTime}</p>
+      {publishError&&<div className="mb-alert" role="alert"><AlertCircle size={16}/>{publishError}</div>}
       <button type="submit" className="mb-primary" disabled={!canPublish}>{saving?t.publishing:t.publish}</button>
     </form>}
     {reporting&&<div className="mb-modal"><form onSubmit={reportListing}><h3>{t.report}</h3><textarea value={reportReason} onChange={e=>setReportReason(e.target.value)} minLength={3} maxLength={500} placeholder={t.reason} required/><div><button type="button" className="mb-ghost" onClick={()=>{setReporting(null);setReportReason('')}}>{t.cancel}</button><button type="submit" className="mb-primary">{t.send}</button></div></form></div>}
