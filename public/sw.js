@@ -14,8 +14,8 @@ self.addEventListener('push', event => {
   const title = payload.title || '100¢ЕНТОВ';
   const options = {
     body: payload.body || 'У вас новое уведомление.',
-    icon: '/vortex-cards/favicon.svg?v=4',
-    badge: '/vortex-cards/favicon.svg?v=4',
+    icon: '/vortex-cards/brand-logo.svg?v=1',
+    badge: '/vortex-cards/brand-logo.svg?v=1',
     data: { url: payload.url || '/vortex-cards/' },
     tag: payload.tag || 'vortex-unit-notification'
   };
