@@ -1102,6 +1102,12 @@ function App() {
     "Общий чат — сердце сообщества": "Загальний чат — серце спільноти",
     "Обмен от $1": "Обмін від $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Мінімальна сума обміну — еквівалент 1 долара США.",
+    "Объявления": "Оголошення",
+    "Продам и Куплю": "Продам і Куплю",
+    "Размещайте объявления о покупке и продаже криптовалюты от $1.": "Розміщуйте оголошення про купівлю та продаж криптовалюти від $1.",
+    "Открыть объявления": "Відкрити оголошення",
+    "Личный кабинет": "Особистий кабінет",
+    "Управляйте профилем и своими объявлениями.": "Керуйте профілем і власними оголошеннями."
   },
   "en": {
     "Назад к объявлениям": "Back to listings",
@@ -1483,6 +1489,12 @@ function App() {
     "Общий чат — сердце сообщества": "The community is at the heart of VORTEX UNIT",
     "Обмен от $1": "Exchange from $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Minimum exchange amount: the equivalent of 1 US dollar.",
+    "Объявления": "Listings",
+    "Продам и Куплю": "Sell and Buy",
+    "Размещайте объявления о покупке и продаже криптовалюты от $1.": "Post cryptocurrency buy and sell listings from $1.",
+    "Открыть объявления": "Browse listings",
+    "Личный кабинет": "Personal account",
+    "Управляйте профилем и своими объявлениями.": "Manage your profile and your listings."
   },
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
@@ -1862,6 +1874,12 @@ function App() {
     "Общий чат — сердце сообщества": "Der Community-Chat ist das Herz der Gemeinschaft",
     "Обмен от $1": "Tausch ab $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Mindesttauschbetrag: Gegenwert von 1 US-Dollar.",
+    "Объявления": "Anzeigen",
+    "Продам и Куплю": "Verkaufen und Kaufen",
+    "Размещайте объявления о покупке и продаже криптовалюты от $1.": "Geben Sie Kauf- und Verkaufsanzeigen für Kryptowährungen ab 1 $ auf.",
+    "Открыть объявления": "Anzeigen öffnen",
+    "Личный кабинет": "Persönlicher Bereich",
+    "Управляйте профилем и своими объявлениями.": "Verwalten Sie Ihr Profil und Ihre Anzeigen."
   },
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
@@ -2225,6 +2243,12 @@ function App() {
     "Общий чат — сердце сообщества": "Le chat est au cœur de la communauté",
     "Обмен от $1": "Échange dès 1 $",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Montant minimum d’échange : l’équivalent de 1 dollar américain.",
+    "Объявления": "Annonces",
+    "Продам и Куплю": "Vendre et acheter",
+    "Размещайте объявления о покупке и продаже криптовалюты от $1.": "Publiez des annonces d’achat et de vente de cryptomonnaies dès 1 $.",
+    "Открыть объявления": "Voir les annonces",
+    "Личный кабинет": "Espace personnel",
+    "Управляйте профилем и своими объявлениями.": "Gérez votre profil et vos annonces."
   },
 }
 
