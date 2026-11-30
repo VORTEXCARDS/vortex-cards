@@ -1,6 +1,7 @@
 -- VORTEX UNIT · COMPLETE MICRO BOARD DATABASE SETUP
 -- Run this entire script once in Supabase SQL Editor.
--- Includes the listings board, moderator roles, reports, audit and private support inbox.
+-- Includes secure listing storage, server-validated minimum and 5% quote, moderator roles,
+-- reports, audit log, and private user-to-support conversations.
 
 -- VORTEX UNIT · Micro Exchange public listings board
 -- Run this complete migration in Supabase SQL Editor.
