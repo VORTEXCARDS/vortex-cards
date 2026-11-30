@@ -1,7 +1,7 @@
 -- VORTEX UNIT · COMPLETE MICRO BOARD DATABASE SETUP
 -- Run this entire script once in Supabase SQL Editor.
--- Includes secure listing storage, server-validated minimum and 5% quote, moderator roles,
--- reports, audit log, and private user-to-support conversations.
+-- Includes listings, server-validated minimum and automatic 5% difference,
+-- moderator roles, reports, audit log, and private support conversations.
 
 -- VORTEX UNIT · Micro Exchange public listings board
 -- Run this complete migration in Supabase SQL Editor.
@@ -153,6 +153,32 @@ begin
     raise exception 'Неподдерживаемая криптовалюта';
   end if;
   if p_asset_code = p_target_asset_code then raise exception 'Выберите две разные криптовалюты'; end if;
+  if not (
+    (p_asset_code='USDT' and p_network in ('TRC20','ERC20','BEP20','TON','Solana')) or
+    (p_asset_code='USDC' and p_network in ('ERC20','BEP20','Solana','Polygon','Arbitrum')) or
+    (p_asset_code='BTC' and p_network='Bitcoin') or
+    (p_asset_code='ETH' and p_network in ('ERC20','Arbitrum','Optimism','Base')) or
+    (p_asset_code='TON' and p_network='TON') or
+    (p_asset_code='TRX' and p_network='TRC20') or
+    (p_asset_code='BNB' and p_network='BEP20') or
+    (p_asset_code='SOL' and p_network='Solana') or
+    (p_asset_code='LTC' and p_network='Litecoin') or
+    (p_asset_code='DOGE' and p_network='Dogecoin') or
+    (p_asset_code='XRP' and p_network='XRP Ledger')
+  ) then raise exception 'Недопустимая сеть для выбранной криптовалюты'; end if;
+  if not (
+    (p_target_asset_code='USDT' and p_target_network in ('TRC20','ERC20','BEP20','TON','Solana')) or
+    (p_target_asset_code='USDC' and p_target_network in ('ERC20','BEP20','Solana','Polygon','Arbitrum')) or
+    (p_target_asset_code='BTC' and p_target_network='Bitcoin') or
+    (p_target_asset_code='ETH' and p_target_network in ('ERC20','Arbitrum','Optimism','Base')) or
+    (p_target_asset_code='TON' and p_target_network='TON') or
+    (p_target_asset_code='TRX' and p_target_network='TRC20') or
+    (p_target_asset_code='BNB' and p_target_network='BEP20') or
+    (p_target_asset_code='SOL' and p_target_network='Solana') or
+    (p_target_asset_code='LTC' and p_target_network='Litecoin') or
+    (p_target_asset_code='DOGE' and p_target_network='Dogecoin') or
+    (p_target_asset_code='XRP' and p_target_network='XRP Ledger')
+  ) then raise exception 'Недопустимая сеть для второй криптовалюты'; end if;
   if p_amount is null or p_amount <= 0 then raise exception 'Укажите корректное количество'; end if;
   if char_length(coalesce(trim(p_network),'')) not between 2 and 24
      or char_length(coalesce(trim(p_target_network),'')) not between 2 and 24 then
