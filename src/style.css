@@ -1204,3 +1204,19 @@ footer{margin-top:42px}
 .exchange-from-badge b{font-size:12px;font-weight:900;letter-spacing:.35px;color:#69e5d8}
 .exchange-from-badge span{font-size:9px;color:#a9b9c9;max-width:180px;white-space:normal;line-height:1.35}
 @media(max-width:800px){.exchange-from-badge{padding:6px 8px;gap:5px}.exchange-from-badge span{display:none}.exchange-from-badge b{font-size:10px}}
+
+
+/* 100 CENTS brand identity */
+:root{--brand-gold:#f5bd4b;--brand-blue:#168fe8;--brand-navy:#071326}
+.brand-wordmark{display:inline-flex;align-items:center;white-space:nowrap;font-size:clamp(16px,2vw,21px);font-weight:900;letter-spacing:-.8px;color:#eef4ff;text-shadow:0 2px 12px #168fe866}
+.brand-cent{display:inline-grid;place-items:center;margin:0 1px;color:#ffc64d;font-size:1.2em;font-weight:900;text-shadow:0 0 13px #ffb52f99}
+.brand-gem{transform:none!important;border:1px solid #d99b32!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#ffdc83,#b87919 72%,#5c390e)!important;color:#fff4d5!important;box-shadow:0 0 20px #e5a52a55;width:38px!important;height:38px!important}
+.brand-gem svg{display:none}
+.brand-gem:after{content:'¢';font-size:25px;font-weight:900;color:#fff4d5;text-shadow:0 2px 5px #75470b}
+.brand-mark{gap:10px!important;letter-spacing:0!important}
+.overview-core-mark{border-color:#e9b74f!important;color:#ffd778!important;text-shadow:0 0 22px #f5bd4b99!important}
+.overview-core b{font-size:clamp(13px,1.6vw,18px)!important;letter-spacing:-.6px!important;color:#f6c65f!important}
+.overview-core span{color:#b9cce5!important;letter-spacing:1.5px!important}
+.brand-visual-name{color:#e9f2ff!important;letter-spacing:-1px!important}
+.brand-visual-name span{color:#ffc64d!important}
+@media(max-width:520px){.brand-wordmark{font-size:16px}.brand-gem{width:32px!important;height:32px!important}}
