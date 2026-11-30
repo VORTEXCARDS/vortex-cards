@@ -312,7 +312,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     return text.includes(search.toLowerCase())
   }),[rows,search])
 
-  function Listing({row}) {
+  function Listing({row,staffView=false}) {
     const own=row.user_id===user?.id
     const hidden=row.status==='hidden'
     return <article className="mb-listing">
@@ -325,10 +325,10 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       <div className="mb-listing-bottom"><span>{t.user}: <b>{row.username||'VORTEX user'}</b></span><span className="mb-premium">+5%</span></div>
       {hidden&&<p className="mb-muted">{t.statusHidden}</p>}
       <div className="mb-actions">
-        {own&&row.status==='active'&&<button className="mb-ghost" onClick={()=>closeListing(row.id)}><X size={15}/>{t.close}</button>}
-        {!own&&row.status==='active'&&user&&<button className="mb-ghost" onClick={()=>setReporting(row.id)}><Flag size={15}/>{t.report}</button>}
-        {(isAdmin||isModerator)&&row.status==='active'&&<button className="mb-danger" onClick={()=>moderate(row.id,'hidden')}><Shield size={15}/>{t.hide}</button>}
-        {(isAdmin||isModerator)&&hidden&&<button className="mb-ghost" onClick={()=>moderate(row.id,'active')}><CheckCircle2 size={15}/>{t.restore}</button>}
+        {!staffView&&own&&row.status==='active'&&<button className="mb-ghost" onClick={()=>closeListing(row.id)}><X size={15}/>{t.close}</button>}
+        {!staffView&&!own&&row.status==='active'&&user&&<button className="mb-ghost" onClick={()=>setReporting(row.id)}><Flag size={15}/>{t.report}</button>}
+        {staffView&&row.status==='active'&&(isAdmin||isModerator)&&<button className="mb-danger" onClick={()=>moderate(row.id,'hidden')}><Shield size={15}/>{t.hide}</button>}
+        {staffView&&hidden&&(isAdmin||isModerator)&&<button className="mb-ghost" onClick={()=>moderate(row.id,'active')}><CheckCircle2 size={15}/>{t.restore}</button>}
       </div>
     </article>
   }
@@ -371,7 +371,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
       </div>
       {staffTab==='listings'&&<>
         <div className="mb-staff-tools"><span>{t.pending}: {staffListings.length}</span><button className="mb-ghost" onClick={loadStaffListings}>{t.refresh}</button></div>
-        {staffListings.length===0?<p className="mb-muted">{t.empty}</p>:<div className="mb-list">{staffListings.map(row=><Listing key={'staff-'+row.id} row={row}/>)}</div>}
+        {staffListings.length===0?<p className="mb-muted">{t.empty}</p>:<div className="mb-list">{staffListings.map(row=><Listing key={'staff-'+row.id} row={row} staffView/>)}</div>}
       </>}
       {staffTab==='reports'&&<>
         <div className="mb-staff-tools"><span>{t.reports}: {reports.length}</span><button className="mb-ghost" onClick={loadReports}>{t.refresh}</button></div>
