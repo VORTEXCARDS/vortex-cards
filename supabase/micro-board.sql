@@ -57,6 +57,15 @@ create table if not exists public.micro_board_audit_log (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.micro_board_asset_rates (
+ asset_code text primary key check(asset_code in ('USDT','USDC','BTC','ETH','TON','TRX','BNB','SOL','LTC','DOGE','XRP')),
+ price_usd numeric(24,12) not null check(price_usd>0),
+ source text not null default 'CoinGecko',
+ updated_at timestamptz not null default now()
+);
+alter table public.micro_board_asset_rates enable row level security;
+revoke all on public.micro_board_asset_rates from anon,authenticated;
+
 alter table public.micro_board_moderators enable row level security;
 alter table public.micro_board_listings enable row level security;
 alter table public.micro_board_reports enable row level security;
@@ -119,10 +128,7 @@ create or replace function public.micro_board_create_listing(
   p_network text,
   p_amount numeric,
   p_target_asset_code text,
-  p_target_network text,
-  p_target_amount numeric,
-  p_usd_value numeric,
-  p_premium_percent numeric default 5
+  p_target_network text
 ) returns uuid
 language plpgsql security definer
 set search_path = public, auth
@@ -130,6 +136,10 @@ as $$
 declare
   v_username text;
   v_id uuid;
+  v_asset_price numeric;
+  v_target_price numeric;
+  v_usd_value numeric;
+  v_target_amount numeric;
 begin
   if auth.uid() is null then raise exception 'Необходимо войти в аккаунт'; end if;
   if p_direction not in ('sell','buy') then raise exception 'Некорректный тип объявления'; end if;
@@ -138,15 +148,23 @@ begin
     raise exception 'Неподдерживаемая криптовалюта';
   end if;
   if p_asset_code = p_target_asset_code then raise exception 'Выберите две разные криптовалюты'; end if;
-  if p_amount is null or p_amount <= 0 or p_target_amount is null or p_target_amount <= 0 then
-    raise exception 'Укажите корректное количество';
-  end if;
-  if p_usd_value is null or p_usd_value < 1 then raise exception 'Минимальная сумма объявления — эквивалент $1'; end if;
-  if p_premium_percent is distinct from 5::numeric then raise exception 'Автоматическая разница фиксирована на уровне 5%'; end if;
+  if p_amount is null or p_amount <= 0 then raise exception 'Укажите корректное количество'; end if;
   if char_length(coalesce(trim(p_network),'')) not between 2 and 24
      or char_length(coalesce(trim(p_target_network),'')) not between 2 and 24 then
     raise exception 'Укажите сети обеих криптовалют';
   end if;
+
+  select price_usd into v_asset_price from public.micro_board_asset_rates
+    where asset_code=p_asset_code and updated_at > now()-interval '10 minutes';
+  if v_asset_price is null then raise exception 'Котировки устарели. Обновите страницу и повторите попытку'; end if;
+  select price_usd into v_target_price from public.micro_board_asset_rates
+    where asset_code=p_target_asset_code and updated_at > now()-interval '10 minutes';
+  if v_target_price is null then raise exception 'Нет свежей котировки для второй криптовалюты'; end if;
+
+  v_usd_value := p_amount * v_asset_price;
+  if v_usd_value < 1 then raise exception 'Минимальная сумма объявления — эквивалент $1'; end if;
+  -- The 5% is a price difference shown between users, never a platform fee.
+  v_target_amount := (v_usd_value * 1.05) / v_target_price;
 
   select coalesce(nullif(trim(username),''), 'VORTEX user')
     into v_username from public.user_profiles where user_id = auth.uid();
@@ -157,11 +175,11 @@ begin
     target_asset_code,target_network,target_amount,usd_value,premium_percent
   ) values (
     auth.uid(),left(v_username,40),p_direction,p_asset_code,trim(p_network),p_amount,
-    p_target_asset_code,trim(p_target_network),p_target_amount,p_usd_value,5
+    p_target_asset_code,trim(p_target_network),v_target_amount,v_usd_value,5
   ) returning id into v_id;
 
   insert into public.micro_board_audit_log(actor_id,action,listing_id,details)
-  values(auth.uid(),'listing_created',v_id,jsonb_build_object('direction',p_direction,'asset',p_asset_code,'target',p_target_asset_code));
+  values(auth.uid(),'listing_created',v_id,jsonb_build_object('direction',p_direction,'asset',p_asset_code,'target',p_target_asset_code,'usd_value',v_usd_value));
   return v_id;
 end;
 $$;
@@ -288,7 +306,7 @@ $$;
 
 revoke all on function public.is_micro_board_moderator() from public;
 revoke all on function public.is_micro_board_staff() from public;
-revoke all on function public.micro_board_create_listing(text,text,text,numeric,text,text,numeric,numeric,numeric) from public;
+revoke all on function public.micro_board_create_listing(text,text,text,numeric,text,text) from public;
 revoke all on function public.micro_board_close_own_listing(uuid) from public;
 revoke all on function public.micro_board_report_listing(uuid,text) from public;
 revoke all on function public.micro_board_moderate_listing(uuid,text,text) from public;
@@ -298,7 +316,7 @@ revoke all on function public.admin_list_micro_board_moderators() from public;
 
 grant execute on function public.is_micro_board_moderator() to authenticated;
 grant execute on function public.is_micro_board_staff() to authenticated;
-grant execute on function public.micro_board_create_listing(text,text,text,numeric,text,text,numeric,numeric,numeric) to authenticated;
+grant execute on function public.micro_board_create_listing(text,text,text,numeric,text,text) to authenticated;
 grant execute on function public.micro_board_close_own_listing(uuid) to authenticated;
 grant execute on function public.micro_board_report_listing(uuid,text) to authenticated;
 grant execute on function public.micro_board_moderate_listing(uuid,text,text) to authenticated;
