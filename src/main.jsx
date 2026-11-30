@@ -412,7 +412,7 @@ function App() {
           const body = words.card + request.card_number + ' · ' + sender
           setNotice(words.title + ': ' + body)
           if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
-            new Notification('VORTEX UNIT · ' + words.title, { body, tag: 'vortex-wanted-' + message.id })
+            new Notification('100¢ЕНТОВ · ' + words.title, { body, tag: 'vortex-wanted-' + message.id })
           }
         } catch (error) {
           console.error('Ошибка уведомления о сообщении VORTEX:', error)
@@ -731,7 +731,7 @@ function App() {
   "uk": {
     "Назад к объявлениям": "Назад до оголошень",
     "Активное объявление": "Активне оголошення",
-    "Предложение VORTEX UNIT": "Пропозиція VORTEX UNIT",
+    "Предложение 100¢ЕНТОВ": "Пропозиція 100¢ЕНТОВ",
     "Подробная информация об объявлении": "Докладна інформація про оголошення",
     "Продавец": "Продавець",
     "Количество юнитов": "Кількість юнітів",
@@ -765,20 +765,20 @@ function App() {
     "Раздел готовится к запуску": "Розділ готується до запуску",
     "Раздел запросов и объявления о карточках готовятся к запуску.": "Розділ запитів та оголошень про картки готується до запуску.",
     "Функция пока не активна": "Функція поки не активна",
-    "Покупка и продажа карточек будут доступны после запуска маркетплейса VORTEX UNIT.": "Купівля та продаж карток стануть доступними після запуску маркетплейсу VORTEX UNIT.",
+    "Покупка и продажа карточек будут доступны после запуска маркетплейса 100¢ЕНТОВ.": "Купівля та продаж карток стануть доступними після запуску маркетплейсу 100¢ЕНТОВ.",
     "Рефералы": "Реферали",
     "Профиль": "Профіль",
     "Поддержка": "Підтримка",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · СПІЛЬНОТА КОЛЕКЦІОНЕРІВ",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "100¢ЕНТОВ · МАЛІ СУМИ",
     "Администрирование": "Адміністрування",
     "МЕНЮ": "МЕНЮ",
     "Установить": "Встановити",
-    "Скачать приложение VORTEX UNIT": "Завантажити застосунок VORTEX UNIT",
+    "Скачать приложение 100¢ЕНТОВ": "Завантажити застосунок 100¢ЕНТОВ",
     "Установите приложение на устройство": "Встановіть застосунок на свій пристрій",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Відкрийте меню браузера та виберіть «Додати на головний екран» або «Встановити застосунок».",
     "Приложение уже установлено": "Застосунок уже встановлено",
     "Установка приложения запущена": "Встановлення застосунку розпочато",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · СПІЛЬНОТА КОЛЕКЦІОНЕРІВ",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "100¢ЕНТОВ · МАЛІ СУМИ",
     "Вход или регистрация": "Вхід або реєстрація",
     "Панель администратора": "Панель адміністратора",
     "Статистика посещаемости": "Статистика відвідуваності",
@@ -787,7 +787,7 @@ function App() {
     "Закрыть": "Закрити",
     "Одна единица.": "Один юніт.",
     "Своя ценность.": "Власна цінність.",
-    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.": "Керуй юнітами, запрошуй друзів і торгуй на P2P-маркетплейсі VORTEX UNIT.",
+    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе 100¢ЕНТОВ.": "Керуй юнітами, запрошуй друзів і торгуй на P2P-маркетплейсі 100¢ЕНТОВ.",
     "Открыть маркетплейс": "Відкрити маркетплейс",
     "МОИ ЮНИТЫ": "МОЇ ЮНІТИ",
     "РЕФЕРАЛЫ": "РЕФЕРАЛИ",
@@ -835,7 +835,7 @@ function App() {
     "Заявки на обмен в VTX": "Заявки на обмін у VTX",
     "Заявок нет.": "Заявок немає.",
     "Обновить финансовые данные": "Оновити фінансові дані",
-    "Ваши юниты, зарегистрированные в реестре VORTEX UNIT.": "Ваші юніти, зареєстровані в реєстрі VORTEX.",
+    "Ваши юниты, зарегистрированные в реестре 100¢ЕНТОВ.": "Ваші юніти, зареєстровані в реєстрі VORTEX.",
     "карточек": "юнитів",
     "Пока нет юнитов": "Поки немає юнитів",
     "Когда юниты будут выпущены и закреплены за вашим аккаунтом, они появятся здесь.": "Коли юніти буде випущено та закріплено за вашим обліковим записом, вони з’являться тут.",
@@ -873,9 +873,9 @@ function App() {
     "Показано записей:": "Показано записів:",
     "юнитов доступно": "юнитів доступно",
     "за юнит": "за юнит",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · СПІЛЬНОТА КОЛЕКЦІОНЕРІВ",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "100¢ЕНТОВ · МАЛІ СУМИ",
     "Зарегистрироваться": "Зареєструватися",
-    "VORTEX UNIT — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "VORTEX UNIT — цифрова платформа юнитів. Створіть обліковий запис, керуйте своїми юнітами та відкривайте можливості платформи.",
+    "100¢ЕНТОВ — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "100¢ЕНТОВ — цифрова платформа юнитів. Створіть обліковий запис, керуйте своїми юнітами та відкривайте можливості платформи.",
     "У меня уже есть аккаунт": "У мене вже є обліковий запис",
     "Юниты и NFT": "Цифрові юніти",
     "Создавай коллекции и управляй уникальными цифровыми юнитами.": "Особистий кабінет і керування юнітами після входу.",
@@ -883,7 +883,7 @@ function App() {
     "Просмотр предложений и торговые функции для пользователей.": "Перегляд пропозицій і торгові функції для користувачів.",
     "Сообщество": "Спільнота",
     "Приглашайте друзей и развивайтесь вместе с VORTEX.": "Запрошуйте друзів і розвивайтеся разом із VORTEX.",
-    "Регистрация VORTEX UNIT": "Реєстрація VORTEX UNIT",
+    "Регистрация 100¢ЕНТОВ": "Реєстрація 100¢ЕНТОВ",
     "Восстановление пароля": "Відновлення пароля",
     "Новый пароль": "Новий пароль",
     "Вход в аккаунт": "Вхід до облікового запису",
@@ -906,12 +906,12 @@ function App() {
     "Сохранить имя пользователя": "Зберегти ім’я користувача",
     "Email аккаунта (виден только вам):": "Email облікового запису (видно лише вам):",
     "Push-уведомления": "Push-сповіщення",
-    "Получать важные сообщения VORTEX UNIT на этом устройстве.": "Отримувати важливі повідомлення VORTEX UNIT на цьому пристрої.",
+    "Получать важные сообщения 100¢ЕНТОВ на этом устройстве.": "Отримувати важливі повідомлення 100¢ЕНТОВ на цьому пристрої.",
     "Разрешение сохраняется. Сервер отправки будет подключён отдельно.": "Дозвіл зберігається. Сервер надсилання буде підключено окремо.",
     "Получать push-уведомления": "Отримувати push-сповіщення",
     "Удалить аккаунт": "Видалити обліковий запис",
     "Удалить аккаунт навсегда?": "Видалити обліковий запис назавжди?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Ваш обліковий запис VORTEX UNIT і пов’язані з ним дані буде видалено. Доступ до облікового запису із сайту та встановленого застосунку буде припинено. Цю дію неможливо скасувати.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Ваш обліковий запис 100¢ЕНТОВ і пов’язані з ним дані буде видалено. Доступ до облікового запису із сайту та встановленого застосунку буде припинено. Цю дію неможливо скасувати.",
     "Если у вас есть юниты, объявления или финансовая история, они также могут быть удалены вместе с аккаунтом.": "Ваші юніти, оголошення та фінансова історія також можуть бути видалені разом з обліковим записом.",
     "Для подтверждения напишите УДАЛИТЬ": "Для підтвердження введіть ВИДАЛИТИ",
     "Отмена": "Скасувати",
@@ -923,7 +923,7 @@ function App() {
     "Показать пароль": "Показати пароль",
       "Редкие карточки": "Рідкісні картки",
     "COLLECTOR ARCHIVE": "КОЛЕКЦІЙНИЙ АРХІВ",
-    "Коллекционные номера, ограниченные тиражи и история карточек VORTEX UNIT.": "Колекційні номери, обмежені тиражі та історія карток VORTEX UNIT.",
+    "Коллекционные номера, ограниченные тиражи и история карточек 100¢ЕНТОВ.": "Колекційні номери, обмежені тиражі та історія карток 100¢ЕНТОВ.",
     "Резерв основателей": "Резерв засновників",
     "Ограниченные серии": "Обмежені серії",
     "Галерея": "Галерея",
@@ -991,14 +991,14 @@ function App() {
     "ЦИФРОВАЯ ПЛАТФОРМА": "ЦИФРОВА ПЛАТФОРМА",
     "Маленькие суммы.": "Малі суми.",
     "Больше возможностей.": "Більше можливостей.",
-    "Простая площадка для объявлений о покупке и продаже криптовалюты. Размещайте предложения от $1 и самостоятельно договаривайтесь с другими участниками.": "Простір для тих, хто цінує кожну виплату. Об’єднуйте невеликі криптовалютні залишки, стежте за заявками та розвивайтеся разом зі спільнотою VORTEX UNIT.",
+    "Простая площадка для объявлений о покупке и продаже криптовалюты. Размещайте предложения от $1 и самостоятельно договаривайтесь с другими участниками.": "Простір для тих, хто цінує кожну виплату. Об’єднуйте невеликі криптовалютні залишки, стежте за заявками та розвивайтеся разом зі спільнотою 100¢ЕНТОВ.",
     "Перейти к микрообмену": "Перейти до мікрообміну",
     "Мой кабинет": "Мій кабінет",
     "Связаться с нами": "Зв’язатися з нами",
     "Прозрачные условия и понятная история операций": "Прозорі умови та зрозуміла історія операцій",
     "MICRO EXCHANGE": "МІКРООБМІН",
     "PLATFORM FIRST": "СПІЛЬНОТА ПОНАД УСЕ",
-    "ПЛАТФОРМА VORTEX UNIT": "ПЛАТФОРМА VORTEX UNIT",
+    "ПЛАТФОРМА 100¢ЕНТОВ": "ПЛАТФОРМА 100¢ЕНТОВ",
     "Всё важное — в одном месте": "Усе важливе — в одному місці",
     "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Зручні інструменти, особистий кабінет і підтримка — без зайвого шуму та складних інтерфейсів.",
     "Микрообмен": "Мікрообмін",
@@ -1010,7 +1010,7 @@ function App() {
     "Личный кабинет": "Особистий кабінет",
     "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Ваш профіль, налаштування та доступна історія активності в одному зручному розділі.",
     "Открыть кабинет": "Відкрити кабінет",
-    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · ВАЖЛИВО",
+    "100¢ЕНТОВ · ВАЖНОЕ": "100¢ЕНТОВ · ВАЖЛИВО",
     "Строим платформу, которой можно доверять": "Створюємо платформу, якій можна довіряти",
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Перед надсиланням коштів завжди перевіряйте доступність напряму, курс, комісію та реквізити. Реальні виплати з’являться після підключення перевіреного платіжного партнера.",
     "Поддержка": "Підтримка",
@@ -1063,10 +1063,10 @@ function App() {
     "Не указано": "Не вказано",
     "Электронная почта": "Електронна пошта",
     "Дата регистрации": "Дата реєстрації",
-    "Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.": "Доступ до облікового запису захищено авторизацією VORTEX UNIT. Нікому не повідомляйте пароль і коди підтвердження.",
+    "Доступ к аккаунту защищён авторизацией 100¢ЕНТОВ. Никому не сообщайте пароль и коды подтверждения.": "Доступ до облікового запису захищено авторизацією 100¢ЕНТОВ. Нікому не повідомляйте пароль і коди підтвердження.",
     "Выйти из аккаунта": "Вийти з облікового запису",
     "Удалить аккаунт навсегда?": "Видалити обліковий запис назавжди?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.": "Ваш обліковий запис VORTEX UNIT і пов’язані з ним дані буде видалено. Цю дію не можна скасувати.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Это действие нельзя отменить.": "Ваш обліковий запис 100¢ЕНТОВ і пов’язані з ним дані буде видалено. Цю дію не можна скасувати.",
     "Для подтверждения введите слово УДАЛИТЬ": "Для підтвердження введіть слово ВИДАЛИТИ",
     "УДАЛИТЬ": "ВИДАЛИТИ",
     "Удаляем...": "Видаляємо...",
@@ -1078,7 +1078,7 @@ function App() {
     "ЛИЧНЫЙ КАБИНЕТ": "ОСОБИСТИЙ КАБІНЕТ",
     "Небольшие суммы.": "Невеликі суми.",
     "Большие возможности.": "Великі можливості.",
-    "Платформа для небольших сумм, понятных условий и удобного управления аккаунтом.": "Платформа для тих, хто цінує кожну виплату. Стежте за операціями, керуйте обліковим записом і ставайте частиною спільноти VORTEX UNIT.",
+    "Платформа для небольших сумм, понятных условий и удобного управления аккаунтом.": "Платформа для тих, хто цінує кожну виплату. Стежте за операціями, керуйте обліковим записом і ставайте частиною спільноти 100¢ЕНТОВ.",
     "Начать сейчас": "Почати зараз",
     "Уже есть аккаунт": "Вже маєте обліковий запис",
     "Прозрачные условия. Контроль над аккаунтом. Поддержка.": "Прозорі умови. Контроль облікового запису. Підтримка.",
@@ -1093,12 +1093,12 @@ function App() {
     "MOVE SMALL. THINK BIG.": "МАЛІ СУМИ. ВЕЛИКІ МОЖЛИВОСТІ.",
     "MICRO EXCHANGE": "МІКРООБМІН",
     "PLATFORM FIRST": "СПІЛЬНОТА ПОНАД УСЕ",
-    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · ПЛАТФОРМА",
+    "100¢ЕНТОВ · PLATFORM": "100¢ЕНТОВ · ПЛАТФОРМА",
     "Обновления платформы": "Загальний чат",
     "Обновления платформы": "Чат спільноти",
     "Открыть обновления": "Відкрити загальний чат",
-    "Информация о VORTEX UNIT": "Місце зустрічей VORTEX UNIT",
-    "Новости и полезная информация о платформе VORTEX UNIT в одном месте.": "Спілкуйтеся, ставте запитання, діліться досвідом і допомагайте одне одному. Тут учасники та команда VORTEX UNIT на зв’язку.",
+    "Информация о 100¢ЕНТОВ": "Місце зустрічей 100¢ЕНТОВ",
+    "Новости и полезная информация о платформе 100¢ЕНТОВ в одном месте.": "Спілкуйтеся, ставте запитання, діліться досвідом і допомагайте одне одному. Тут учасники та команда 100¢ЕНТОВ на зв’язку.",
     "Обновления платформы — сердце сообщества": "Загальний чат — серце спільноти",
     "Обмен от $1": "Обмін від $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Мінімальна сума обміну — еквівалент 1 долара США.",
@@ -1112,7 +1112,7 @@ function App() {
   "en": {
     "Назад к объявлениям": "Back to listings",
     "Активное объявление": "Active listing",
-    "Предложение VORTEX UNIT": "VORTEX UNIT offer",
+    "Предложение 100¢ЕНТОВ": "100¢ЕНТОВ offer",
     "Подробная информация об объявлении": "Listing details",
     "Продавец": "Seller",
     "Количество юнитов": "Number of units",
@@ -1146,20 +1146,20 @@ function App() {
     "Раздел готовится к запуску": "Coming soon",
     "Раздел запросов и объявления о карточках готовятся к запуску.": "The card request and listing section is being prepared for launch.",
     "Функция пока не активна": "Not active yet",
-    "Покупка и продажа карточек будут доступны после запуска маркетплейса VORTEX UNIT.": "Buying and selling cards will be available after the VORTEX UNIT marketplace launches.",
+    "Покупка и продажа карточек будут доступны после запуска маркетплейса 100¢ЕНТОВ.": "Buying and selling cards will be available after the 100¢ЕНТОВ marketplace launches.",
     "Рефералы": "Referrals",
     "Профиль": "Profile",
     "Поддержка": "Support",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · COLLECTOR COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COLLECTOR COMMUNITY",
     "Администрирование": "Administration",
     "МЕНЮ": "MENU",
     "Установить": "Install",
-    "Скачать приложение VORTEX UNIT": "Download the VORTEX UNIT app",
+    "Скачать приложение 100¢ЕНТОВ": "Download the 100¢ЕНТОВ app",
     "Установите приложение на устройство": "Install the app on your device",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Open your browser menu and choose “Add to Home screen” or “Install app”.",
     "Приложение уже установлено": "The app is already installed",
     "Установка приложения запущена": "App installation started",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · COLLECTOR COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COLLECTOR COMMUNITY",
     "Вход или регистрация": "Sign in or register",
     "Панель администратора": "Admin panel",
     "Статистика посещаемости": "Traffic statistics",
@@ -1168,7 +1168,7 @@ function App() {
     "Закрыть": "Close",
     "Одна единица.": "One unit.",
     "Своя ценность.": "Its own value.",
-    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.": "Manage units, invite friends, and trade on the VORTEX P2P marketplace.",
+    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе 100¢ЕНТОВ.": "Manage units, invite friends, and trade on the VORTEX P2P marketplace.",
     "Открыть маркетплейс": "Open marketplace",
     "МОИ ЮНИТЫ": "MY UNITS",
     "РЕФЕРАЛЫ": "REFERRALS",
@@ -1216,7 +1216,7 @@ function App() {
     "Заявки на обмен в VTX": "Exchange requests to VTX",
     "Заявок нет.": "No requests.",
     "Обновить финансовые данные": "Refresh financial data",
-    "Ваши юниты, зарегистрированные в реестре VORTEX UNIT.": "Your units registered in the VORTEX registry.",
+    "Ваши юниты, зарегистрированные в реестре 100¢ЕНТОВ.": "Your units registered in the VORTEX registry.",
     "карточек": "units",
     "Пока нет юнитов": "No units yet",
     "Когда юниты будут выпущены и закреплены за вашим аккаунтом, они появятся здесь.": "Units issued and assigned to your account will appear here.",
@@ -1241,7 +1241,7 @@ function App() {
     "Записей пока нет.": "No records yet.",
     "Загружаем таблицы базы данных...": "Loading database tables...",
     "Зарегистрироваться": "Register",
-    "VORTEX UNIT — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "VORTEX UNIT is a digital UNIT platform. Create an account, manage your units, and explore the platform.",
+    "100¢ЕНТОВ — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "100¢ЕНТОВ is a digital UNIT platform. Create an account, manage your units, and explore the platform.",
     "У меня уже есть аккаунт": "I already have an account",
     "Юниты и NFT": "Digital units",
     "Создавай коллекции и управляй уникальными цифровыми юнитами.": "Personal dashboard and UNIT management after signing in.",
@@ -1249,7 +1249,7 @@ function App() {
     "Просмотр предложений и торговые функции для пользователей.": "Browse listings and use trading features.",
     "Сообщество": "Community",
     "Приглашайте друзей и развивайтесь вместе с VORTEX.": "Invite friends and grow together with VORTEX.",
-    "Регистрация VORTEX UNIT": "VORTEX UNIT registration",
+    "Регистрация 100¢ЕНТОВ": "100¢ЕНТОВ registration",
     "Восстановление пароля": "Password recovery",
     "Новый пароль": "New password",
     "Вход в аккаунт": "Sign in",
@@ -1276,7 +1276,7 @@ function App() {
     "Показано записей:": "Records shown:",
     "юнитов доступно": "units available",
     "за юнит": "per UNIT",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · COLLECTOR COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COLLECTOR COMMUNITY",
     "Email получателя": "Recipient email",
     "Передать можно только свободные юниты. Юниты, выставленные на маркетплейс, заблокированы для перевода до снятия объявления с продажи.": "Only available units can be transferred. Units listed on the marketplace are locked until the listing is removed.",
     "Перевести другому пользователю": "Transfer to another user",
@@ -1290,7 +1290,7 @@ function App() {
     "Разрешение сохраняется. Сервер отправки будет подключён отдельно.": "Your permission is saved. The notification delivery server will be connected separately.",
     "Удалить аккаунт": "Delete account",
     "Удалить аккаунт навсегда?": "Permanently delete account?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Your VORTEX UNIT account and related data will be deleted. Access from the website and installed app will end. This action cannot be undone.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Your 100¢ЕНТОВ account and related data will be deleted. Access from the website and installed app will end. This action cannot be undone.",
     "Если у вас есть юниты, объявления или финансовая история, они также могут быть удалены вместе с аккаунтом.": "Your units, listings, and financial history may also be deleted with your account.",
     "Для подтверждения напишите УДАЛИТЬ": "Type DELETE to confirm",
     "Отмена": "Cancel",
@@ -1307,11 +1307,11 @@ function App() {
     "Загрузка юнитов...": "Loading units...",
     "Юниты пока не удалось загрузить.": "Units could not be loaded yet.",
     "Push-уведомления": "Push notifications",
-    "Получать важные сообщения VORTEX UNIT на этом устройстве.": "Receive important VORTEX UNIT messages on this device.",
+    "Получать важные сообщения 100¢ЕНТОВ на этом устройстве.": "Receive important 100¢ЕНТОВ messages on this device.",
     "Получать push-уведомления": "Receive push notifications",
       "Редкие карточки": "Rare Cards",
     "COLLECTOR ARCHIVE": "COLLECTOR ARCHIVE",
-    "Коллекционные номера, ограниченные тиражи и история карточек VORTEX UNIT.": "Collectible numbers, limited editions, and VORTEX UNIT card history.",
+    "Коллекционные номера, ограниченные тиражи и история карточек 100¢ЕНТОВ.": "Collectible numbers, limited editions, and 100¢ЕНТОВ card history.",
     "Резерв основателей": "Founders’ reserve",
     "Ограниченные серии": "Limited series",
     "Галерея": "Gallery",
@@ -1379,14 +1379,14 @@ function App() {
     "ЦИФРОВАЯ ПЛАТФОРМА": "DIGITAL PLATFORM",
     "Маленькие суммы.": "Small amounts.",
     "Больше возможностей.": "More possibilities.",
-    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "A space for people who value every payout. Bring together small cryptocurrency balances, track requests, and grow with the VORTEX UNIT community.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.": "A space for people who value every payout. Bring together small cryptocurrency balances, track requests, and grow with the 100¢ЕНТОВ community.",
     "Перейти к микрообмену": "Go to Micro Exchange",
     "Мой кабинет": "My account",
     "Связаться с нами": "Contact us",
     "Прозрачные условия и понятная история операций": "Transparent terms and a clear transaction history",
     "MICRO EXCHANGE": "MICRO EXCHANGE",
     "PLATFORM FIRST": "PLATFORM FIRST",
-    "ПЛАТФОРМА VORTEX UNIT": "THE VORTEX UNIT PLATFORM",
+    "ПЛАТФОРМА 100¢ЕНТОВ": "THE 100¢ЕНТОВ PLATFORM",
     "Всё важное — в одном месте": "Everything you need in one place",
     "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Useful tools, a personal account, and support — without clutter or complicated interfaces.",
     "Микрообмен": "Micro Exchange",
@@ -1398,7 +1398,7 @@ function App() {
     "Личный кабинет": "Personal account",
     "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Your profile, settings, and available activity history in one convenient place.",
     "Открыть кабинет": "Open account",
-    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · IMPORTANT",
+    "100¢ЕНТОВ · ВАЖНОЕ": "100¢ЕНТОВ · IMPORTANT",
     "Строим платформу, которой можно доверять": "Building a platform you can trust",
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Before sending funds, always check service availability, the exchange rate, fees, and payment details. Real payouts will become available after a verified payment partner is integrated.",
     "Поддержка": "Support",
@@ -1451,10 +1451,10 @@ function App() {
     "Не указано": "Not specified",
     "Электронная почта": "Email address",
     "Дата регистрации": "Registration date",
-    "Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.": "Your account is protected by VORTEX UNIT authentication. Never share your password or verification codes.",
+    "Доступ к аккаунту защищён авторизацией 100¢ЕНТОВ. Никому не сообщайте пароль и коды подтверждения.": "Your account is protected by 100¢ЕНТОВ authentication. Never share your password or verification codes.",
     "Выйти из аккаунта": "Sign out",
     "Удалить аккаунт навсегда?": "Permanently delete your account?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.": "Your VORTEX UNIT account and associated data will be deleted. This action cannot be undone.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Это действие нельзя отменить.": "Your 100¢ЕНТОВ account and associated data will be deleted. This action cannot be undone.",
     "Для подтверждения введите слово УДАЛИТЬ": "Type DELETE to confirm",
     "УДАЛИТЬ": "DELETE",
     "Удаляем...": "Deleting...",
@@ -1480,13 +1480,13 @@ function App() {
     "MOVE SMALL. THINK BIG.": "MOVE SMALL. THINK BIG.",
     "MICRO EXCHANGE": "MICRO EXCHANGE",
     "PLATFORM FIRST": "PLATFORM FIRST",
-    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATFORM",
+    "100¢ЕНТОВ · PLATFORM": "100¢ЕНТОВ · PLATFORM",
     "Обновления платформы": "Platform updates",
     "Обновления платформы": "Platform updates",
     "Открыть обновления": "View updates",
-    "Информация о VORTEX UNIT": "VORTEX UNIT information",
-    "Новости и полезная информация о платформе VORTEX UNIT в одном месте.": "News and useful information about the VORTEX UNIT platform in one place.",
-    "Обновления платформы — сердце сообщества": "VORTEX UNIT news and updates",
+    "Информация о 100¢ЕНТОВ": "100¢ЕНТОВ information",
+    "Новости и полезная информация о платформе 100¢ЕНТОВ в одном месте.": "News and useful information about the 100¢ЕНТОВ platform in one place.",
+    "Обновления платформы — сердце сообщества": "100¢ЕНТОВ news and updates",
     "Обмен от $1": "Exchange from $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Minimum exchange amount: the equivalent of 1 US dollar.",
     "Объявления": "Listings",
@@ -1499,7 +1499,7 @@ function App() {
   "de": {
     "Назад к объявлениям": "Zurück zu den Angeboten",
     "Активное объявление": "Aktives Angebot",
-    "Предложение VORTEX UNIT": "VORTEX-UNIT-Angebot",
+    "Предложение 100¢ЕНТОВ": "VORTEX-UNIT-Angebot",
     "Подробная информация об объявлении": "Angebotsdetails",
     "Продавец": "Verkäufer",
     "Количество юнитов": "Anzahl der Units",
@@ -1533,20 +1533,20 @@ function App() {
     "Раздел готовится к запуску": "Demnächst verfügbar",
     "Раздел запросов и объявления о карточках готовятся к запуску.": "Anfrageformular, Übersicht und private Nachrichten werden nach Einrichtung der sicheren Speicherung aktiviert. Anfragen und Nachrichten funktionieren derzeit noch nicht.",
     "Функция пока не активна": "Noch nicht aktiv",
-    "Покупка и продажа карточек будут доступны после запуска маркетплейса VORTEX UNIT.": "Wichtig: Absprachen sind im Chat möglich, Karten dürfen jedoch nur über den VORTEX UNIT-Marktplatz gekauft und verkauft werden.",
+    "Покупка и продажа карточек будут доступны после запуска маркетплейса 100¢ЕНТОВ.": "Wichtig: Absprachen sind im Chat möglich, Karten dürfen jedoch nur über den 100¢ЕНТОВ-Marktplatz gekauft und verkauft werden.",
     "Рефералы": "Empfehlungen",
     "Профиль": "Profil",
     "Поддержка": "Support",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · SAMMLER-COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · SAMMLER-COMMUNITY",
     "Администрирование": "Administration",
     "МЕНЮ": "MENÜ",
     "Установить": "Installieren",
-    "Скачать приложение VORTEX UNIT": "VORTEX UNIT-App herunterladen",
+    "Скачать приложение 100¢ЕНТОВ": "100¢ЕНТОВ-App herunterladen",
     "Установите приложение на устройство": "Installieren Sie die App auf Ihrem Gerät",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Öffnen Sie das Browsermenü und wählen Sie „Zum Startbildschirm hinzufügen“ oder „App installieren“.",
     "Приложение уже установлено": "Die App ist bereits installiert",
     "Установка приложения запущена": "App-Installation gestartet",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · SAMMLER-COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · SAMMLER-COMMUNITY",
     "Вход или регистрация": "Anmelden oder registrieren",
     "Панель администратора": "Adminbereich",
     "Статистика посещаемости": "Besucherstatistik",
@@ -1555,7 +1555,7 @@ function App() {
     "Закрыть": "Schließen",
     "Одна единица.": "Eine Einheit.",
     "Своя ценность.": "Eigener Wert.",
-    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.": "Verwalte Units, lade Freunde ein und handle auf dem VORTEX-P2P-Marktplatz.",
+    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе 100¢ЕНТОВ.": "Verwalte Units, lade Freunde ein und handle auf dem VORTEX-P2P-Marktplatz.",
     "Открыть маркетплейс": "Marktplatz öffnen",
     "МОИ ЮНИТЫ": "MEINE UNITS",
     "РЕФЕРАЛЫ": "EMPFEHLUNGEN",
@@ -1603,7 +1603,7 @@ function App() {
     "Заявки на обмен в VTX": "Tauschanfragen in VTX",
     "Заявок нет.": "Keine Anfragen.",
     "Обновить финансовые данные": "Finanzdaten aktualisieren",
-    "Ваши юниты, зарегистрированные в реестре VORTEX UNIT.": "Ihre im VORTEX-Register erfassten Units.",
+    "Ваши юниты, зарегистрированные в реестре 100¢ЕНТОВ.": "Ihre im VORTEX-Register erfassten Units.",
     "карточек": "Units",
     "Пока нет юнитов": "Noch keine Units",
     "Когда юниты будут выпущены и закреплены за вашим аккаунтом, они появятся здесь.": "Ausgestellte und Ihrem Konto zugewiesene Units erscheinen hier.",
@@ -1628,7 +1628,7 @@ function App() {
     "Записей пока нет.": "Noch keine Einträge.",
     "Загружаем таблицы базы данных...": "Datenbanktabellen werden geladen...",
     "Зарегистрироваться": "Registrieren",
-    "VORTEX UNIT — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "VORTEX UNIT ist eine digitale Unitsplattform. Erstelle ein Konto, verwalte deine Units und entdecke die Möglichkeiten der Plattform.",
+    "100¢ЕНТОВ — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "100¢ЕНТОВ ist eine digitale Unitsplattform. Erstelle ein Konto, verwalte deine Units und entdecke die Möglichkeiten der Plattform.",
     "У меня уже есть аккаунт": "Ich habe bereits ein Konto",
     "Юниты и NFT": "Digitale Units",
     "Создавай коллекции и управляй уникальными цифровыми юнитами.": "Persönlicher Bereich und Unitsverwaltung nach der Anmeldung.",
@@ -1636,7 +1636,7 @@ function App() {
     "Просмотр предложений и торговые функции для пользователей.": "Angebote ansehen und Handelsfunktionen nutzen.",
     "Сообщество": "Community",
     "Приглашайте друзей и развивайтесь вместе с VORTEX.": "Lade Freunde ein und entwickle dich gemeinsam mit VORTEX weiter.",
-    "Регистрация VORTEX UNIT": "VORTEX UNIT-Registrierung",
+    "Регистрация 100¢ЕНТОВ": "100¢ЕНТОВ-Registrierung",
     "Восстановление пароля": "Passwort wiederherstellen",
     "Новый пароль": "Neues Passwort",
     "Вход в аккаунт": "Anmelden",
@@ -1663,7 +1663,7 @@ function App() {
     "Показано записей:": "Angezeigte Einträge:",
     "юнитов доступно": "Units verfügbar",
     "за юнит": "pro UNIT",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · SAMMLER-COMMUNITY",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · SAMMLER-COMMUNITY",
     "Email получателя": "E-Mail des Empfängers",
     "Передать можно только свободные юниты. Юниты, выставленные на маркетплейс, заблокированы для перевода до снятия объявления с продажи.": "Nur verfügbare Units können übertragen werden. Auf dem Marktplatz angebotene Units sind bis zum Entfernen des Angebots gesperrt.",
     "Перевести другому пользователю": "An einen anderen Nutzer übertragen",
@@ -1679,7 +1679,7 @@ function App() {
     "Получать push-уведомления": "Push-Benachrichtigungen erhalten",
     "Удалить аккаунт": "Konto löschen",
     "Удалить аккаунт навсегда?": "Konto dauerhaft löschen?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Ihr VORTEX-UNIT-Konto und die damit verbundenen Daten werden gelöscht. Der Zugriff über die Website und die installierte App wird beendet. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Ihr VORTEX-UNIT-Konto und die damit verbundenen Daten werden gelöscht. Der Zugriff über die Website und die installierte App wird beendet. Dieser Vorgang kann nicht rückgängig gemacht werden.",
     "Если у вас есть юниты, объявления или финансовая история, они также могут быть удалены вместе с аккаунтом.": "Ihre Units, Angebote und Ihr Finanzverlauf können ebenfalls zusammen mit dem Konto gelöscht werden.",
     "Для подтверждения напишите УДАЛИТЬ": "Geben Sie zur Bestätigung LÖSCHEN ein",
     "Отмена": "Abbrechen",
@@ -1689,14 +1689,14 @@ function App() {
     "Количество юнитов": "Anzahl der Units",
     "Финансовый кабинет": "Finanzübersicht",
     "Баланс по активам": "Guthaben nach Assets",
-    "Получать важные сообщения VORTEX UNIT на этом устройстве.": "Wichtige Nachrichten von VORTEX UNIT auf diesem Gerät erhalten.",
+    "Получать важные сообщения 100¢ЕНТОВ на этом устройстве.": "Wichtige Nachrichten von 100¢ЕНТОВ auf diesem Gerät erhalten.",
     "Укажите email, который использовали при регистрации. Мы отправим на него ссылку для восстановления доступа.": "Geben Sie die bei der Registrierung verwendete E-Mail-Adresse ein. Wir senden Ihnen einen Link zur Wiederherstellung des Zugangs.",
     "Придумайте новый пароль для своего аккаунта.": "Legen Sie ein neues Passwort für Ihr Konto fest.",
     "Скрыть пароль": "Passwort verbergen",
     "Показать пароль": "Passwort anzeigen",
       "Редкие карточки": "Seltene Karten",
     "COLLECTOR ARCHIVE": "SAMMLERARCHIV",
-    "Коллекционные номера, ограниченные тиражи и история карточек VORTEX UNIT.": "Sammlernummern, limitierte Auflagen und die Kartenhistorie von VORTEX UNIT.",
+    "Коллекционные номера, ограниченные тиражи и история карточек 100¢ЕНТОВ.": "Sammlernummern, limitierte Auflagen und die Kartenhistorie von 100¢ЕНТОВ.",
     "Резерв основателей": "Gründerreserve",
     "Ограниченные серии": "Limitierte Serien",
     "Галерея": "Galerie",
@@ -1764,14 +1764,14 @@ function App() {
     "ЦИФРОВАЯ ПЛАТФОРМА": "DIGITALE PLATTFORM",
     "Маленькие суммы.": "Kleine Beträge.",
     "Больше возможностей.": "Mehr Möglichkeiten.",
-    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Ein Ort für alle, die jede Auszahlung schätzen. Fassen Sie kleine Kryptowährungsbeträge zusammen, verfolgen Sie Anfragen und entwickeln Sie sich gemeinsam mit der VORTEX-UNIT-Community weiter.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.": "Ein Ort für alle, die jede Auszahlung schätzen. Fassen Sie kleine Kryptowährungsbeträge zusammen, verfolgen Sie Anfragen und entwickeln Sie sich gemeinsam mit der VORTEX-UNIT-Community weiter.",
     "Перейти к микрообмену": "Zum Mikrotausch",
     "Мой кабинет": "Mein Konto",
     "Связаться с нами": "Kontakt",
     "Прозрачные условия и понятная история операций": "Transparente Bedingungen und eine übersichtliche Transaktionshistorie",
     "MICRO EXCHANGE": "MIKROTAUSCH",
     "PLATFORM FIRST": "PLATTFORM ZUERST",
-    "ПЛАТФОРМА VORTEX UNIT": "DIE VORTEX-UNIT-PLATTFORM",
+    "ПЛАТФОРМА 100¢ЕНТОВ": "DIE VORTEX-UNIT-PLATTFORM",
     "Всё важное — в одном месте": "Alles Wichtige an einem Ort",
     "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Praktische Tools, ein persönlicher Kontobereich und Support — ohne unnötige Ablenkung oder komplizierte Oberflächen.",
     "Микрообмен": "Mikrotausch",
@@ -1783,7 +1783,7 @@ function App() {
     "Личный кабинет": "Persönlicher Bereich",
     "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Ihr Profil, Ihre Einstellungen und Ihr verfügbarer Aktivitätsverlauf an einem übersichtlichen Ort.",
     "Открыть кабинет": "Konto öffnen",
-    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · WICHTIG",
+    "100¢ЕНТОВ · ВАЖНОЕ": "100¢ЕНТОВ · WICHTIG",
     "Строим платформу, которой можно доверять": "Wir bauen eine Plattform, der Sie vertrauen können",
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Prüfen Sie vor jeder Überweisung die Verfügbarkeit, den Wechselkurs, die Gebühren und die Zahlungsdaten. Echte Auszahlungen werden nach der Anbindung eines geprüften Zahlungspartners verfügbar sein.",
     "Поддержка": "Support",
@@ -1836,10 +1836,10 @@ function App() {
     "Не указано": "Nicht angegeben",
     "Электронная почта": "E-Mail-Adresse",
     "Дата регистрации": "Registrierungsdatum",
-    "Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.": "Ihr Konto ist durch die VORTEX-UNIT-Authentifizierung geschützt. Geben Sie Ihr Passwort und Ihre Bestätigungscodes niemals weiter.",
+    "Доступ к аккаунту защищён авторизацией 100¢ЕНТОВ. Никому не сообщайте пароль и коды подтверждения.": "Ihr Konto ist durch die VORTEX-UNIT-Authentifizierung geschützt. Geben Sie Ihr Passwort und Ihre Bestätigungscodes niemals weiter.",
     "Выйти из аккаунта": "Abmelden",
     "Удалить аккаунт навсегда?": "Konto dauerhaft löschen?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.": "Ihr VORTEX-UNIT-Konto und die zugehörigen Daten werden gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Это действие нельзя отменить.": "Ihr VORTEX-UNIT-Konto und die zugehörigen Daten werden gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.",
     "Для подтверждения введите слово УДАЛИТЬ": "Geben Sie zur Bestätigung LÖSCHEN ein",
     "УДАЛИТЬ": "LÖSCHEN",
     "Удаляем...": "Wird gelöscht...",
@@ -1865,12 +1865,12 @@ function App() {
     "MOVE SMALL. THINK BIG.": "KLEIN ANFANGEN. GROSS DENKEN.",
     "MICRO EXCHANGE": "MIKROTAUSCH",
     "PLATFORM FIRST": "PLATTFORM ZUERST",
-    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATTFORM",
+    "100¢ЕНТОВ · PLATFORM": "100¢ЕНТОВ · PLATTFORM",
     "Обновления платформы": "Plattform-Updates",
     "Обновления платформы": "Plattform-Updates",
     "Открыть обновления": "Plattform-Updates öffnen",
-    "Информация о VORTEX UNIT": "Informationen zu VORTEX UNIT",
-    "Новости и полезная информация о платформе VORTEX UNIT в одном месте.": "Neuigkeiten und nützliche Informationen zur VORTEX-UNIT-Plattform an einem Ort.",
+    "Информация о 100¢ЕНТОВ": "Informationen zu 100¢ЕНТОВ",
+    "Новости и полезная информация о платформе 100¢ЕНТОВ в одном месте.": "Neuigkeiten und nützliche Informationen zur VORTEX-UNIT-Plattform an einem Ort.",
     "Обновления платформы — сердце сообщества": "Der Plattform-Updates ist das Herz der Gemeinschaft",
     "Обмен от $1": "Tausch ab $1",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Mindesttauschbetrag: Gegenwert von 1 US-Dollar.",
@@ -1884,7 +1884,7 @@ function App() {
   "fr": {
     "Назад к объявлениям": "Retour aux annonces",
     "Активное объявление": "Annonce active",
-    "Предложение VORTEX UNIT": "Offre VORTEX UNIT",
+    "Предложение 100¢ЕНТОВ": "Offre 100¢ЕНТОВ",
     "Подробная информация об объявлении": "Détails de l’annonce",
     "Продавец": "Vendeur",
     "Количество юнитов": "Nombre d’unités",
@@ -1918,20 +1918,20 @@ function App() {
     "Раздел готовится к запуску": "Bientôt disponible",
     "Раздел запросов и объявления о карточках готовятся к запуску.": "La section des demandes et des annonces de cartes est en préparation.",
     "Функция пока не активна": "Fonction non active",
-    "Покупка и продажа карточек будут доступны после запуска маркетплейса VORTEX UNIT.": "L’achat et la vente de cartes seront disponibles après le lancement de la marketplace VORTEX UNIT.",
+    "Покупка и продажа карточек будут доступны после запуска маркетплейса 100¢ЕНТОВ.": "L’achat et la vente de cartes seront disponibles après le lancement de la marketplace 100¢ЕНТОВ.",
     "Рефералы": "Parrainages",
     "Профиль": "Profil",
     "Поддержка": "Assistance",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · COMMUNAUTÉ DE COLLECTIONNEURS",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COMMUNAUTÉ DE COLLECTIONNEURS",
     "Администрирование": "Administration",
     "МЕНЮ": "MENU",
     "Установить": "Installer",
-    "Скачать приложение VORTEX UNIT": "Télécharger l’application VORTEX UNIT",
+    "Скачать приложение 100¢ЕНТОВ": "Télécharger l’application 100¢ЕНТОВ",
     "Установите приложение на устройство": "Installez l’application sur votre appareil",
     "Откройте меню браузера и выберите «Добавить на главный экран» или «Установить приложение».": "Ouvrez le menu du navigateur et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».",
     "Приложение уже установлено": "L’application est déjà installée",
     "Установка приложения запущена": "Installation de l’application lancée",
-    "VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО": "VORTEX · COMMUNAUTÉ DE COLLECTIONNEURS",
+    "100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ": "VORTEX · COMMUNAUTÉ DE COLLECTIONNEURS",
     "Вход или регистрация": "Connexion ou inscription",
     "Панель администратора": "Panneau administrateur",
     "Статистика посещаемости": "Statistiques de fréquentation",
@@ -1940,7 +1940,7 @@ function App() {
     "Закрыть": "Fermer",
     "Одна единица.": "Une unité.",
     "Своя ценность.": "Sa propre valeur.",
-    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе VORTEX UNIT.": "Gérez vos units, invitez vos amis et échangez sur la place de marché P2P VORTEX.",
+    "Управляй юнитами, приглашай друзей и торгуй на P2P-маркетплейсе 100¢ЕНТОВ.": "Gérez vos units, invitez vos amis et échangez sur la place de marché P2P VORTEX.",
     "Открыть маркетплейс": "Ouvrir la marketplace",
     "МОИ ЮНИТЫ": "MES UNITÉS",
     "РЕФЕРАЛЫ": "PARRAINAGES",
@@ -1985,7 +1985,7 @@ function App() {
     "Заявки на обмен в VTX": "Demandes de conversion en VTX",
     "Заявок нет.": "Aucune demande.",
     "Обновить финансовые данные": "Actualiser les données financières",
-    "Ваши юниты, зарегистрированные в реестре VORTEX UNIT.": "Vos units enregistrées dans le registre VORTEX.",
+    "Ваши юниты, зарегистрированные в реестре 100¢ЕНТОВ.": "Vos units enregistrées dans le registre VORTEX.",
     "карточек": "units",
     "Пока нет юнитов": "Aucune UNIT pour le moment",
     "Когда юниты будут выпущены и закреплены за вашим аккаунтом, они появятся здесь.": "Les units émises et associées à votre compte apparaîtront ici.",
@@ -2010,7 +2010,7 @@ function App() {
     "Записей пока нет.": "Aucun enregistrement pour le moment.",
     "Загружаем таблицы базы данных...": "Chargement des tables de la base de données...",
     "Зарегистрироваться": "S’inscrire",
-    "VORTEX UNIT — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "VORTEX UNIT est une plateforme de units numériques. Créez un compte, gérez vos units et découvrez les possibilités de la plateforme.",
+    "100¢ЕНТОВ — платформа уникальных цифровых юнитов и NFT. Создай аккаунт, управляй своими юнитами и открывай новые возможности.": "100¢ЕНТОВ est une plateforme de units numériques. Créez un compte, gérez vos units et découvrez les possibilités de la plateforme.",
     "У меня уже есть аккаунт": "J’ai déjà un compte",
     "Юниты и NFT": "Units numériques",
     "Создавай коллекции и управляй уникальными цифровыми юнитами.": "Espace personnel et gestion des units après connexion.",
@@ -2018,7 +2018,7 @@ function App() {
     "Просмотр предложений и торговые функции для пользователей.": "Consultez les offres et utilisez les fonctions de trading.",
     "Сообщество": "Communauté",
     "Приглашайте друзей и развивайтесь вместе с VORTEX.": "Invitez vos amis et évoluez avec VORTEX.",
-    "Регистрация VORTEX UNIT": "Inscription à VORTEX UNIT",
+    "Регистрация 100¢ЕНТОВ": "Inscription à 100¢ЕНТОВ",
     "Восстановление пароля": "Récupération du mot de passe",
     "Новый пароль": "Nouveau mot de passe",
     "Вход в аккаунт": "Connexion au compte",
@@ -2037,7 +2037,7 @@ function App() {
     "Данные загружаются из Supabase. Балансы рассчитываются по записям финансового журнала; заявки сами по себе не означают поступление или выплату средств.": "Les données sont chargées depuis Supabase. Les soldes sont calculés à partir du journal financier ; les demandes ne signifient pas à elles seules qu'un dépôt ou un paiement a eu lieu.",
     "Push-уведомления": "Notifications push",
     "Выполняется...": "Transfert en cours…",
-    "Получать важные сообщения VORTEX UNIT на этом устройстве.": "Recevoir les messages importants de VORTEX UNIT sur cet appareil.",
+    "Получать важные сообщения 100¢ЕНТОВ на этом устройстве.": "Recevoir les messages importants de 100¢ЕНТОВ sur cet appareil.",
     "Разрешение сохраняется. Сервер отправки будет подключён отдельно.": "Votre autorisation est enregistrée. Le serveur d’envoi sera connecté séparément.",
     "Получать push-уведомления": "Recevoir les notifications push",
     "Перевести юниты другому пользователю": "Transférer des units à un autre utilisateur",
@@ -2049,7 +2049,7 @@ function App() {
     "Email аккаунта (виден только вам):": "E-mail du compte (visible uniquement par vous) :",
     "Удалить аккаунт": "Supprimer le compte",
     "Удалить аккаунт навсегда?": "Supprimer définitivement le compte ?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Votre compte VORTEX UNIT et les données associées seront supprimés. Vous ne pourrez plus accéder au compte depuis le site ni depuis l’application installée. Cette action est irréversible.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Доступ к аккаунту с сайта и установленного приложения прекратится. Это действие нельзя отменить.": "Votre compte 100¢ЕНТОВ et les données associées seront supprimés. Vous ne pourrez plus accéder au compte depuis le site ni depuis l’application installée. Cette action est irréversible.",
     "Если у вас есть юниты, объявления или финансовая история, они также могут быть удалены вместе с аккаунтом.": "Vos Units, annonces et historique financier peuvent également être supprimés avec le compte.",
     "Для подтверждения напишите УДАЛИТЬ": "Pour confirmer, saisissez SUPPRIMER",
     "Отмена": "Annuler",
@@ -2065,7 +2065,7 @@ function App() {
     "Юниты пока не удалось загрузить.": "Impossible de charger les Units pour le moment.",
       "Редкие карточки": "Cartes rares",
     "COLLECTOR ARCHIVE": "ARCHIVES DES COLLECTIONNEURS",
-    "Коллекционные номера, ограниченные тиражи и история карточек VORTEX UNIT.": "Numéros de collection, éditions limitées et historique des cartes VORTEX UNIT.",
+    "Коллекционные номера, ограниченные тиражи и история карточек 100¢ЕНТОВ.": "Numéros de collection, éditions limitées et historique des cartes 100¢ЕНТОВ.",
     "Резерв основателей": "Réserve des fondateurs",
     "Ограниченные серии": "Séries limitées",
     "Галерея": "Galerie",
@@ -2133,14 +2133,14 @@ function App() {
     "ЦИФРОВАЯ ПЛАТФОРМА": "PLATEFORME NUMÉRIQUE",
     "Маленькие суммы.": "Petits montants.",
     "Больше возможностей.": "Plus de possibilités.",
-    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.": "Un espace pour celles et ceux qui accordent de l’importance à chaque versement. Regroupez de petits soldes en cryptomonnaie, suivez vos demandes et évoluez avec la communauté VORTEX UNIT.",
+    "Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.": "Un espace pour celles et ceux qui accordent de l’importance à chaque versement. Regroupez de petits soldes en cryptomonnaie, suivez vos demandes et évoluez avec la communauté 100¢ЕНТОВ.",
     "Перейти к микрообмену": "Accéder au micro-échange",
     "Мой кабинет": "Mon espace",
     "Связаться с нами": "Nous contacter",
     "Прозрачные условия и понятная история операций": "Des conditions transparentes et un historique clair des opérations",
     "MICRO EXCHANGE": "MICRO-ÉCHANGE",
     "PLATFORM FIRST": "LA COMMUNAUTÉ AVANT TOUT",
-    "ПЛАТФОРМА VORTEX UNIT": "LA PLATEFORME VORTEX UNIT",
+    "ПЛАТФОРМА 100¢ЕНТОВ": "LA PLATEFORME 100¢ЕНТОВ",
     "Всё важное — в одном месте": "Tout l’essentiel au même endroit",
     "Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.": "Des outils pratiques, un espace personnel et une assistance — sans encombrement ni interfaces compliquées.",
     "Микрообмен": "Micro-échange",
@@ -2152,7 +2152,7 @@ function App() {
     "Личный кабинет": "Espace personnel",
     "Ваш профиль, настройки и доступная история активности в одном удобном разделе.": "Votre profil, vos paramètres et votre historique d’activité disponible dans un espace pratique.",
     "Открыть кабинет": "Ouvrir mon espace",
-    "VORTEX UNIT · ВАЖНОЕ": "VORTEX UNIT · À RETENIR",
+    "100¢ЕНТОВ · ВАЖНОЕ": "100¢ЕНТОВ · À RETENIR",
     "Строим платформу, которой можно доверять": "Construisons une plateforme digne de confiance",
     "Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.": "Avant tout envoi de fonds, vérifiez la disponibilité du service, le taux, les frais et les coordonnées de paiement. Les versements réels seront disponibles après l’intégration d’un partenaire de paiement vérifié.",
     "Поддержка": "Assistance",
@@ -2205,10 +2205,10 @@ function App() {
     "Не указано": "Non renseigné",
     "Электронная почта": "Adresse e-mail",
     "Дата регистрации": "Date d’inscription",
-    "Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.": "Votre compte est protégé par l’authentification VORTEX UNIT. Ne communiquez jamais votre mot de passe ni vos codes de vérification.",
+    "Доступ к аккаунту защищён авторизацией 100¢ЕНТОВ. Никому не сообщайте пароль и коды подтверждения.": "Votre compte est protégé par l’authentification 100¢ЕНТОВ. Ne communiquez jamais votre mot de passe ni vos codes de vérification.",
     "Выйти из аккаунта": "Se déconnecter",
     "Удалить аккаунт навсегда?": "Supprimer définitivement le compte ?",
-    "Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.": "Votre compte VORTEX UNIT et les données associées seront supprimés. Cette action est irréversible.",
+    "Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Это действие нельзя отменить.": "Votre compte 100¢ЕНТОВ et les données associées seront supprimés. Cette action est irréversible.",
     "Для подтверждения введите слово УДАЛИТЬ": "Saisissez SUPPRIMER pour confirmer",
     "УДАЛИТЬ": "SUPPRIMER",
     "Удаляем...": "Suppression...",
@@ -2234,13 +2234,13 @@ function App() {
     "MOVE SMALL. THINK BIG.": "PETITS MONTANTS. GRANDES AMBITIONS.",
     "MICRO EXCHANGE": "MICRO-ÉCHANGE",
     "PLATFORM FIRST": "LA PLATEFORME D’ABORD",
-    "VORTEX UNIT · PLATFORM": "VORTEX UNIT · PLATEFORME",
+    "100¢ЕНТОВ · PLATFORM": "100¢ЕНТОВ · PLATEFORME",
     "Обновления платформы": "Actualités de la plateforme",
     "Обновления платформы": "Actualités de la plateforme",
     "Открыть обновления": "Voir les actualités",
-    "Информация о VORTEX UNIT": "Informations sur VORTEX UNIT",
-    "Новости и полезная информация о платформе VORTEX UNIT в одном месте.": "Actualités et informations utiles sur la plateforme VORTEX UNIT au même endroit.",
-    "Обновления платформы — сердце сообщества": "Actualités et nouveautés de VORTEX UNIT",
+    "Информация о 100¢ЕНТОВ": "Informations sur 100¢ЕНТОВ",
+    "Новости и полезная информация о платформе 100¢ЕНТОВ в одном месте.": "Actualités et informations utiles sur la plateforme 100¢ЕНТОВ au même endroit.",
+    "Обновления платформы — сердце сообщества": "Actualités et nouveautés de 100¢ЕНТОВ",
     "Обмен от $1": "Échange dès 1 $",
     "Минимальная сумма обмена — эквивалент 1 доллара США.": "Montant minimum d’échange : l’équivalent de 1 dollar américain.",
     "Объявления": "Annonces",
@@ -2586,7 +2586,7 @@ function App() {
 
       <main className="main">
         <div className="page-head">
-          <div><div className="eyebrow">{t('VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО')}</div><h1>{title}</h1></div>
+          <div><div className="eyebrow">{t('100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ')}</div><h1>{title}</h1></div>
           <div className="avatar">{user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар" /> : (user?.email?.[0]?.toUpperCase() || 'G')}</div>
         </div>
 
@@ -2602,7 +2602,7 @@ function App() {
             <div className="overview-hero-content">
               <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
               <h2>{t("Маленькие суммы.")}<br/><span>{t("Больше возможностей.")}</span></h2>
-              <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом VORTEX UNIT.")}</p>
+              <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.")}</p>
               <div className="overview-actions">
                 <button type="button" className="overview-primary" onClick={() => setTab('exchange')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
                 <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
@@ -2619,21 +2619,21 @@ function App() {
           </section>
 
           <section className="overview-intro">
-            <div><span className="eyebrow">{t("ПЛАТФОРМА VORTEX UNIT")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
+            <div><span className="eyebrow">{t("ПЛАТФОРМА 100¢ЕНТОВ")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
             <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
           </section>
           <div className="overview-feature-grid">
             <button type="button" className="overview-feature feature-cyan" onClick={() => setTab('exchange')}>
-              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / VORTEX UNIT</span><b>{t("Продам и Куплю")}</b><p>{t("Размещайте объявления о покупке и продаже криптовалюты от $1.")}</p><span className="overview-feature-link">{t("Открыть объявления")} <span>↗</span></span>
+              <span className="overview-feature-icon"><ArrowLeftRight size={21}/></span><span className="overview-feature-label">01 / 100¢ЕНТОВ</span><b>{t("Продам и Куплю")}</b><p>{t("Размещайте объявления о покупке и продаже криптовалюты от $1.")}</p><span className="overview-feature-link">{t("Открыть объявления")} <span>↗</span></span>
             </button>
             <button type="button" className="overview-feature feature-green" onClick={() => setTab('profile')}>
-              <span className="overview-feature-icon"><UserRound size={21}/></span><span className="overview-feature-label">02 / VORTEX UNIT</span><b>{t("Личный кабинет")}</b><p>{t("Управляйте профилем и своими объявлениями.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
+              <span className="overview-feature-icon"><UserRound size={21}/></span><span className="overview-feature-label">02 / 100¢ЕНТОВ</span><b>{t("Личный кабинет")}</b><p>{t("Управляйте профилем и своими объявлениями.")}</p><span className="overview-feature-link">{t("Открыть кабинет")} <span>↗</span></span>
             </button>
           </div>
 
           <section className="overview-bottom">
             <div className="overview-bottom-icon"><Sparkles size={22}/></div>
-            <div><span className="eyebrow">{t("VORTEX UNIT · ВАЖНОЕ")}</span><h3>{t("Строим платформу, которой можно доверять")}</h3><p>{t("Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.")}</p></div>
+            <div><span className="eyebrow">{t("100¢ЕНТОВ · ВАЖНОЕ")}</span><h3>{t("Строим платформу, которой можно доверять")}</h3><p>{t("Перед отправкой средств всегда проверяйте доступность направления, курс, комиссию и реквизиты. Реальные выплаты появятся после подключения проверенного платёжного партнёра.")}</p></div>
             <button type="button" onClick={() => setTab('support')}>{t("Поддержка")} <Mail size={16}/></button>
           </section>
         </>}
@@ -2645,7 +2645,7 @@ function App() {
             <div className="account-identity">
               <div className="account-avatar">{user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар профиля" /> : <span>{(user?.user_metadata?.username || user?.email || 'U').slice(0,1).toUpperCase()}</span>}</div>
               <div className="account-identity-copy">
-                <span className="account-kicker">VORTEX UNIT · ЛИЧНЫЙ КАБИНЕТ</span>
+                <span className="account-kicker">100¢ЕНТОВ · ЛИЧНЫЙ КАБИНЕТ</span>
                 <h2>{user?.user_metadata?.username || 'Участник VORTEX'}</h2>
                 <p>{user?.email}</p>
                 <span className="account-status"><i /> Аккаунт активен</span>
@@ -2658,7 +2658,7 @@ function App() {
           </div>
 
           <section className="panel account-activity">
-            <div className="account-section-heading"><div><span className="eyebrow">VORTEX UNIT</span><h3>Ваши объявления</h3></div><ArrowLeftRight size={20}/></div>
+            <div className="account-section-heading"><div><span className="eyebrow">100¢ЕНТОВ</span><h3>Ваши объявления</h3></div><ArrowLeftRight size={20}/></div>
             <p className="muted">Здесь вы можете управлять своими предложениями о покупке и продаже криптовалюты.</p>
             <button type="button" className="primary" onClick={() => setTab('exchange')}>Открыть мои объявления</button>
           </section>
@@ -2706,7 +2706,7 @@ function App() {
                 <div className="account-detail-row"><span>Имя пользователя</span><b>{user?.user_metadata?.username || 'Не указано'}</b></div>
                 <div className="account-detail-row"><span>Электронная почта</span><b>{user?.email || '—'}</b></div>
                 <div className="account-detail-row"><span>Дата регистрации</span><b>{user?.created_at ? new Date(user.created_at).toLocaleDateString(({ ru: 'ru-RU', uk: 'uk-UA', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' })[language] || 'ru-RU') : '—'}</b></div>
-                <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией VORTEX UNIT. Никому не сообщайте пароль и коды подтверждения.</span></div>
+                <div className="account-security-note"><Shield size={17}/><span>Доступ к аккаунту защищён авторизацией 100¢ЕНТОВ. Никому не сообщайте пароль и коды подтверждения.</span></div>
               </section>
               <div className="profile-account-actions">
                 <button type="button" className="outline full" onClick={() => { setProfileSettingsOpen(false); logout() }} disabled={busy}><ArrowLeftRight size={16}/>Выйти из аккаунта</button>
@@ -2714,7 +2714,7 @@ function App() {
               </div>
               {deleteDialogOpen && <div className="profile-delete-confirm">
                 <h4>Удалить аккаунт навсегда?</h4>
-                <p>Будет удалена ваша учётная запись VORTEX UNIT и связанные с ней данные. Это действие нельзя отменить.</p>
+                <p>Будет удалена ваша учётная запись 100¢ЕНТОВ и связанные с ней данные. Это действие нельзя отменить.</p>
                 <form onSubmit={deleteAccount}>
                   <label htmlFor="delete-account-confirm">Для подтверждения введите слово УДАЛИТЬ</label>
                   <input id="delete-account-confirm" value={deletePhrase} onChange={event => setDeletePhrase(event.target.value)} autoComplete="off" placeholder="УДАЛИТЬ"/>
@@ -2864,7 +2864,7 @@ function App() {
         {pushPromptOpen && user && <div className="push-consent-backdrop" role="dialog" aria-modal="true" aria-labelledby="push-consent-title">
           <section className="push-consent-panel">
             <div className="push-consent-icon">♢</div>
-            <h2 id="push-consent-title">Разрешить уведомления VORTEX UNIT?</h2>
+            <h2 id="push-consent-title">Разрешить уведомления 100¢ЕНТОВ?</h2>
             <p>Будем присылать важные сообщения о вашем аккаунте и работе платформы. Вы сможете в любой момент отключить их в настройках профиля.</p>
             <button type="button" className="primary full" disabled={pushBusy} onClick={() => savePushPreference(true)}>{pushBusy ? 'Сохраняем...' : 'Согласен получать'}</button>
             <button type="button" className="outline full" disabled={pushBusy} onClick={() => savePushPreference(false)}>Не согласен</button>
@@ -2897,12 +2897,12 @@ function App() {
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
             <h1>Пользовательское соглашение</h1>
-            <p>На этой странице будет размещён полный текст пользовательского соглашения VORTEX UNIT.</p>
+            <p>На этой странице будет размещён полный текст пользовательского соглашения 100¢ЕНТОВ.</p>
             <p>Документ подготовим отдельно, чтобы точно описать правила использования платформы, аккаунтов, цифровых юнитов и доступных функций.</p>
           </> : <>
             <h1>FAQ — Частые вопросы</h1>
             <div className="public-faq-list">
-              <article><h3>Что такое VORTEX UNIT?</h3><p>VORTEX UNIT — платформа для управления цифровыми юнитами, участия в сообществе и использования доступных функций маркетплейса.</p></article>
+              <article><h3>Что такое 100¢ЕНТОВ?</h3><p>100¢ЕНТОВ — платформа для управления цифровыми юнитами, участия в сообществе и использования доступных функций маркетплейса.</p></article>
               <article><h3>Как создать аккаунт?</h3><p>Нажмите «Зарегистрироваться» в верхней части сайта и следуйте инструкциям на экране.</p></article>
               <article><h3>Как войти в свой аккаунт?</h3><p>Нажмите «Войти» и укажите email и пароль, использованные при регистрации.</p></article>
               <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и откройте раздел «Поддержка» в меню сайта.</p></article>
@@ -2912,7 +2912,7 @@ function App() {
         </section> : <>
         <section className="public-hero public-hero-premium">
           <div className="public-copy">
-            <div className="public-eyebrow"><span className="live-dot" /> VORTEX UNIT <i>·</i> DIGITAL PLATFORM</div>
+            <div className="public-eyebrow"><span className="live-dot" /> 100¢ЕНТОВ <i>·</i> DIGITAL PLATFORM</div>
             <h1>Небольшие суммы.<br /><span>Большие возможности.</span></h1>
             <p>Платформа для небольших сумм, понятных условий и удобного управления аккаунтом.</p>
             <div className="public-cta">
@@ -2921,7 +2921,7 @@ function App() {
             </div>
             <div className="public-trust-line"><Shield size={16} /> Прозрачные условия. Контроль над аккаунтом. Поддержка.</div>
           </div>
-          <div className="public-brand-visual" aria-label="VORTEX UNIT">
+          <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
             <div className="brand-orbit brand-orbit-one" />
             <div className="brand-orbit brand-orbit-two" />
             <div className="brand-emblem"><svg viewBox="0 0 512 512" focusable="false" aria-hidden="true"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#9a67ff" strokeWidth="22"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
@@ -2932,7 +2932,7 @@ function App() {
           </div>
         </section>
         <section className="public-intro">
-          <div className="public-section-kicker">VORTEX UNIT · PLATFORM</div>
+          <div className="public-section-kicker">100¢ЕНТОВ · PLATFORM</div>
           <h2>Всё необходимое — в одном пространстве</h2>
           <p>Понятные инструменты и личный кабинет — без лишней сложности.</p>
         </section>
@@ -2942,7 +2942,7 @@ function App() {
           <article><div className="feature-icon"><Users size={22}/></div><b>Самостоятельный обмен</b><span>Пользователи самостоятельно договариваются и рассчитываются напрямую.</span></article>
         </section>
         <section className="public-bottom-cta">
-          <div><span className="public-section-kicker">VORTEX UNIT</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
+          <div><span className="public-section-kicker">100¢ЕНТОВ</span><h2>Ваш следующий шаг начинается здесь</h2><p>Создайте аккаунт и познакомьтесь с возможностями платформы.</p></div>
           <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Создать аккаунт <span>→</span></button>
         </section>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
@@ -2964,7 +2964,7 @@ function App() {
           <p>Форма обращения доступна после входа в аккаунт, в разделе «Поддержка».</p>
           <button type="button" className="outline" onClick={() => { setPublicFooterOpen(''); openPublicAuth('login') }}>Войти в аккаунт</button>
         </div>}
-        <div className="public-footer-copy">© 2026 VORTEX UNIT <span>VORTEX · КОЛЛЕКЦИОННОЕ СООБЩЕСТВО</span></div>
+        <div className="public-footer-copy">© 2026 100¢ЕНТОВ <span>100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</span></div>
       </footer>
     </div>
     const publicAuthModal = publicAuthOpen ? createPortal(
@@ -2973,7 +2973,7 @@ function App() {
       }}>
         <section className="panel auth-panel public-auth-panel" id="public-auth" role="dialog" aria-modal="true" aria-labelledby="public-auth-title">
           <div className="public-auth-heading">
-            <h2 id="public-auth-title">{authMode === 'signup' ? 'Регистрация VORTEX UNIT' : authMode === 'forgot' ? 'Восстановление пароля' : authMode === 'reset' ? 'Новый пароль' : 'Вход в аккаунт'}</h2>
+            <h2 id="public-auth-title">{authMode === 'signup' ? 'Регистрация 100¢ЕНТОВ' : authMode === 'forgot' ? 'Восстановление пароля' : authMode === 'reset' ? 'Новый пароль' : 'Вход в аккаунт'}</h2>
             <button type="button" className="outline" onClick={() => { setPublicAuthOpen(false); setNotice('') }}>Закрыть</button>
           </div>
           <section className="public-board-preview"><MicroBoard supabaseClient={supabase} user={null} language={language} onNotice={setNotice} /></section>
@@ -3209,13 +3209,13 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
   return <section className="community-chat">
     <div className="community-chat-hero">
       <div className="community-chat-icon"><MessageCircle size={25}/></div>
-      <div className="community-chat-heading"><span className="eyebrow">VORTEX UNIT · COMMUNITY</span><h2>{w.title}</h2><p>{w.sub}</p></div>
+      <div className="community-chat-heading"><span className="eyebrow">100¢ЕНТОВ · COMMUNITY</span><h2>{w.title}</h2><p>{w.sub}</p></div>
       <span className="community-chat-live"><i/>{w.online}</span>
     </div>
     <div className="community-chat-notice"><Shield size={17}/><span>{w.rules} {w.safety}</span></div>
     {announcements.length > 0 && <section className="community-announcements"><h3>{w.officialAnnouncements}</h3>{announcements.map(item => <article key={item.id}><div><b>{item.title}</b><p>{item.body}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>{isAdmin && <button type="button" className="outline" onClick={() => removeAnnouncement(item.id)}>{w.remove}</button>}</article>)}</section>}
     {isAdmin && <section className="community-admin-tools">
-      <div className="community-admin-tools-head"><div><span className="eyebrow">VORTEX UNIT · ADMIN</span><h3>{w.adminTools}</h3></div></div>
+      <div className="community-admin-tools-head"><div><span className="eyebrow">100¢ЕНТОВ · ADMIN</span><h3>{w.adminTools}</h3></div></div>
       <div className="community-admin-tabs">
         <button type="button" onClick={() => setAdminSection('reports')}>{w.reports} ({reports.length})</button>
         <button type="button" onClick={() => setAdminSection('announcements')}>{w.announcements}</button>
@@ -3232,7 +3232,7 @@ function CommunityChat({ supabaseClient, user, isAdmin = false, language = 'ru' 
         {!loading && announcements.map(item => <article className="community-message community-official-message" key={`announcement-${item.id}`}>
           <div className="community-message-avatar">V</div>
           <div className="community-message-content">
-            <div className="community-message-meta"><b>VORTEX UNIT</b><span className="community-admin-badge">{w.admin}</span><span className="community-pinned-badge"><Pin size={10}/>{w.pinned}</span><time>{formatTime(item.created_at)}</time></div>
+            <div className="community-message-meta"><b>100¢ЕНТОВ</b><span className="community-admin-badge">{w.admin}</span><span className="community-pinned-badge"><Pin size={10}/>{w.pinned}</span><time>{formatTime(item.created_at)}</time></div>
             <p><strong>{item.title}</strong><br/>{item.body}</p>
           </div>
         </article>)}
@@ -3285,13 +3285,13 @@ function SupportCenter({ userEmail = '', language = 'ru' }) {
   function submit(e) {
     e.preventDefault()
     if (!replyEmail.trim() || !message.trim()) { window.alert(c.required); return }
-    const subject = '[VORTEX UNIT] ' + topic
+    const subject = '[100¢ЕНТОВ] ' + topic
     const body = 'Email для ответа: ' + replyEmail.trim() + '\\n\\n' + message.trim()
     window.location.href = 'mailto:support@vortexunit.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
     setSent(true)
   }
   return <section className="support-center">
-    <div className="support-heading"><div className="support-mark"><Mail size={25} /></div><div><div className="eyebrow">VORTEX UNIT · CARE</div><h2>{c.title}</h2><p>{c.sub}</p></div></div>
+    <div className="support-heading"><div className="support-mark"><Mail size={25} /></div><div><div className="eyebrow">100¢ЕНТОВ · CARE</div><h2>{c.title}</h2><p>{c.sub}</p></div></div>
     <form className="support-form" onSubmit={submit}>
       <label>{c.email}<input type="email" value={replyEmail} onChange={e=>setReplyEmail(e.target.value)} placeholder="name@example.com" required /></label>
       <label>{c.topic}<select value={topic} onChange={e=>setTopic(e.target.value)}>{c.topics.map(x=><option key={x}>{x}</option>)}</select></label>
