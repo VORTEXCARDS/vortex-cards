@@ -1527,7 +1527,7 @@ function App() {
     "Создайте объявление": "Anfrage erstellen",
     "Укажите номер карточки, количество и желаемую цену.": "Geben Sie Kartennummer, Anzahl und Wunschpreis an.",
     "Изучите предложение": "Angebot ansehen",
-    "Проверьте информацию и условия объявления.": "Besprechen Sie Verfügbarkeit und Preis in privaten VORTEX UNIT-Nachrichten.",
+    "Проверьте информацию и условия объявления.": "Prüfen Sie die Angaben und Bedingungen der Anzeige.",
     "Завершите сделку на маркетплейсе": "Kauf über den Marktplatz abschließen",
     "Продавец размещает карточку на маркетплейсе. Оплата и передача проходят только там.": "Der Verkäufer stellt die Karte auf dem Marktplatz ein. Zahlung und Übergabe erfolgen ausschließlich dort.",
     "Раздел готовится к запуску": "Demnächst verfügbar",
