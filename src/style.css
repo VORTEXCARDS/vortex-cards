@@ -1517,3 +1517,9 @@ body{
 .overview-feature-compact .overview-feature-copy small{color:#98a8bb;font-size:10px;line-height:1.35}
 .overview-feature-arrow{color:#75dcd9;font-size:17px;margin-left:auto}
 @media(max-width:760px){.overview-feature-grid-compact{grid-template-columns:1fr;gap:9px}.overview-feature-compact{min-height:68px;padding:10px 13px}.overview-feature-compact .overview-feature-icon{width:39px;height:39px;min-width:39px}.overview-feature-compact .overview-feature-copy b{font-size:13px}}
+
+/* Keep sign-in and registration dialogs the same size and visual structure */
+.public-auth-panel{min-height:520px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+.public-auth-panel form{width:100%!important}
+.public-auth-heading{min-height:34px!important}
+@media(max-width:520px){.public-auth-panel{min-height:min(520px,calc(100dvh - 20px))!important}}
