@@ -140,6 +140,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
   const [direction,setDirection] = useState('sell')
   const [view,setView] = useState('all')
   const [rows,setRows] = useState([])
+  const [staffListings,setStaffListings] = useState([])
   const [reports,setReports] = useState([])
   const [staffTab,setStaffTab] = useState('listings')
   const [auditRows,setAuditRows] = useState([])
@@ -191,6 +192,15 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     setLoading(false)
   },[supabaseClient,user?.id,view,isAdmin,isModerator,onNotice,t.failed])
 
+  const loadStaffListings = useCallback(async () => {
+    if(!isAdmin && !isModerator) return
+    const {data,error}=await supabaseClient.from('micro_board_listings')
+      .select('id,user_id,username,direction,asset_code,network,amount,target_asset_code,target_network,target_amount,usd_value,premium_percent,status,created_at')
+      .in('status',['active','hidden']).order('created_at',{ascending:false}).limit(200)
+    if(error) onNotice(t.failed+' '+error.message)
+    else setStaffListings(data||[])
+  },[supabaseClient,isAdmin,isModerator,onNotice,t.failed])
+
   const loadReports = useCallback(async () => {
     if(!isAdmin && !isModerator) return
     const {data,error}=await supabaseClient.rpc('micro_board_staff_reports')
@@ -215,18 +225,19 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
   },[supabaseClient,isAdmin,onNotice])
 
   useEffect(()=>{loadListings()},[loadListings])
+  useEffect(()=>{if(isAdmin||isModerator) loadStaffListings()},[isAdmin,isModerator,loadStaffListings])
   useEffect(()=>{loadQuotes()},[loadQuotes])
   useEffect(()=>{if(isAdmin||isModerator) loadReports()},[isAdmin,isModerator,loadReports])
   useEffect(()=>{if(isAdmin) loadModerators()},[isAdmin,loadModerators])
   useEffect(()=>{if(isAdmin) loadAudit()},[isAdmin,loadAudit])
   useEffect(()=>{
     const channel=supabaseClient.channel('micro-board-live')
-      .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_listings'},()=>loadListings())
+      .on('postgres_changes',{event:'*',schema:'public',table:'micro_board_listings'},()=>{loadListings();loadStaffListings()})
       .subscribe()
     const timer=window.setInterval(()=>loadListings(),20000)
     const quoteTimer=window.setInterval(()=>loadQuotes(),60000)
     return ()=>{window.clearInterval(timer);window.clearInterval(quoteTimer);supabaseClient.removeChannel(channel)}
-  },[supabaseClient,loadListings,loadQuotes])
+  },[supabaseClient,loadListings,loadStaffListings,loadQuotes])
 
   const amountNum=Number(amount)
   const usdValue=amountNum*(quotes[asset]||0)
@@ -280,7 +291,7 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     if(status==='hidden' && !reason?.trim()) return
     const {error}=await supabaseClient.rpc('micro_board_moderate_listing',{p_listing_id:id,p_status:status,p_reason:reason||null})
     if(error) onNotice(error.message)
-    else {await Promise.all([loadListings(),loadReports()])}
+    else {await Promise.all([loadListings(),loadStaffListings(),loadReports()])}
   }
   async function setModerator(e) {
     e.preventDefault()
@@ -353,14 +364,14 @@ export default function MicroBoard({ supabaseClient, user, isAdmin=false, isMode
     {(isAdmin||isModerator)&&<section className="mb-staff">
       <h3><Shield size={18}/>{t.moderation}</h3>
       <div className="mb-staff-tabs">
-        <button className={staffTab==='listings'?'active':''} onClick={()=>setStaffTab('listings')}>{t.tabListings} ({rows.filter(r=>r.status==='active'||r.status==='hidden').length})</button>
+        <button className={staffTab==='listings'?'active':''} onClick={()=>setStaffTab('listings')}>{t.tabListings} ({staffListings.length})</button>
         <button className={staffTab==='reports'?'active':''} onClick={()=>setStaffTab('reports')}>{t.tabReports} ({reports.length})</button>
         {isAdmin&&<button className={staffTab==='moderators'?'active':''} onClick={()=>setStaffTab('moderators')}>{t.tabModerators}</button>}
         {isAdmin&&<button className={staffTab==='audit'?'active':''} onClick={()=>setStaffTab('audit')}>{t.tabAudit}</button>}
       </div>
       {staffTab==='listings'&&<>
-        <div className="mb-staff-tools"><span>{t.pending}: {rows.filter(r=>r.status==='active'||r.status==='hidden').length}</span><button className="mb-ghost" onClick={loadListings}>{t.refresh}</button></div>
-        {rows.filter(r=>r.status==='active'||r.status==='hidden').length===0?<p className="mb-muted">{t.empty}</p>:<div className="mb-list">{rows.filter(r=>r.status==='active'||r.status==='hidden').map(row=><Listing key={'staff-'+row.id} row={row}/>)}</div>}
+        <div className="mb-staff-tools"><span>{t.pending}: {staffListings.length}</span><button className="mb-ghost" onClick={loadStaffListings}>{t.refresh}</button></div>
+        {staffListings.length===0?<p className="mb-muted">{t.empty}</p>:<div className="mb-list">{staffListings.map(row=><Listing key={'staff-'+row.id} row={row}/>)}</div>}
       </>}
       {staffTab==='reports'&&<>
         <div className="mb-staff-tools"><span>{t.reports}: {reports.length}</span><button className="mb-ghost" onClick={loadReports}>{t.refresh}</button></div>
