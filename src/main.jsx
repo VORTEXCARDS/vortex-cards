@@ -2672,6 +2672,7 @@ function App() {
             <Icon size={19} />{label}
           </button>
         ))}
+        <button type="button" className="nav-item install-menu-item" onClick={() => { handleInstall(); setMenu(false) }}><Download size={19} />{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
         <div className="side-spacer" />
         {isAdmin && <button type="button" className={`nav-item ${tab === 'admin' ? 'active' : ''}`}
           onClick={() => { setTab('admin'); setMenu(false) }}>
@@ -2704,6 +2705,7 @@ function App() {
                 <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
               </div>
               <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
+              <button type="button" className="overview-install" onClick={handleInstall}><Download size={17}/>{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
             </div>
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
@@ -2984,7 +2986,6 @@ function App() {
         <div className="brand-mark"><span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <button type="button" className="outline public-install-button" onClick={handleInstall}>{isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
           <button type="button" className="outline" onClick={() => openPublicAuth('login')}>Войти</button>
           <button type="button" className="primary" onClick={() => openPublicAuth('signup')}>Зарегистрироваться</button>
         </div>
@@ -3016,7 +3017,6 @@ function App() {
               <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Войти</button>
             </div>
             <div className="public-trust-line"><Shield size={17} /> Объявления модерируются. Поддержка — внутри платформы.</div>
-            <button type="button" className="public-install-hero" onClick={handleInstall}><Download size={18} /> {isInstalled ? t('Приложение уже установлено') : t('Скачать приложение')}</button>
           </div>
           <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
             <div className="brand-orbit brand-orbit-one" />
