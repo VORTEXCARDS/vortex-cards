@@ -37,7 +37,7 @@ const COPY = {
     refresh:'Обновить', quote:'Котировки обновлены', premiumInfo:'К цене добавляется 5%. Сайт не удерживает эту разницу.',
     directionSell:'Продажа', directionBuy:'Покупка', hideReason:'Причина модерации', delete:'Удалить',
     noPermission:'Нет прав для этого действия.', quoteTime:'Котировки могут обновляться с задержкой.',
-    note:'Пользователи самостоятельно связываются и рассчитываются вне сайта. Не отправляйте seed-фразы и приватные ключи.'
+    note:'VORTEX UNIT не хранит и не переводит средства. Не отправляйте seed-фразы и приватные ключи.'
   },
   uk: {
     title:'Обмін від $1', subtitle:'Дошка оголошень для невеликих обмінів криптовалюти.',
@@ -60,7 +60,7 @@ const COPY = {
     refresh:'Оновити', quote:'Котирування оновлено', premiumInfo:'До ціни додається 5%. Сайт не утримує цю різницю.',
     directionSell:'Продаж', directionBuy:'Купівля', hideReason:'Причина модерації', delete:'Видалити',
     noPermission:'Недостатньо прав для цієї дії.', quoteTime:'Котирування можуть оновлюватися із затримкою.',
-    note:'Користувачі самостійно домовляються та розраховуються поза сайтом. Не передавайте seed-фрази та приватні ключі.'
+    note:'VORTEX UNIT не зберігає та не переказує кошти. Не передавайте seed-фрази та приватні ключі.'
   },
   en: {
     title:'Exchange from $1', subtitle:'A listings board for small cryptocurrency exchanges.',
@@ -83,7 +83,7 @@ const COPY = {
     refresh:'Refresh', quote:'Quotes refreshed', premiumInfo:'A 5% difference is added to the quote. The site does not collect it.',
     directionSell:'Sell', directionBuy:'Buy', hideReason:'Moderation reason', delete:'Delete',
     noPermission:'You do not have permission to do this.', quoteTime:'Quotes may be delayed.',
-    note:'Users contact each other and settle outside the site. Never share seed phrases or private keys.'
+    note:'VORTEX UNIT does not hold or transfer funds. Never share seed phrases or private keys.'
   },
   de: {
     title:'Tausch ab $1', subtitle:'Anzeigen für kleine Kryptowährungstausche.',
@@ -106,7 +106,7 @@ const COPY = {
     refresh:'Aktualisieren', quote:'Kurse aktualisiert', premiumInfo:'Der Kurs enthält einen Aufschlag von 5 %. Die Website behält ihn nicht ein.',
     directionSell:'Verkauf', directionBuy:'Kauf', hideReason:'Moderationsgrund', delete:'Löschen',
     noPermission:'Keine Berechtigung für diese Aktion.', quoteTime:'Kurse können verzögert sein.',
-    note:'Nutzer vereinbaren den Kontakt und die Zahlung außerhalb der Website. Geben Sie niemals Seed-Phrasen oder private Schlüssel weiter.'
+    note:'VORTEX UNIT verwahrt oder überweist keine Gelder. Geben Sie niemals Seed-Phrasen oder private Schlüssel weiter.'
   },
   fr: {
     title:'Échange dès 1 $', subtitle:'Petites annonces pour les échanges de cryptomonnaies.',
@@ -129,7 +129,7 @@ const COPY = {
     refresh:'Actualiser', quote:'Cours actualisés', premiumInfo:'Une différence de 5 % est ajoutée au calcul. Le site ne la prélève pas.',
     directionSell:'Vente', directionBuy:'Achat', hideReason:'Motif de modération', delete:'Supprimer',
     noPermission:'Vous n’avez pas l’autorisation.', quoteTime:'Les cours peuvent être différés.',
-    note:'Les utilisateurs se contactent et règlent leurs échanges hors du site. Ne partagez jamais vos phrases de récupération ni vos clés privées.'
+    note:'VORTEX UNIT ne conserve ni ne transfère de fonds. Ne partagez jamais vos phrases de récupération ni vos clés privées.'
   }
 }
 const format = (n) => Number(n).toLocaleString(undefined,{maximumFractionDigits:8})
