@@ -2556,7 +2556,7 @@ function App() {
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
-        <span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+        <span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span>
         <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
@@ -2875,7 +2875,7 @@ function App() {
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -2885,7 +2885,7 @@ function App() {
     }
     const publicPage = <div className="public-shell">
       <header className="public-topbar">
-        <div className="brand-mark"><span className="brand-gem" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path d="M256 64 424 160v192L256 448 88 352V160z" fill="none" stroke="#8b5cf6" strokeWidth="24"/><path d="m150 188 106 62 106-62M256 250v124" fill="none" stroke="#25e6d2" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="brand-mark"><span className="brand-coin" aria-hidden="true" style={{width:36,height:36,minWidth:36,flex:"0 0 36px",aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",placeItems:"center",border:"2px solid #f4c76a",borderRadius:"50%",background:"radial-gradient(circle at 35% 28%, #32445a 0%, #14243a 58%, #081323 100%)",boxShadow:"inset 0 0 0 2px #ffffff12, 0 0 0 1px #9a6b26, 0 0 12px #d99b3240",color:"#ffd779",fontSize:24,fontWeight:900,lineHeight:1,textShadow:"0 1px 5px #0009, 0 0 8px #f5bd4b55"}}>¢</span><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
           <button type="button" className="outline" onClick={() => openPublicAuth('login')}>Войти</button>
