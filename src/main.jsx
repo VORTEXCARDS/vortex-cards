@@ -3037,7 +3037,7 @@ function App() {
             <div className="demo-gold-rule"/>
             <h1>Обмен от <span>$1</span></h1>
             <p>Быстро. Просто. Надёжно.</p>
-            <button type="button" className="demo-start-button" onClick={() => openPublicAuth('signup')}><Zap size={20}/> {t("Начать обмен")} <span>›</span></button>
+            <button type="button" className="demo-start-button" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> {t("Начать обмен")} <span>›</span></button>
           </div>
           <div className="demo-hero-art" aria-hidden="true">
             <div className="demo-world-map"/>
