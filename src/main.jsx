@@ -3035,7 +3035,7 @@ function App() {
             <div className="showcase-rule"/>
             <h2>Обмен от <strong>$1</strong></h2>
             <p>Быстро. Просто. Надёжно.</p>
-            <button type="button" className="showcase-start" onClick={() => openPublicAuth('signup')}><icon-placeholder/> <ArrowLeftRight size={20}/> Начать обмен <span>›</span></button>
+            <button type="button" className="showcase-start" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> Начать обмен <span>›</span></button>
             <div className="showcase-safe"><Shield size={17}/> Объявления модерируются. Поддержка — внутри платформы.</div>
           </div>
           <div className="showcase-art" aria-label="Фирменный знак 100¢ЕНТОВ">
