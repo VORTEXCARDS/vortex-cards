@@ -1,24 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 300">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061a39"/><stop offset=".55" stop-color="#030d25"/><stop offset="1" stop-color="#0c0b38"/></linearGradient>
- <linearGradient id="coin" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff6c9"/><stop offset=".22" stop-color="#ffdc75"/><stop offset=".55" stop-color="#e99a22"/><stop offset=".8" stop-color="#8e4d13"/><stop offset="1" stop-color="#ffe18a"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b4ffff"/><stop offset=".32" stop-color="#00dcff"/><stop offset=".72" stop-color="#1476ff"/><stop offset="1" stop-color="#2738bc"/></linearGradient>
- <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eea8ff"/><stop offset=".4" stop-color="#b238ff"/><stop offset=".75" stop-color="#712cff"/><stop offset="1" stop-color="#1ccfff"/></linearGradient>
- <filter id="g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="512" height="300" rx="35" fill="url(#bg)" opacity=".0"/>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">
- <path d="M43 159C44 68 133 17 225 31c52 8 89 27 122 63" stroke="url(#blue)" stroke-width="18"/>
- <path d="m316 52 45 44-64 6" stroke="url(#blue)" stroke-width="17"/>
- <path d="M468 142c-7 92-96 145-188 130-50-8-90-28-120-62" stroke="url(#purple)" stroke-width="18"/>
- <path d="m194 229-45-44 64-6" stroke="url(#purple)" stroke-width="17"/>
- <ellipse cx="256" cy="145" rx="188" ry="83" stroke="#168dff" stroke-width="2" opacity=".7" transform="rotate(-17 256 145)"/>
-</g>
-<circle cx="256" cy="145" r="92" fill="#020a1b" opacity=".8"/>
-<circle cx="256" cy="145" r="82" fill="url(#coin)" stroke="#fff0ae" stroke-width="5"/>
-<circle cx="256" cy="145" r="69" fill="none" stroke="#8c4d10" stroke-width="4"/>
-<circle cx="256" cy="145" r="61" fill="none" stroke="#fff1b7" stroke-width="2" opacity=".75"/>
-<text x="256" y="174" text-anchor="middle" font-family="Georgia,serif" font-size="113" font-weight="bold" fill="#fff0b2" stroke="#8e4d12" stroke-width="2" paint-order="stroke">¢</text>
-<path d="M61 95 70 78M445 207l10-18" stroke="#d7fbff" stroke-width="4" stroke-linecap="round"/>
-<circle cx="79" cy="72" r="5" fill="#9efaff"/><circle cx="431" cy="215" r="5" fill="#d5a4ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ">
+  <defs>
+    <linearGradient id="ring" x1="35" y1="35" x2="265" y2="265" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#42d5cf"/>
+      <stop offset=".52" stop-color="#159b9a"/>
+      <stop offset="1" stop-color="#236b70"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="92" y1="72" x2="210" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f3d58b"/>
+      <stop offset=".5" stop-color="#d5a94f"/>
+      <stop offset="1" stop-color="#a9782d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="119" fill="#07172a" stroke="#16384a" stroke-width="2"/>
+  <circle cx="150" cy="150" r="104" fill="none" stroke="url(#ring)" stroke-width="7"/>
+  <circle cx="150" cy="150" r="87" fill="#0b2035" stroke="#28485a" stroke-width="1.5"/>
+  <path d="M150 46a104 104 0 0 1 90 52" fill="none" stroke="#65d8c9" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M150 254a104 104 0 0 1-90-52" fill="none" stroke="#65d8c9" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <text x="150" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="132" font-weight="600" fill="url(#gold)">¢</text>
+  <path d="M220 78l12 12" stroke="#d7b66d" stroke-width="3" stroke-linecap="round"/>
 </svg>
