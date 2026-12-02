@@ -2665,7 +2665,7 @@ function App() {
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
-        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=2" alt="" />
+        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=3" alt="" />
         <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
@@ -2722,7 +2722,7 @@ function App() {
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
-              <div className="overview-core"><div className="overview-core-mark"><img src="/vortex-cards/brand-logo.svg?v=2" alt="" /></div><b>100¢ЕНТОВ</b><span>ОБМЕН ОТ $1</span></div>
+              <div className="overview-core"><div className="overview-core-mark"><img src="/vortex-cards/brand-logo.svg?v=3" alt="" /></div><b>100¢ЕНТОВ</b><span>ОБМЕН ОТ $1</span></div>
               <div className="overview-float float-top"><Wallet size={17}/><span>{t('MICRO EXCHANGE')}</span></div>
               <div className="overview-float float-bottom"><Users size={17}/><span>{t('PLATFORM FIRST')}</span></div>
             </div>
@@ -2991,7 +2991,7 @@ function App() {
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=2" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=3" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -3001,16 +3001,9 @@ function App() {
     }
     const publicPage = <div className="public-shell">
       <header className="public-topbar">
-        <div className="public-topbar-inner">
-          <div className="brand-mark public-brand-lockup">
-            <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=3" alt="" />
-            <span className="public-brand-type"><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span><small>ОБМЕН • ОБЪЕДИНЯЕТ • ВОЗМОЖНОСТИ</small></span>
-          </div>
-          <div className="public-top-actions">
-            <button type="button" className="public-nav-primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={19}/> {t("Перейти к микрообмену")}</button>
-            <button type="button" className="public-nav-secondary" onClick={() => openPublicAuth('login')}><UserRound size={19}/> {t("Мой кабинет")}</button>
-            <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">RU</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          </div>
+        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=3" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="public-top-actions">
+          <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
         </div>
       </header>
       <main className="public-main">
@@ -3030,50 +3023,43 @@ function App() {
             </div>
           </>}
         </section> : <>
-        <section className="demo-hero">
-          <div className="demo-hero-copy">
-            <div className="demo-wordmark">100<span>¢</span>ЕНТОВ</div>
-            <div className="demo-tagline">ОБМЕН <i>•</i> ОБЪЕДИНЯЕТ <i>•</i> ВОЗМОЖНОСТИ</div>
-            <div className="demo-gold-rule"/>
-            <h1>Обмен от <span>$1</span></h1>
-            <p>Быстро. Просто. Надёжно.</p>
-            <button type="button" className="demo-start-button" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> {t("Начать обмен")} <span>›</span></button>
+        <section className="public-hero public-hero-premium">
+          <div className="public-copy">
+            <div className="public-eyebrow"><span className="live-dot" /> 100¢ЕНТОВ <i>·</i> МИКРООБМЕН</div>
+            <h1>Маленькие суммы.<br /><span>Понятный обмен.</span></h1>
+            <p>Доска объявлений для покупки и продажи криптовалюты. Размещайте предложения от эквивалента $1 — без лишних разделов и сложных условий.</p>
+            <div className="public-cta">
+              <button type="button" className="primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={18} /> Создать аккаунт</button>
+              <button type="button" className="outline" onClick={() => openPublicAuth('login')}><UserRound size={17} /> Войти</button>
+            </div>
+            <div className="public-trust-line"><Shield size={17} /> Объявления модерируются. Поддержка — внутри платформы.</div>
           </div>
-          <div className="demo-hero-art" aria-hidden="true">
-            <div className="demo-world-map"/>
-            <div className="demo-orbit demo-orbit-a"/>
-            <div className="demo-orbit demo-orbit-b"/>
-            <div className="demo-orbit demo-orbit-c"/>
-            <div className="demo-coin-halo"/>
-            <div className="demo-coin"><span>¢</span></div>
-            <div className="demo-arrow demo-arrow-blue">➤</div>
-            <div className="demo-arrow demo-arrow-violet">➤</div>
-            <i className="demo-star demo-star-one"/><i className="demo-star demo-star-two"/><i className="demo-star demo-star-three"/>
+          <div className="public-brand-visual" aria-label="100¢ЕНТОВ">
+            <div className="brand-orbit brand-orbit-one" />
+            <div className="brand-orbit brand-orbit-two" />
+            <div className="brand-emblem" aria-hidden="true"><img src="/vortex-cards/brand-logo.svg?v=3" alt="" /></div>
+            <div className="brand-visual-name">100<span>¢</span>ЕНТОВ</div>
+            <div className="brand-visual-caption">ОБМЕН ОТ $1</div>
+            <div className="visual-chip visual-chip-top"><Wallet size={17}/> ПРОДАМ · КУПЛЮ</div>
+            <div className="visual-chip visual-chip-bottom"><Shield size={17}/> ПОДДЕРЖКА КОМАНДЫ</div>
           </div>
         </section>
-        <section className="demo-section-heading">
-          <div className="demo-section-kicker"><i/> ПЛАТФОРМА 100¢ЕНТОВ</div>
-          <h2>Всё важное — в одном месте</h2>
-          <p>Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
-        </section>
-        <section className="demo-action-grid">
-          <button type="button" className="demo-action-card demo-sell" onClick={() => openPublicAuth('signup')}>
-            <span className="demo-action-icon"><ArrowLeftRight size={29}/></span><span><b>{t("Продам")}</b><small>{t("Открыть объявление")}</small></span><i>›</i>
+        <section className="public-home-actions">
+          <button type="button" className="public-home-action sell" onClick={() => openPublicAuth('signup')}>
+            <span className="action-icon"><ArrowLeftRight size={22}/></span><span><b>{t("Продам")}</b><small>{t("Открыть объявление")}</small></span><i>›</i>
           </button>
-          <button type="button" className="demo-action-card demo-buy" onClick={() => openPublicAuth('signup')}>
-            <span className="demo-action-icon"><ArrowLeftRight size={29}/></span><span><b>{t("Куплю")}</b><small>{t("Открыть объявление")}</small></span><i>›</i>
+          <button type="button" className="public-home-action buy" onClick={() => openPublicAuth('signup')}>
+            <span className="action-icon"><ArrowLeftRight size={22}/></span><span><b>{t("Куплю")}</b><small>{t("Открыть объявление")}</small></span><i>›</i>
           </button>
-          <button type="button" className="demo-action-card demo-profile" onClick={() => openPublicAuth('login')}>
-            <span className="demo-action-icon"><UserRound size={29}/></span><span><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><i>›</i>
+          <button type="button" className="public-home-action profile" onClick={() => openPublicAuth('login')}>
+            <span className="action-icon"><UserRound size={22}/></span><span><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><i>›</i>
           </button>
-          <button type="button" className="demo-action-card demo-support" onClick={() => { setPublicFooterOpen('support'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}) }}>
-            <span className="demo-action-icon"><Mail size={29}/></span><span><b>{t("Поддержка")}</b><small>{t("Связаться с нами")}</small></span><i>›</i>
+          <button type="button" className="public-home-action support" onClick={() => { setPublicFooterOpen('support'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}) }}>
+            <span className="action-icon"><Mail size={22}/></span><span><b>{t("Поддержка")}</b><small>{t("Связаться с нами")}</small></span><i>›</i>
           </button>
         </section>
-        <button type="button" className="demo-trust-banner" onClick={() => setPublicInfoPage('faq')}>
-          <span className="demo-trust-shield"><Shield size={42}/></span>
-          <b>Строим платформу, которой можно доверять</b>
-          <span className="demo-trust-chevron">›</span>
+        <button type="button" className="public-home-trust" onClick={() => setPublicInfoPage('faq')}>
+          <Shield size={26}/><b>Строим платформу, которой можно доверять</b><i>›</i>
         </button>
         {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
