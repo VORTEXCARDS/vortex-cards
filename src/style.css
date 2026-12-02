@@ -1840,3 +1840,81 @@ button:focus-visible{outline:2px solid #22dff2!important;outline-offset:2px}
  .showcase-copy h1{font-size:34px!important}
  .public-showcase-actions .public-home-action b{font-size:12px!important}
 }
+
+
+/* Calm teal / deep-blue / forest palette — remove synthetic neon and purple */
+:root{
+  --vortex-bg:#071321;
+  --vortex-panel:#102238;
+  --vortex-panel-deep:#0b1b2d;
+  --vortex-teal:#62c8bf;
+  --vortex-teal-soft:#2d8f8c;
+  --vortex-green:#286b60;
+  --vortex-border:#29465a;
+}
+body,.app-shell,.public-shell{background:#071321!important}
+.public-topbar,.public-topbar-showcase{background:#071321!important;border-color:#20384b!important}
+.public-showcase-hero{
+  background:linear-gradient(125deg,#102238 0%,#102d3a 58%,#102b31 100%)!important;
+  border-color:#294c5a!important;
+  box-shadow:0 16px 42px #0003,inset 0 1px #ffffff09!important;
+}
+.public-showcase-hero:before{display:none!important}
+.showcase-eyebrow,.showcase-section-heading{color:#82cfc5!important}
+.showcase-copy h1 span{color:#65cfc4!important}
+.showcase-copy h1 span,.showcase-copy h2 strong{ text-shadow:none!important}
+.showcase-copy h2 strong{color:#d7bd78!important}
+.showcase-rule,.showcase-section-heading>span{background:#55bdb4!important;box-shadow:none!important}
+.showcase-start,.public-nav-primary{
+  background:linear-gradient(105deg,#168f9b,#237f91)!important;
+  border:1px solid #3b9e9c!important;
+  color:#f4ffff!important;
+  box-shadow:none!important;
+}
+.showcase-login,.public-nav-secondary{
+  background:#14283b!important;border:1px solid #365267!important;color:#e6f0f5!important;
+}
+.showcase-safe svg,.showcase-trust>svg,.public-home-trust>svg,.overview-bottom-icon{color:#65c8bd!important}
+.showcase-art:before{border-color:#4baea8!important;opacity:.28!important}
+.showcase-art:after{border-color:#397d72!important;opacity:.22!important}
+.showcase-emblem-ring{border-color:#ffffff0c!important;box-shadow:0 0 0 18px #ffffff02,0 0 0 38px #ffffff02!important}
+.public-showcase-actions .public-home-action,.public-home-action,.overview-feature-compact{
+  background:linear-gradient(110deg,#102238,#0d2030)!important;
+  border-color:#294459!important;
+  box-shadow:none!important;
+}
+.public-showcase-actions .public-home-action .action-icon,
+.public-home-action .action-icon{
+  background:linear-gradient(145deg,#124c55,#173d4c)!important;color:#70d0c5!important;
+}
+.public-showcase-actions .public-home-action.buy .action-icon,
+.public-home-action.buy .action-icon{
+  background:linear-gradient(145deg,#174c42,#173d45)!important;color:#77cbb0!important;
+}
+.public-showcase-actions .public-home-action.profile .action-icon,
+.public-home-action.profile .action-icon{
+  background:linear-gradient(145deg,#234d51,#183b49)!important;color:#83c9c1!important;
+}
+.public-showcase-actions .public-home-action.support .action-icon,
+.public-home-action.support .action-icon{
+  background:linear-gradient(145deg,#174b58,#183d4d)!important;color:#72cfc8!important;
+}
+.showcase-trust,.public-home-trust,.overview-bottom{
+  background:linear-gradient(100deg,#123b3c,#102b3c 70%,#142b38)!important;
+  border-color:#2d6560!important;box-shadow:none!important;color:#e5f4f1!important;
+}
+.fee{color:#78cec4!important;border-color:#356c69!important;background:#123437!important}
+.outline,.install-btn,.icon-btn,.language-picker,.language-chip{
+  background:#11263a!important;border-color:#345064!important;color:#e4eef4!important;
+}
+.public-auth-panel{background:linear-gradient(145deg,#102238,#0c1d30)!important;border-color:#315064!important;box-shadow:0 18px 48px #0004!important}
+.public-auth-panel input,.panel input,.panel select,.panel textarea,.ref-link,.listing-form input{
+  background:#091a2a!important;border-color:#2b485a!important;color:#edf6f5!important;
+}
+.panel input:focus,.panel select:focus,.panel textarea:focus{border-color:#59bdb4!important;box-shadow:0 0 0 3px #59bdb422!important}
+.listing-avatar{background:linear-gradient(145deg,#174b48,#173c4a)!important;color:#8bd6c8!important}
+.notice{background:linear-gradient(110deg,#123a3d,#132b40)!important;border-color:#326b68!important;color:#e1f4f0!important}
+.public-home-action.profile .action-icon{background:linear-gradient(145deg,#234d51,#183b49)!important}
+@media(max-width:760px){
+ .public-showcase-hero{background:linear-gradient(145deg,#102238,#102d39 65%,#102a32)!important}
+}
