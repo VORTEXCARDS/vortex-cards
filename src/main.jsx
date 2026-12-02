@@ -3002,10 +3002,6 @@ function App() {
     const publicPage = <div className="public-shell">
       <header className="public-topbar public-topbar-showcase">
         <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=3" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
-        <div className="public-showcase-nav">
-          <button type="button" className="public-nav-primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={18}/> Перейти к микрообмену</button>
-          <button type="button" className="public-nav-secondary" onClick={() => openPublicAuth('login')}><UserRound size={18}/> Мой кабинет</button>
-        </div>
         <div className="public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
         </div>
@@ -3030,23 +3026,18 @@ function App() {
         <section className="public-showcase-hero">
           <div className="showcase-copy">
             <div className="showcase-eyebrow"><span className="live-dot"/> 100¢ЕНТОВ · МИКРООБМЕН</div>
-            <h1>100<span>¢</span>ЕНТОВ</h1>
-            <div className="showcase-tagline">ОБМЕН · ОБЪЕДИНЯЕТ · ВОЗМОЖНОСТИ</div>
-            <div className="showcase-rule"/>
+            <h1>Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
+            <p className="showcase-intro">Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
             <h2>Обмен от <strong>$1</strong></h2>
-            <p>Быстро. Просто. Надёжно.</p>
-            <button type="button" className="showcase-start" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> Начать обмен <span>›</span></button>
+            <div className="showcase-auth-actions">
+              <button type="button" className="showcase-start" onClick={() => openPublicAuth('signup')}>Создать аккаунт</button>
+              <button type="button" className="showcase-login" onClick={() => openPublicAuth('login')}>Войти</button>
+            </div>
             <div className="showcase-safe"><Shield size={17}/> Объявления модерируются. Поддержка — внутри платформы.</div>
           </div>
-          <div className="showcase-art" aria-label="Фирменный знак 100¢ЕНТОВ">
-            <div className="showcase-world"/>
-            <div className="showcase-light showcase-light-one"/>
-            <div className="showcase-light showcase-light-two"/>
-            <div className="showcase-orbit showcase-orbit-one"/>
-            <div className="showcase-orbit showcase-orbit-two"/>
-            <div className="showcase-coin"><img src="/vortex-cards/brand-logo.svg?v=3" alt=""/></div>
-            <div className="showcase-spark showcase-spark-one"/>
-            <div className="showcase-spark showcase-spark-two"/>
+          <div className="showcase-art" aria-label="Логотип 100¢ЕНТОВ">
+            <div className="showcase-emblem-ring"/>
+            <img className="showcase-emblem" src="/vortex-cards/brand-logo.svg?v=3" alt="100¢ЕНТОВ"/>
           </div>
         </section>
         <section className="public-showcase-section">
