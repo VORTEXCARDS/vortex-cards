@@ -5322,3 +5322,75 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   background:#050b4c!important;
   border-color:#1a32bd!important;
 }
+
+
+/* APP INTERFACE — same deep ion-blue palette as the public site */
+.app-shell{
+  --bg:#010329;--bg2:#03084a;--panel:#050d55;--panel2:#091b70;
+  --line:#1a32bd;--cyan:#00d9f5;--teal:#00cfe8;--purple:#173cff;
+  --vortex-bg:#010329;--vortex-panel:#050d55;--vortex-panel-deep:#03083e;
+  --vortex-border:#1a32bd;--vortex-teal:#00d9f5;
+  background:linear-gradient(180deg,#010329 0%,#03084a 52%,#010329 100%)!important;
+  color:#f5f7ff!important;
+}
+.app-shell .topbar{
+  background:linear-gradient(90deg,#010329 0%,#050d61 52%,#010329 100%)!important;
+  border-bottom:1px solid #1426a8!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
+}
+.app-shell .sidebar,.app-shell .mobile-menu,.app-shell .side-menu,.app-shell .menu-panel{
+  background:#020638!important;border-color:#172ca8!important;
+}
+.app-shell .nav-item{color:#c4cbed!important}
+.app-shell .nav-item:hover{background:#07145e!important;border-color:#172ca8!important}
+.app-shell .nav-item.active{
+  background:linear-gradient(100deg,#101f91,#07145e)!important;
+  border-color:#2945e8!important;color:#fff!important;
+  box-shadow:inset 3px 0 #00d9f5!important;
+}
+.app-shell .main,.app-shell .layout{background:transparent!important}
+.app-shell .panel,.app-shell .card,.app-shell .stat,.app-shell .quick,
+.app-shell .balance-panel,.app-shell .listing,.app-shell .admin-card,
+.app-shell .settings-card,.app-shell .profile-card,.app-shell .account-section,
+.app-shell .games-panel,.app-shell .support-center,.app-shell .support-form,
+.app-shell .wanted-card,.app-shell .memory-card,.app-shell .market-card-compact,
+.app-shell .community-chat-panel,.app-shell .micro-hero,.app-shell .wanted-hero,
+.app-shell .rare-hero,.app-shell .referral-panel,.app-shell .profile-summary-card,
+.app-shell .profile-settings-panel,.app-shell .account-stat,.app-shell .admin-section{
+  background:linear-gradient(135deg,#050d55 0%,#091b70 100%)!important;
+  border-color:#1a32bd!important;box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+}
+.app-shell .hero,.app-shell .overview-hero,.app-shell .public-overview-hero{
+  background:linear-gradient(115deg,#03083e 0%,#091477 54%,#020a39 100%)!important;
+  border-color:#1729a8!important;box-shadow:inset 0 0 0 1px rgba(43,65,255,.08)!important;
+}
+.app-shell .hero-card,.app-shell .owned-card,.app-shell .quick-card{
+  background:linear-gradient(135deg,#07115d,#0b1d82)!important;border-color:#1a32bd!important;
+}
+.app-shell .top-menu-toggle,.app-shell .outline,.app-shell .secondary,
+.app-shell .install-btn,.app-shell .icon-btn,.app-shell .exchange-from-badge,
+.app-shell .language-picker{
+  background:#07105e!important;border-color:#1a32c5!important;box-shadow:none!important;
+}
+.app-shell input,.app-shell select,.app-shell textarea,.app-shell .input,
+.app-shell .field,.app-shell .search-input{
+  background:#02083b!important;border-color:#1a32bd!important;color:#f5f7ff!important;
+}
+.app-shell .page-head{border-color:#172ca8!important}
+.app-shell .nav-item.active svg,.app-shell .quick .arrow,
+.app-shell .overview-trust-line svg,.app-shell .action-icon,
+.app-shell .stat-icon,.app-shell .quick-icon,.app-shell .balance-icon{
+  color:#00d9f5!important;
+}
+.app-shell .action-icon,.app-shell .stat-icon,.app-shell .quick-icon,
+.app-shell .balance-icon,.app-shell .ref-icon,.app-shell .overview-feature-icon{
+  background:linear-gradient(145deg,#1027a7,#07115d)!important;
+}
+.app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill,.app-shell .fee{
+  background:#08145f!important;border-color:#1a32bd!important;color:#8cefff!important;
+}
+.app-shell .notice,.app-shell .alert,.app-shell .success-message,.app-shell .info-message{
+  background:#07145e!important;border-color:#1a32bd!important;color:#f5f7ff!important;
+}
+.app-shell .overview-hero h2 span,.app-shell .overview-kicker,
+.app-shell .eyebrow,.app-shell .section-kicker{color:#00d9f5!important}
