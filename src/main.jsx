@@ -3019,35 +3019,34 @@ function App() {
       setPublicAuthOpen(true)
       setNotice('')
     }
-    const publicPage = <div className="public-shell cents-landing">
-      <header className="cents-topbar cents-topbar-clean">
-        <a className="cents-brand" href="#top" aria-label="100 центов — главная">
-          <PublicCentLogo className="cents-brand-logo" />
-          <span>100<span>¢</span>ЕНТОВ</span>
-        </a>
-        <nav className="cents-desktop-nav" aria-label="Главная навигация">
-          <a href="#how">Как это работает</a>
-          <a href="#directions">Продать / купить</a>
-          <a href="#trust">О платформе</a>
-        </nav>
-        <div className="cents-top-actions cents-top-actions-clean">
-          <label className="cents-language" aria-label="Язык"><span>◎</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <button type="button" className="cents-login-top" onClick={() => openPublicAuth('login')}>Войти</button>
-          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Создать аккаунт <span>↗</span></button>
-        </div>
-        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
-          {menu ? <X size={22}/> : <Menu size={22}/>}
+    const publicPage = <div className="public-shell cents-landing ref-landing">
+      <header className="ref-header">
+        <button className="ref-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(v => !v)}>
+          {menu ? <X size={27}/> : <Menu size={27}/>}
         </button>
-        {menu && <div className="cents-menu-popover">
-          <a href="#how" onClick={() => setMenu(false)}>Как это работает</a>
-          <a href="#directions" onClick={() => setMenu(false)}>Продать или купить</a>
+        <a className="ref-brand" href="#top" aria-label="100 ЦЕНТОВ — главная">
+          <PublicCentLogo className="ref-brand-logo"/>
+          <span>100 <b>Ц</b>ЕНТОВ</span>
+        </a>
+        <div className="ref-header-spacer"/>
+        <button type="button" className="ref-exchange-button" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
+        <label className="ref-language" aria-label="Язык">
+          <span className="ref-globe">◎</span>
+          <select value={language} onChange={e => setLanguage(e.target.value)}>
+            <option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
+          </select>
+          <span className="ref-chevron">⌄</span>
+        </label>
+        <span className="ref-online"><i/>ONLINE</span>
+        {menu && <nav className="ref-menu-popover" aria-label="Меню">
+          <a href="#directions" onClick={() => setMenu(false)}>Продам / Куплю</a>
           <a href="#trust" onClick={() => setMenu(false)}>О платформе</a>
-          <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти в аккаунт</button>
+          <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
-        </div>}
+        </nav>}
       </header>
-      <main className="cents-main" id="top">
-        {publicInfoPage ? <section className="public-info-page cents-info-page">
+      <main className="ref-main" id="top">
+        {publicInfoPage ? <section className="public-info-page ref-info-page">
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
             <h1>Пользовательское соглашение</h1>
@@ -3059,26 +3058,58 @@ function App() {
               <article><h3>Как создать аккаунт?</h3><p>Нажмите «Создать аккаунт» и следуйте инструкциям на экране.</p></article>
               <article><h3>Как войти в свой аккаунт?</h3><p>Нажмите «Войти» и укажите email и пароль, использованные при регистрации.</p></article>
               <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и откройте раздел «Поддержка» в меню сайта.</p></article>
-              <article><h3>Как установить приложение?</h3><p>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если такая возможность доступна.</p></article>
             </div>
           </>}
         </section> : <>
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
+          <div className="ref-page-kicker"><i/>100 ЦЕНТОВ <b>•</b> МАЛЕНЬКИЕ СУММЫ</div>
+          <section className="ref-hero" aria-labelledby="ref-hero-title">
+            <div className="ref-hero-copy">
+              <div className="ref-hero-kicker"><i/>100 ЦЕНТОВ <b>•</b> ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <h1 id="ref-hero-title">Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
+              <p>Покупка и продажа криптовалюты от эквивалента $1 —<br className="ref-desktop-break"/> просто и без лишних разделов.</p>
+              <div className="ref-price-line">Обмен от <b>$1</b></div>
+              <div className="ref-hero-actions">
+                <button type="button" className="ref-primary-button" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={29}/>Создать аккаунт</button>
+                <button type="button" className="ref-secondary-button" onClick={() => openPublicAuth('login')}><UserRound size={26}/>Войти</button>
+              </div>
+              <div className="ref-proof"><Shield size={29}/><span>Объявления модерируются. Поддержка — внутри платформы.</span></div>
+            </div>
+            <div className="ref-hero-art" aria-label="Оригинальный логотип 100 ЦЕНТОВ">
+              <div className="ref-art-dots"/>
+              <div className="ref-art-beam ref-art-beam-one"/>
+              <div className="ref-art-beam ref-art-beam-two"/>
+              <PublicCentLogo className="ref-hero-logo"/>
+            </div>
+          </section>
+          <section className="ref-platform-section" id="directions">
+            <div className="ref-section-kicker"><i/>ПЛАТФОРМА 100 ЦЕНТОВ</div>
+            <h2>Всё важное — в одном месте</h2>
+            <p className="ref-section-subtitle">Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
+            <div className="ref-action-grid">
+              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('signup')}>
+                <span className="ref-action-icon"><ArrowLeftRight size={37}/></span><span className="ref-action-copy"><b>Продам</b><small>Открыть объявление</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('signup')}>
+                <span className="ref-action-icon"><ArrowLeftRight size={37}/></span><span className="ref-action-copy"><b>Куплю</b><small>Открыть объявление</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('login')}>
+                <span className="ref-action-icon"><UserRound size={37}/></span><span className="ref-action-copy"><b>Личный кабинет</b><small>Открыть кабинет</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('login')}>
+                <span className="ref-action-icon"><Mail size={35}/></span><span className="ref-action-copy"><b>Поддержка</b><small>Связаться с нами</small></span><strong>›</strong>
+              </button>
+            </div>
+          </section>
+          <button type="button" className="ref-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
+            <Shield size={39}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
+          </button>
+          <footer className="ref-footer">
+            <span>© 2026 100 ЦЕНТОВ</span>
+            <div><button type="button" onClick={() => setPublicInfoPage('terms')}>Пользовательское соглашение</button><button type="button" onClick={() => setPublicInfoPage('faq')}>FAQ</button></div>
+          </footer>
         </>}
       </main>
-      <footer className="public-footer cents-footer-v2">
-        <div className="cents-footer-brand"><PublicCentLogo className="cents-footer-logo"/><div><b>100<span>¢</span>ЕНТОВ</b><small>МАЛЕНЬКИЕ СУММЫ. ПОНЯТНЫЙ ОБМЕН.</small></div></div>
-        <p>Платформа объявлений для небольших обменов криптовалюты.</p>
-        <nav className="public-footer-links" aria-label="Информация">
-          <button type="button" onClick={() => setPublicFooterOpen(v => v === 'contacts' ? '' : 'contacts')}>Контакты</button>
-          <button type="button" onClick={() => setPublicFooterOpen(v => v === 'support' ? '' : 'support')}>Служба поддержки</button>
-          <button type="button" onClick={() => { setPublicInfoPage('terms'); setPublicFooterOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Пользовательское соглашение</button>
-          <button type="button" onClick={() => { setPublicInfoPage('faq'); setPublicFooterOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>FAQ</button>
-        </nav>
-        {publicFooterOpen === 'contacts' && <div className="public-footer-detail"><b>Контакты</b><a href="mailto:support@vortexunit.com">support@vortexunit.com</a></div>}
-        {publicFooterOpen === 'support' && <div className="public-footer-detail"><b>Служба поддержки</b><p>Форма обращения доступна после входа в аккаунт, в разделе «Поддержка».</p><button type="button" className="outline" onClick={() => { setPublicFooterOpen(''); openPublicAuth('login') }}>Войти в аккаунт</button></div>}
-        <div className="public-footer-copy">© 2026 100¢ЕНТОВ <span>100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</span></div>
-      </footer>
     </div>
     const publicAuthModal = publicAuthOpen ? createPortal(
       translateTree(<div className="public-auth-backdrop" role="presentation" onMouseDown={e => {
