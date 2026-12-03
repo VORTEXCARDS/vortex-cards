@@ -3014,23 +3014,28 @@ function App() {
       setPublicAuthOpen(true)
       setNotice('')
     }
-    const publicPage = <div className="public-shell public-landing">
-      <header className="public-topbar public-topbar-showcase topbar">
-        <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
+    const publicPage = <div className="public-shell cents-landing">
+      <header className="cents-topbar">
+        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
           {menu ? <X size={25}/> : <Menu size={25}/>}
         </button>
-        <div className="brand-mark"><PublicCentLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
-        <div className="top-actions public-top-actions">
-          <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+        <div className="cents-brand">
+          <PublicCentLogo className="cents-brand-logo" />
+          <span>100<span>¢</span>ЕНТОВ</span>
         </div>
-        {menu && <div className="public-menu-popover">
+        <div className="cents-top-actions">
+          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
+          <label className="cents-language" aria-label="Language"><span>◎</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+          <span className="cents-online"><i/> ONLINE</span>
+        </div>
+        {menu && <div className="cents-menu-popover">
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти</button>
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('faq') }}>FAQ</button>
         </div>}
       </header>
-      <main className="public-main public-landing-main">
-        {publicInfoPage ? <section className="public-info-page">
+      <main className="cents-main">
+        {publicInfoPage ? <section className="public-info-page cents-info-page">
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
             <h1>Пользовательское соглашение</h1>
@@ -3046,68 +3051,60 @@ function App() {
             </div>
           </>}
         </section> : <>
-        <section className="overview-hero public-overview-hero">
-          <div className="overview-hero-glow overview-glow-one"/>
-          <div className="overview-hero-glow overview-glow-two"/>
-          <div className="overview-hero-content">
-            <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> МИКРООБМЕН</div>
-            <h2>Маленькие суммы.<br/><span>Понятный обмен.</span></h2>
-            <p>Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
-            <div className="overview-minimum">Обмен от <strong>$1</strong></div>
-            <div className="overview-actions">
-              <button type="button" className="overview-primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> Создать аккаунт</button>
-              <button type="button" className="overview-secondary" onClick={() => openPublicAuth('login')}><UserRound size={18}/> Войти</button>
+          <div className="cents-page-kicker"><i/> 100¢ЕНТОВ <span>•</span> МАЛЕНЬКИЕ СУММЫ</div>
+          <section className="cents-hero">
+            <div className="cents-hero-glow"/>
+            <div className="cents-hero-copy">
+              <div className="cents-eyebrow"><i/> 100¢ЕНТОВ <span>•</span> ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <h1>Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
+              <p>Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
+              <div className="cents-minimum">Обмен от <strong>$1</strong></div>
+              <div className="cents-hero-actions">
+                <button type="button" className="cents-primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={24}/> Создать аккаунт</button>
+                <button type="button" className="cents-secondary" onClick={() => openPublicAuth('login')}><UserRound size={22}/> Войти</button>
+              </div>
+              <div className="cents-trust-line"><Shield size={22}/> Объявления модерируются. Поддержка — внутри платформы.</div>
             </div>
-            <div className="overview-trust-line"><Shield size={15}/> Объявления модерируются. Поддержка — внутри платформы.</div>
+            <div className="cents-hero-visual" aria-label="Логотип 100 центов">
+              <div className="cents-orbit cents-orbit-one"/>
+              <div className="cents-orbit cents-orbit-two"/>
+              <div className="cents-emblem"><span>100<strong>¢</strong></span></div>
+            </div>
+          </section>
+          <section className="cents-section-heading">
+            <div className="cents-section-label"><i/> ПЛАТФОРМА 100¢ЕНТОВ</div>
+            <h2>Всё важное – в одном месте</h2>
+            <p>Удобные инструменты, личный кабинет и поддержка – без лишнего шума.</p>
+          </section>
+          <div className="cents-feature-grid">
+            <button type="button" className="cents-feature" onClick={() => openPublicAuth('signup')}>
+              <span className="cents-feature-icon"><ArrowLeftRight size={29}/></span><span><b>Продам</b><small>Открыть объявление</small></span><strong>›</strong>
+            </button>
+            <button type="button" className="cents-feature" onClick={() => openPublicAuth('signup')}>
+              <span className="cents-feature-icon"><ArrowLeftRight size={29}/></span><span><b>Куплю</b><small>Открыть объявление</small></span><strong>›</strong>
+            </button>
+            <button type="button" className="cents-feature" onClick={() => openPublicAuth('login')}>
+              <span className="cents-feature-icon"><UserRound size={29}/></span><span><b>Личный кабинет</b><small>Открыть кабинет</small></span><strong>›</strong>
+            </button>
+            <button type="button" className="cents-feature" onClick={() => { setPublicFooterOpen('support'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}) }}>
+              <span className="cents-feature-icon"><Mail size={29}/></span><span><b>Поддержка</b><small>Связаться с нами</small></span><strong>›</strong>
+            </button>
           </div>
-          <div className="overview-visual" aria-label="Логотип 100¢ЕНТОВ">
-            <div className="overview-orbit orbit-a"/>
-            <div className="overview-orbit orbit-b"/>
-            <div className="overview-core"><BrandLogo className="overview-logo" /></div>
-          </div>
-        </section>
-        <section className="overview-intro">
-          <div><span className="eyebrow">ПЛАТФОРМА 100¢ЕНТОВ</span><h3>Всё важное — в одном месте</h3></div>
-          <p>Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
-        </section>
-        <div className="overview-feature-grid overview-feature-grid-compact">
-          <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => openPublicAuth('signup')}>
-            <span className="overview-feature-icon"><ArrowLeftRight size={22}/></span><span className="overview-feature-copy"><b>{t("Продам")}</b><small>{t("Открыть объявление")}</small></span><span className="overview-feature-arrow">›</span>
+          <button type="button" className="cents-bottom-trust" onClick={() => setPublicInfoPage('faq')}>
+            <Shield size={34}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
           </button>
-          <button type="button" className="overview-feature overview-feature-compact feature-green" onClick={() => openPublicAuth('signup')}>
-            <span className="overview-feature-icon"><ArrowLeftRight size={22}/></span><span className="overview-feature-copy"><b>{t("Куплю")}</b><small>{t("Открыть объявление")}</small></span><span className="overview-feature-arrow">›</span>
-          </button>
-          <button type="button" className="overview-feature overview-feature-compact feature-violet" onClick={() => openPublicAuth('login')}>
-            <span className="overview-feature-icon"><UserRound size={22}/></span><span className="overview-feature-copy"><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><span className="overview-feature-arrow">›</span>
-          </button>
-          <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => { setPublicFooterOpen('support'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}) }}>
-            <span className="overview-feature-icon"><Mail size={22}/></span><span className="overview-feature-copy"><b>{t("Поддержка")}</b><small>{t("Связаться с нами")}</small></span><span className="overview-feature-arrow">›</span>
-          </button>
-        </div>
-        <section className="overview-bottom">
-          <div className="overview-bottom-icon"><Shield size={28}/></div>
-          <h3>Строим платформу, которой можно доверять</h3>
-          <span className="overview-bottom-arrow">›</span>
-        </section>
-        {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
+          {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
       </main>
-      <footer className="public-footer">
+      <footer className="public-footer cents-footer">
         <nav className="public-footer-links" aria-label="Информация">
           <button type="button" onClick={() => setPublicFooterOpen(v => v === 'contacts' ? '' : 'contacts')}>Контакты</button>
           <button type="button" onClick={() => setPublicFooterOpen(v => v === 'support' ? '' : 'support')}>Служба поддержки</button>
           <button type="button" onClick={() => { setPublicInfoPage('terms'); setPublicFooterOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Пользовательское соглашение</button>
           <button type="button" onClick={() => { setPublicInfoPage('faq'); setPublicFooterOpen(''); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>FAQ</button>
         </nav>
-        {publicFooterOpen === 'contacts' && <div className="public-footer-detail">
-          <b>Контакты</b>
-          <a href="mailto:support@vortexunit.com">support@vortexunit.com</a>
-        </div>}
-        {publicFooterOpen === 'support' && <div className="public-footer-detail">
-          <b>Служба поддержки</b>
-          <p>Форма обращения доступна после входа в аккаунт, в разделе «Поддержка».</p>
-          <button type="button" className="outline" onClick={() => { setPublicFooterOpen(''); openPublicAuth('login') }}>Войти в аккаунт</button>
-        </div>}
+        {publicFooterOpen === 'contacts' && <div className="public-footer-detail"><b>Контакты</b><a href="mailto:support@vortexunit.com">support@vortexunit.com</a></div>}
+        {publicFooterOpen === 'support' && <div className="public-footer-detail"><b>Служба поддержки</b><p>Форма обращения доступна после входа в аккаунт, в разделе «Поддержка».</p><button type="button" className="outline" onClick={() => { setPublicFooterOpen(''); openPublicAuth('login') }}>Войти в аккаунт</button></div>}
         <div className="public-footer-copy">© 2026 100¢ЕНТОВ <span>100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</span></div>
       </footer>
     </div>
