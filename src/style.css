@@ -5613,3 +5613,85 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 .app-shell .fee,.app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill{
   border-color:#007f78!important;
 }
+
+
+/* MATCH THE HEADER "ОБМЕН ОТ $1" CYAN EXACTLY */
+.public-shell.cents-landing.ref-landing{
+  --cyan:#00e5f7!important;
+  --teal:#00e5f7!important;
+}
+.public-shell.cents-landing.ref-landing .ref-exchange-button{
+  color:#00e5f7!important;
+  border-color:#00e5f7!important;
+  box-shadow:0 0 15px #00cfff45,inset 0 0 15px #00bfff18!important;
+}
+.public-shell.cents-landing.ref-landing .ref-brand b,
+.public-shell.cents-landing.ref-landing .ref-hero h1 span,
+.public-shell.cents-landing.ref-landing .ref-hero-kicker,
+.public-shell.cents-landing.ref-landing .ref-section-kicker,
+.public-shell.cents-landing.ref-landing .ref-price-line b,
+.public-shell.cents-landing.ref-landing .ref-action-icon,
+.public-shell.cents-landing.ref-landing .ref-trust-strip svg{
+  color:#00e5f7!important;
+  text-shadow:0 0 14px rgba(0,229,247,.24)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-header,
+.public-shell.cents-landing.ref-landing .ref-action-card,
+.public-shell.cents-landing.ref-landing .ref-trust-strip{
+  border-color:#00e5f7!important;
+}
+.public-shell.cents-landing.ref-landing .ref-hero:before{
+  background:
+    linear-gradient(137deg,transparent 51%,rgba(0,180,220,.18) 51.2%,rgba(0,229,247,.28) 51.5%,transparent 52.1%),
+    linear-gradient(137deg,transparent 63%,rgba(0,180,220,.16) 63.2%,rgba(0,229,247,.24) 63.6%,transparent 64.2%),
+    linear-gradient(137deg,transparent 79%,rgba(0,180,220,.14) 79.2%,rgba(0,229,247,.20) 79.6%,transparent 80.2%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-icon{
+  background:linear-gradient(145deg,#07566b,#032d49)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-primary-button{
+  background:linear-gradient(110deg,#00e5f7,#00cfe8)!important;
+  border-color:#00e5f7!important;
+  color:#001c2c!important;
+  box-shadow:0 0 18px rgba(0,229,247,.24)!important;
+}
+.app-shell{
+  --cyan:#00e5f7!important;
+  --teal:#00e5f7!important;
+  --vortex-teal:#00e5f7!important;
+}
+.app-shell .brand-mark b,
+.app-shell .hero h2 span,
+.app-shell .overview-hero h2 span,
+.app-shell .overview-kicker,
+.app-shell .eyebrow,
+.app-shell .section-kicker,
+.app-shell .pill,
+.app-shell .admin-head,
+.app-shell .nav-item.active svg,
+.app-shell .quick .arrow,
+.app-shell .overview-trust-line svg,
+.app-shell .action-icon,.app-shell .stat-icon,
+.app-shell .quick-icon,.app-shell .balance-icon,
+.app-shell .fee,.app-shell .ref-link span,
+.app-shell .owned-card-symbol{
+  color:#00e5f7!important;
+  text-shadow:0 0 12px rgba(0,229,247,.2)!important;
+}
+.app-shell .brand-gem,.app-shell .orb,.app-shell .orb div{
+  border-color:#00e5f7!important;
+  box-shadow:0 0 18px rgba(0,229,247,.20),inset 0 0 12px rgba(0,229,247,.10)!important;
+}
+.app-shell .nav-item.active{box-shadow:inset 3px 0 #00e5f7!important}
+.app-shell .panel input:focus,.app-shell input:focus,
+.app-shell select:focus,.app-shell textarea:focus{
+  border-color:#00e5f7!important;
+  box-shadow:0 0 0 3px rgba(0,229,247,.14)!important;
+}
+.app-shell .action-icon,.app-shell .stat-icon,.app-shell .quick-icon,
+.app-shell .balance-icon,.app-shell .ref-icon,.app-shell .overview-feature-icon{
+  background:linear-gradient(145deg,#07566b,#032d49)!important;
+}
+.app-shell .fee,.app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill{
+  border-color:#00e5f7!important;
+}
