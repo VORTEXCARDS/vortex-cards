@@ -25,6 +25,7 @@ function BrandLogo({ className = '' }) {
   return <img className={className} src={import.meta.env.BASE_URL + 'brand-logo.svg?v=6'} alt="100¢ЕНТОВ" />;
 }
 
+// Compact cyan-ring cent mark used only on the public title page.
 function PublicCentLogo({ className = '' }) {
   return <svg className={className} viewBox="0 0 120 120" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#00f4ef"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient></defs>
