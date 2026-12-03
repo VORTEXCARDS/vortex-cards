@@ -4242,3 +4242,286 @@ body{
   .cents-brand-logo{width:64px!important;height:64px!important}
   .cents-emblem{width:clamp(205px,48vw,270px)!important}
 }
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   100¢ЕНТОВ — premium midnight interface refresh
+   Deep navy / electric turquoise / restrained gold. No pale-blue fills.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root{
+  color-scheme:dark;
+  --purple:#00c9df;--cyan:#16e4e6;--muted:#91a8c2;--panel:#06162f;--line:#123b61;
+}
+body,.app-shell{
+  background:radial-gradient(ellipse at 75% -8%,#07315a 0,transparent 32%),linear-gradient(145deg,#010817 0%,#03132b 52%,#01091b 100%)!important;
+  color:#f3f8ff!important;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+  background:repeating-linear-gradient(135deg,transparent 0 240px,#007db51a 242px,#00d7e51a 244px,transparent 248px 470px);
+}
+#root{position:relative;z-index:1}
+.topbar{background:#020e22ed!important;border-bottom:1px solid #10466c!important;box-shadow:0 12px 36px #0003!important}
+.brand-gem{border-color:#08cfe5!important;color:#11e0ec!important;box-shadow:0 0 18px #00c9df35!important}
+.sidebar{background:#020e22!important;border-color:#123653!important}
+.nav-item{color:#a5bad0!important;border:1px solid transparent!important;transition:background .2s,border-color .2s,transform .2s}
+.nav-item:hover{background:#082440!important;color:#fff!important;transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(105deg,#064b66,#082746 72%)!important;border-color:#087e9b!important;box-shadow:inset 3px 0 #13dce5,0 8px 22px #00101f!important}
+.main{max-width:1220px!important}
+.panel,.balance-panel,.stat,.quick,.listing,.admin-card,.settings-card,.profile-card{
+  background:linear-gradient(145deg,#071b36,#041329)!important;border-color:#17476a!important;
+  box-shadow:0 14px 34px #0003,inset 0 1px #ffffff08!important;
+}
+.hero{background:radial-gradient(ellipse at 80% 45%,#07517b88 0,transparent 43%),linear-gradient(115deg,#04142d,#061d39 60%,#031126)!important;border-color:#087eaa!important}
+.hero-card,.owned-card{background:linear-gradient(135deg,#063b58,#061a34 70%,#041126)!important;border-color:#078eae!important}
+.primary,.btn-primary{background:linear-gradient(105deg,#00c7d8,#078cc4)!important;color:#fff!important;box-shadow:0 8px 24px #00b9d833!important}
+.primary:hover,.btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.outline,.secondary,.install-btn,.icon-btn{background:#061a34!important;border-color:#176087!important;color:#eaf7ff!important}
+input,select,textarea,.input,.field,.search-input{background:#04142a!important;border-color:#174665!important;color:#f0f8ff!important}
+input:focus,select:focus,textarea:focus{border-color:#12d8e4!important;box-shadow:0 0 0 3px #12d8e422!important}
+h1,h2,h3,h4,h5,strong,b,.title,.heading{color:#f1f7ff}
+p,.muted,.subtitle,.description,.helper-text,.secondary-text{color:#a6bbd2}
+a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
+.badge,.tag,.chip,.status-pill,.fee{background:#073349!important;border-color:#0b6b80!important;color:#83edf0!important}
+.notice,.alert,.success-message,.info-message,.toast{background:#062c40!important;border-color:#087b8d!important;color:#e9ffff!important}
+.action-icon,.stat-icon,.quick-icon,.balance-icon,.ref-icon,.overview-feature-icon{background:linear-gradient(145deg,#07506a,#062641)!important;color:#16e1e9!important}
+.nav-item,.quick,.listing,.stat,.panel,.primary,.outline{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.quick:hover,.listing:hover{border-color:#08a9c6!important;box-shadow:0 15px 32px #0005,0 0 0 1px #08a9c622!important;transform:translateY(-2px)}
+/* Public landing page */
+.cents-landing{
+  --landing-ink:#f4f8ff;--landing-muted:#a1b6cf;--landing-cyan:#10dce9;
+  min-height:100vh!important;overflow:hidden!important;color:var(--landing-ink)!important;
+  background:radial-gradient(ellipse at 76% 4%,#063967 0,transparent 30%),radial-gradient(ellipse at 8% 45%,#052448 0,transparent 28%),linear-gradient(155deg,#01091b 0%,#03132c 48%,#01091a 100%)!important;
+  position:relative!important;
+}
+.cents-landing:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;
+  background:repeating-linear-gradient(135deg,transparent 0 260px,#0872ad14 262px,#00d9ed12 264px,transparent 270px 520px)!important;
+}
+.cents-landing .cents-topbar{
+  position:sticky!important;top:0!important;z-index:30!important;height:88px!important;min-height:88px!important;
+  display:flex!important;align-items:center!important;gap:30px!important;padding:0 clamp(20px,5vw,76px)!important;
+  border-bottom:1px solid #0b5279!important;background:#020d20eF!important;backdrop-filter:blur(20px)!important;
+  box-shadow:0 12px 35px #0003!important;
+}
+.cents-brand{display:flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;color:#f6f9ff!important;font-size:25px!important;font-weight:800!important;letter-spacing:-.8px!important;white-space:nowrap!important}
+.cents-brand>span>span,.cents-footer-brand b span{color:#f4c34f!important}
+.cents-brand-logo{width:58px!important;height:58px!important;object-fit:contain!important;filter:drop-shadow(0 0 12px #00cfff66)!important}
+.cents-desktop-nav{display:flex!important;align-items:center!important;gap:clamp(18px,3vw,42px)!important;margin:auto!important}
+.cents-desktop-nav a{color:#a8bfd7!important;text-decoration:none!important;font-size:13px!important;font-weight:700!important;transition:color .2s!important}
+.cents-desktop-nav a:hover{color:#20e4ed!important}
+.cents-top-actions{display:flex!important;align-items:center!important;gap:12px!important}
+.cents-language{height:42px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0 12px!important;border:1px solid #155078!important;border-radius:12px!important;background:#041831!important;color:#14dce8!important}
+.cents-language select{border:0!important;background:transparent!important;outline:none!important;color:#e5f3ff!important;max-width:100px!important;font-size:12px!important}
+.cents-login-link{border:0!important;background:transparent!important;color:#c2d4e8!important;padding:12px 10px!important;font-weight:700!important}
+.cents-exchange{height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 18px!important;border:1px solid #0ab9d5!important;border-radius:12px!important;background:linear-gradient(110deg,#06304a,#05213b)!important;color:#2ce7ed!important;font-size:13px!important;font-weight:800!important;box-shadow:0 0 22px #00cce51a!important}
+.cents-menu-button{display:none!important;width:46px!important;height:46px!important;place-items:center!important;border:1px solid #14517b!important;border-radius:12px!important;background:#061b35!important;color:#20dfe9!important}
+.cents-menu-popover{position:absolute!important;right:18px!important;top:76px!important;z-index:50!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-width:220px!important;padding:10px!important;border:1px solid #14527b!important;border-radius:16px!important;background:#03152c!important;box-shadow:0 20px 55px #000a!important}
+.cents-menu-popover a,.cents-menu-popover button{padding:12px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#e6f4ff!important;text-align:left!important;text-decoration:none!important;font-size:13px!important}
+.cents-menu-popover a:hover,.cents-menu-popover button:hover{background:#073451!important}
+.cents-main{position:relative!important;z-index:1!important;width:min(1240px,calc(100% - 64px))!important;padding:54px 0 0!important;margin:0 auto!important}
+.cents-hero-v2{
+  position:relative!important;isolation:isolate!important;min-height:590px!important;display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr)!important;align-items:center!important;
+  padding:64px clamp(32px,5vw,70px) 58px!important;gap:20px!important;overflow:hidden!important;
+  border:1px solid #087eb3!important;border-radius:30px!important;
+  background:radial-gradient(ellipse at 77% 42%,#07558c77 0,transparent 38%),linear-gradient(118deg,#03132c 0%,#041b38 55%,#020f26 100%)!important;
+  box-shadow:0 28px 80px #0006,inset 0 1px #ffffff12,0 0 55px #007eb51a!important;
+}
+.cents-hero-v2:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(#12cfe8 1px,transparent 1.6px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent 30%,#000 100%)}
+.cents-hero-v2:after{content:"";position:absolute;z-index:-1;right:-10%;top:-45%;width:70%;height:170%;transform:rotate(32deg);border-left:1px solid #0b77ad44;border-right:1px solid #0b77ad33;background:linear-gradient(90deg,transparent,#007db00d,transparent)}
+.cents-hero-copy-v2{position:relative;z-index:2;max-width:650px}
+.cents-overline{display:flex!important;align-items:center!important;gap:11px!important;color:#39dce6!important;font-size:11px!important;letter-spacing:2px!important;font-weight:800!important}
+.cents-overline i{width:9px!important;height:9px!important;border-radius:50%!important;background:#11ddec!important;box-shadow:0 0 16px #00eaff!important}
+.cents-hero-title{margin:27px 0 18px!important;font-size:clamp(48px,6vw,76px)!important;line-height:1.02!important;letter-spacing:-3.8px!important;font-weight:800!important;color:#f5f8ff!important}
+.cents-hero-title span{color:#13dce8!important;text-shadow:0 0 28px #00d9e833!important}
+.cents-hero-copy-v2>p{max-width:560px!important;margin:0!important;color:#b5c7dc!important;font-size:18px!important;line-height:1.75!important}
+.cents-hero-copy-v2>p b{color:#f5c44d!important}
+.cents-hero-cta{display:flex!important;flex-wrap:wrap!important;gap:13px!important;margin-top:30px!important}
+.cents-primary-v2,.cents-secondary-v2{min-height:58px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:0 22px!important;border-radius:15px!important;font-size:15px!important;font-weight:800!important;transition:transform .2s,box-shadow .2s!important}
+.cents-primary-v2{border:1px solid #11e1ee!important;background:linear-gradient(110deg,#08d6e3,#087fb9)!important;color:white!important;box-shadow:0 12px 30px #00bcd533!important}
+.cents-secondary-v2{border:1px solid #17608a!important;background:#03162f!important;color:#eaf5ff!important}
+.cents-primary-v2:hover,.cents-secondary-v2:hover{transform:translateY(-3px)!important;box-shadow:0 14px 32px #00c7dd2a!important}
+.cents-proof-row{display:flex!important;flex-wrap:wrap!important;gap:20px!important;margin-top:26px!important;color:#91a9c2!important;font-size:11px!important}
+.cents-proof-row span{display:flex!important;align-items:center!important;gap:8px!important}
+.cents-proof-row svg{color:#17dbe5!important}
+.cents-hero-art{position:relative!important;min-height:430px!important;display:grid!important;place-items:center!important}
+.cents-art-halo{position:absolute!important;width:390px!important;height:390px!important;border-radius:50%!important;background:radial-gradient(circle,#007fc744 0, #006c9a20 45%,transparent 72%)!important;filter:blur(8px)!important;animation:centsPulse 5s ease-in-out infinite!important}
+.cents-art-ring{position:absolute!important;width:390px!important;height:390px!important;border:1px solid #0ca9d54a!important;border-radius:50%!important;transform:rotate(-25deg) scaleY(.7)!important}
+.cents-art-ring-b{width:470px!important;height:470px!important;border-color:#0785b02c!important;transform:rotate(38deg) scaleY(.58)!important}
+.cents-art-logo{position:relative!important;z-index:2;width:min(410px,100%)!important;aspect-ratio:1!important;display:grid!important;place-items:center!important;filter:drop-shadow(0 0 34px #00cfff70)!important;animation:centsFloat 7s ease-in-out infinite!important}
+.cents-art-logo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:50%!important}
+.cents-float-chip{position:absolute!important;z-index:4;display:flex!important;align-items:center!important;gap:9px!important;padding:12px 15px!important;border:1px solid #087fac!important;border-radius:12px!important;background:#041b35ed!important;color:#b9d3e8!important;font-size:10px!important;letter-spacing:1px!important;box-shadow:0 12px 32px #0006,0 0 18px #00cfff1a!important;backdrop-filter:blur(10px)!important}
+.cents-float-chip b{color:#f5c44d!important;font-size:16px!important}
+.cents-chip-dot,.cents-float-chip>span:first-of-type{width:7px!important;height:7px!important;border-radius:50%!important;background:#13dfe9!important;box-shadow:0 0 12px #00eaff!important}
+.cents-float-one{top:42px!important;right:0!important}
+.cents-float-two{bottom:48px!important;left:0!important;color:#1cdeeb!important}
+.cents-float-two span{color:#6b87a4!important}
+.cents-art-caption{position:absolute!important;bottom:0!important;color:#6286a7!important;font-size:9px!important;letter-spacing:3px!important}
+.cents-art-caption span{color:#11dce8!important;padding:0 6px!important}
+.cents-hero-bottom{position:absolute!important;bottom:0!important;left:clamp(32px,5vw,70px)!important;right:clamp(32px,5vw,70px)!important;display:flex!important;align-items:center!important;gap:13px!important;color:#7392b0!important;font-size:9px!important;letter-spacing:1.6px!important}
+.cents-hero-bottom i{width:28px!important;height:1px!important;background:#0d7ca4!important}
+.cents-hero-bottom b{margin-left:auto!important;color:#16dce7!important;font-size:10px!important}
+.cents-metrics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;margin:22px 0 100px!important}
+.cents-metrics article{display:flex!important;align-items:center!important;gap:16px!important;padding:19px 22px!important;border:1px solid #123d60!important;border-radius:17px!important;background:linear-gradient(120deg,#061a34,#041329)!important;box-shadow:inset 0 1px #ffffff08!important}
+.cents-metric-icon{width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#06344c!important;color:#16dce7!important}
+.cents-metrics b{display:block!important;color:#f3f8ff!important;font-size:16px!important}
+.cents-metrics small{display:block!important;margin-top:4px!important;color:#849db7!important;font-size:11px!important}
+.cents-section-v2,.cents-direction-section,.cents-faq-section{margin:0 0 100px!important;scroll-margin-top:120px!important}
+.cents-section-topline{display:flex!important;align-items:center!important;gap:18px!important;margin-bottom:28px!important;color:#22d8e4!important;font-size:10px!important;letter-spacing:2px!important;font-weight:800!important}
+.cents-section-topline i{height:1px!important;flex:1!important;background:linear-gradient(90deg,#0b7798,transparent)!important}
+.cents-section-intro{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:30px!important;margin-bottom:30px!important}
+.cents-section-intro h2,.cents-showcase-copy h2,.cents-faq-layout h2{margin:15px 0 0!important;color:#f3f7ff!important;font-size:clamp(38px,4.6vw,58px)!important;line-height:1.06!important;letter-spacing:-2px!important}
+.cents-section-intro h2 span,.cents-showcase-copy h2 span,.cents-faq-layout h2 span{color:#13dce8!important}
+.cents-section-intro>p{max-width:420px!important;margin:0 0 4px!important;color:#96adc6!important;font-size:14px!important;line-height:1.8!important}
+.cents-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important}
+.cents-step{position:relative!important;min-height:250px!important;padding:28px!important;overflow:hidden!important;border:1px solid #12476d!important;border-radius:19px!important;background:linear-gradient(145deg,#071d3a,#031329)!important;transition:transform .25s,border-color .25s,box-shadow .25s!important}
+.cents-step:hover{transform:translateY(-5px)!important;border-color:#0cabc5!important;box-shadow:0 18px 40px #0005,0 0 25px #00c8de12!important}
+.cents-step-number{position:absolute!important;top:18px!important;right:22px!important;color:#1a4a69!important;font-size:30px!important;font-weight:800!important}
+.cents-step-icon{width:52px!important;height:52px!important;display:grid!important;place-items:center!important;border:1px solid #0a7493!important;border-radius:15px!important;background:#052c47!important;color:#16dce8!important}
+.cents-step h3{margin:25px 0 8px!important;color:#f0f7ff!important;font-size:19px!important}
+.cents-step p{max-width:290px!important;margin:0!important;color:#8fa8c2!important;font-size:12px!important;line-height:1.7!important}
+.cents-step-arrow{position:absolute!important;right:24px!important;bottom:23px!important;color:#0c9fba!important;transform:rotate(-35deg)!important}
+.cents-showcase{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(30px,6vw,85px)!important;align-items:center!important;margin:0 0 100px!important;padding:46px!important;border:1px solid #12486e!important;border-radius:25px!important;background:radial-gradient(ellipse at 24% 50%,#06416a66,transparent 47%),linear-gradient(120deg,#041832,#031126)!important}
+.cents-showcase-visual{position:relative!important;min-height:380px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+.cents-showcase-orbit{position:absolute!important;width:340px!important;height:340px!important;border:1px solid #0c87ad55!important;border-radius:50%!important;box-shadow:0 0 60px #007db51b,inset 0 0 55px #007db51b!important}
+.cents-showcase-coin{position:relative!important;width:min(300px,80%)!important;aspect-ratio:1!important;filter:drop-shadow(0 0 30px #00cfff5c)!important}
+.cents-showcase-coin img{width:100%!important;height:100%!important;object-fit:contain!important}
+.cents-showcase-label{position:absolute!important;bottom:20px!important;display:flex!important;align-items:center!important;gap:9px!important;color:#6c91ad!important;font-size:9px!important;letter-spacing:2px!important}
+.cents-showcase-label span{width:7px!important;height:7px!important;border-radius:50%!important;background:#10dce9!important;box-shadow:0 0 12px #10dce9!important}
+.cents-showcase-copy>p{margin:16px 0 22px!important;color:#9db3ca!important;font-size:13px!important;line-height:1.8!important}
+.cents-benefit-list{display:grid!important;gap:14px!important}
+.cents-benefit-list>div{display:flex!important;align-items:center!important;gap:13px!important}
+.cents-benefit-list>div>span{width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border:1px solid #0d6786!important;border-radius:11px!important;background:#052a43!important;color:#17dce8!important}
+.cents-benefit-list p{margin:0!important}
+.cents-benefit-list b{display:block!important;color:#edf6ff!important;font-size:12px!important}
+.cents-benefit-list small{display:block!important;margin-top:4px!important;color:#819ab5!important;font-size:10px!important}
+.cents-text-link{display:inline-flex!important;align-items:center!important;gap:14px!important;margin-top:24px!important;padding:0!important;border:0!important;background:transparent!important;color:#1bdde7!important;font-size:12px!important;font-weight:800!important}
+.cents-text-link span{font-size:18px!important;transition:transform .2s!important}
+.cents-text-link:hover span{transform:translate(3px,-3px)!important}
+.cents-direction-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.cents-direction-card{position:relative!important;min-height:260px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:28px!important;overflow:hidden!important;border:1px solid #145077!important;border-radius:20px!important;background:linear-gradient(135deg,#062344,#03152e 72%)!important;text-align:left!important;transition:transform .25s,border-color .25s!important}
+.cents-direction-card:after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border:1px solid #0c719c44;border-radius:50%;box-shadow:0 0 0 25px #0075a00a,0 0 0 55px #0075a008}
+.cents-direction-card:hover{transform:translateY(-4px)!important;border-color:#10b9d0!important}
+.cents-direction-symbol{width:54px!important;height:54px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:#06405b!important;color:#15e0e9!important}
+.cents-direction-index{margin-top:24px!important;color:#23d8e3!important;font-size:9px!important;letter-spacing:2px!important}
+.cents-direction-card>b{margin-top:9px!important;color:#f3f8ff!important;font-size:23px!important}
+.cents-direction-card>small{margin-top:7px!important;color:#8ca6c1!important;font-size:12px!important}
+.cents-direction-card>strong{display:flex!important;justify-content:space-between!important;width:100%!important;margin-top:auto!important;padding-top:24px!important;color:#20dbe7!important;font-size:11px!important}
+.cents-direction-card>strong span{font-size:18px!important}
+.cents-trust-banner{display:flex!important;align-items:center!important;gap:22px!important;margin:0 0 100px!important;padding:27px 32px!important;border:1px solid #087ea2!important;border-radius:20px!important;background:linear-gradient(110deg,#06334f,#041a35 65%,#062747)!important;box-shadow:inset 0 0 35px #00c8dd0d!important}
+.cents-trust-emblem{width:58px!important;height:58px!important;flex:0 0 58px!important;display:grid!important;place-items:center!important;border:1px solid #0e9cb6!important;border-radius:17px!important;background:#04283f!important;color:#19dce7!important}
+.cents-trust-banner>div:nth-child(2){flex:1!important}
+.cents-trust-banner>div:nth-child(2)>span{color:#19dce7!important;font-size:9px!important;letter-spacing:2px!important;font-weight:800!important}
+.cents-trust-banner h2{margin:6px 0!important;color:#f3f8ff!important;font-size:22px!important}
+.cents-trust-banner p{margin:0!important;color:#9bb4cc!important;font-size:11px!important}
+.cents-trust-banner>button{display:flex!important;align-items:center!important;gap:12px!important;padding:13px 16px!important;border:1px solid #0b7595!important;border-radius:11px!important;background:#041b35!important;color:#1bdce7!important;font-size:11px!important;font-weight:800!important}
+.cents-faq-layout{display:grid!important;grid-template-columns:.8fr 1.2fr!important;gap:50px!important}
+.cents-faq-layout>div:first-child>p{color:#93abc4!important;font-size:13px!important;line-height:1.7!important}
+.cents-faq-cards{display:grid!important;gap:10px!important}
+.cents-faq-cards article{padding:18px 20px!important;border:1px solid #123e61!important;border-radius:14px!important;background:#04172f!important}
+.cents-faq-cards b{color:#f0f7ff!important;font-size:13px!important}
+.cents-faq-cards p{margin:7px 0 0!important;color:#8fa8c1!important;font-size:11px!important;line-height:1.65!important}
+.cents-final-cta{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:25px!important;margin:0 0 80px!important;padding:42px 48px!important;overflow:hidden!important;border:1px solid #087ea8!important;border-radius:24px!important;background:linear-gradient(110deg,#052342,#04152d 65%,#062544)!important}
+.cents-final-glow{position:absolute!important;right:14%;top:-160px!important;width:400px!important;height:400px!important;border-radius:50%!important;background:#007da533!important;filter:blur(60px)!important}
+.cents-final-cta>div:nth-child(2){position:relative!important}
+.cents-final-cta h2{margin:12px 0 8px!important;color:#f3f8ff!important;font-size:clamp(34px,4vw,48px)!important;line-height:1.05!important}
+.cents-final-cta h2 span{color:#17dce8!important}
+.cents-final-cta p{margin:0!important;color:#9bb1c9!important;font-size:12px!important}
+.cents-final-cta>button{position:relative!important;display:flex!important;align-items:center!important;gap:12px!important;min-height:54px!important;padding:0 21px!important;border:1px solid #11ddea!important;border-radius:13px!important;background:linear-gradient(110deg,#08cbdc,#087fb9)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 10px 25px #00c8dc33!important}
+.cents-footer-v2{position:relative!important;z-index:1!important;width:min(1240px,calc(100% - 64px))!important;margin:0 auto!important;padding:35px 0 24px!important;border-top:1px solid #123b5c!important;color:#90a8c1!important}
+.cents-footer-brand{display:flex!important;align-items:center!important;gap:12px!important}
+.cents-footer-logo{width:46px!important;height:46px!important;object-fit:contain!important}
+.cents-footer-brand b{display:block!important;color:#f3f8ff!important;font-size:16px!important}
+.cents-footer-brand small{display:block!important;margin-top:4px!important;color:#65849f!important;font-size:8px!important;letter-spacing:1.3px!important}
+.cents-footer-v2>p{margin:15px 0 22px!important;color:#7e98b2!important;font-size:11px!important}
+.cents-footer-v2 .public-footer-links{display:flex!important;flex-wrap:wrap!important;gap:20px!important}
+.cents-footer-v2 .public-footer-links button{padding:0!important;border:0!important;background:transparent!important;color:#9db3ca!important;font-size:10px!important}
+.cents-footer-v2 .public-footer-links button:hover{color:#1bdde7!important}
+.cents-footer-v2 .public-footer-detail{margin-top:16px!important;padding:16px!important;border:1px solid #16486a!important;border-radius:12px!important;background:#04172e!important}
+.cents-footer-v2 .public-footer-copy{display:flex!important;justify-content:space-between!important;gap:16px!important;margin-top:28px!important;padding-top:17px!important;border-top:1px solid #102f4a!important;color:#65829e!important;font-size:9px!important}
+.cents-footer-v2 .public-footer-copy span{color:#476a89!important}
+.cents-info-page{padding:25px!important;border:1px solid #16486a!important;border-radius:18px!important;background:#04162d!important}
+.cents-info-page h1{color:#f1f8ff!important}
+.cents-info-page p,.cents-info-page .public-faq-list p{color:#9bb2ca!important}
+.cents-info-page .public-faq-list article{padding:18px!important;border:1px solid #123f61!important;border-radius:13px!important;background:#061b34!important}
+/* Motion stays subtle and respects accessibility settings. */
+@keyframes centsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes centsPulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@media(max-width:900px){
+ .cents-desktop-nav{gap:15px!important}.cents-desktop-nav a{font-size:11px!important}
+ .cents-hero-v2{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr)!important;min-height:520px!important;padding:48px 30px 54px!important}
+ .cents-hero-title{font-size:clamp(42px,6vw,58px)!important}
+ .cents-art-logo{width:min(330px,100%)!important}.cents-art-ring{width:320px!important;height:320px!important}
+ .cents-metrics{margin-bottom:75px!important}.cents-showcase{padding:28px!important}
+}
+@media(max-width:680px){
+ .cents-landing .cents-topbar{height:72px!important;min-height:72px!important;padding:0 14px!important;gap:8px!important}
+ .cents-brand{gap:7px!important;font-size:19px!important}.cents-brand-logo{width:46px!important;height:46px!important}
+ .cents-desktop-nav,.cents-login-link{display:none!important}
+ .cents-top-actions{margin-left:auto!important;gap:7px!important}
+ .cents-language{height:38px!important;padding:0 7px!important;gap:4px!important}.cents-language select{max-width:72px!important;font-size:10px!important}
+ .cents-exchange{display:none!important}
+ .cents-menu-button{display:grid!important}
+ .cents-main{width:calc(100% - 28px)!important;padding-top:22px!important}
+ .cents-hero-v2{grid-template-columns:1fr!important;min-height:0!important;padding:27px 20px 52px!important;gap:4px!important;border-radius:21px!important}
+ .cents-hero-copy-v2{max-width:none!important}
+ .cents-overline{font-size:8px!important;letter-spacing:1.25px!important}
+ .cents-hero-title{font-size:clamp(40px,11vw,56px)!important;letter-spacing:-2.5px!important;margin:20px 0 12px!important}
+ .cents-hero-copy-v2>p{font-size:13px!important;line-height:1.65!important}
+ .cents-hero-cta{margin-top:20px!important;gap:8px!important}
+ .cents-primary-v2,.cents-secondary-v2{min-height:49px!important;padding:0 12px!important;font-size:11px!important;gap:7px!important;border-radius:12px!important}
+ .cents-proof-row{gap:11px!important;margin-top:17px!important;font-size:9px!important}
+ .cents-proof-row span{gap:5px!important}.cents-proof-row svg{width:14px!important}
+ .cents-hero-art{min-height:270px!important;margin-top:3px!important}
+ .cents-art-logo{width:min(255px,72vw)!important}
+ .cents-art-halo{width:270px!important;height:270px!important}
+ .cents-art-ring{width:265px!important;height:265px!important}.cents-art-ring-b{width:315px!important;height:315px!important}
+ .cents-float-one{top:7px!important;right:0!important}.cents-float-two{bottom:20px!important;left:0!important}
+ .cents-float-chip{padding:9px 10px!important;font-size:8px!important}
+ .cents-art-caption{bottom:-3px!important;font-size:7px!important;letter-spacing:2px!important}
+ .cents-hero-bottom{left:20px!important;right:20px!important;font-size:7px!important;gap:7px!important}
+ .cents-hero-bottom i{width:14px!important}
+ .cents-metrics{grid-template-columns:1fr!important;gap:8px!important;margin:12px 0 65px!important}
+ .cents-metrics article{padding:12px 14px!important;border-radius:13px!important}
+ .cents-metric-icon{width:38px!important;height:38px!important}
+ .cents-metrics b{font-size:13px!important}.cents-metrics small{font-size:9px!important}
+ .cents-section-v2,.cents-direction-section,.cents-faq-section{margin-bottom:65px!important}
+ .cents-section-topline{font-size:8px!important;margin-bottom:18px!important}
+ .cents-section-intro{display:block!important;margin-bottom:20px!important}
+ .cents-section-intro h2,.cents-showcase-copy h2,.cents-faq-layout h2{font-size:37px!important;letter-spacing:-1.7px!important}
+ .cents-section-intro>p{margin-top:13px!important;font-size:11px!important}
+ .cents-steps{grid-template-columns:1fr!important;gap:9px!important}
+ .cents-step{min-height:175px!important;padding:19px!important;border-radius:15px!important}
+ .cents-step h3{margin:16px 0 6px!important;font-size:16px!important}
+ .cents-step p{font-size:10px!important}
+ .cents-step-number{font-size:24px!important;top:15px!important;right:17px!important}
+ .cents-step-icon{width:42px!important;height:42px!important;border-radius:12px!important}
+ .cents-showcase{grid-template-columns:1fr!important;gap:22px!important;margin-bottom:65px!important;padding:20px!important;border-radius:19px!important}
+ .cents-showcase-visual{min-height:250px!important}
+ .cents-showcase-orbit{width:230px!important;height:230px!important}
+ .cents-showcase-coin{width:210px!important}
+ .cents-showcase-label{bottom:4px!important}
+ .cents-showcase-copy>p{font-size:11px!important}
+ .cents-benefit-list{gap:11px!important}.cents-benefit-list small{font-size:9px!important}
+ .cents-direction-grid{grid-template-columns:1fr!important;gap:10px!important}
+ .cents-direction-card{min-height:215px!important;padding:20px!important;border-radius:16px!important}
+ .cents-direction-card>b{font-size:19px!important}
+ .cents-trust-banner{flex-wrap:wrap!important;gap:13px!important;margin-bottom:65px!important;padding:19px!important;border-radius:16px!important}
+ .cents-trust-emblem{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .cents-trust-banner h2{font-size:17px!important}.cents-trust-banner p{font-size:9px!important}
+ .cents-trust-banner>button{width:100%!important;justify-content:space-between!important}
+ .cents-faq-layout{grid-template-columns:1fr!important;gap:20px!important}
+ .cents-faq-cards article{padding:15px!important}.cents-faq-cards b{font-size:12px!important}
+ .cents-final-cta{display:block!important;margin-bottom:55px!important;padding:24px!important;border-radius:18px!important}
+ .cents-final-cta h2{font-size:37px!important}.cents-final-cta p{font-size:10px!important;line-height:1.6!important}
+ .cents-final-cta>button{margin-top:20px!important;width:100%!important;justify-content:center!important}
+ .cents-footer-v2{width:calc(100% - 28px)!important;padding-top:25px!important}
+ .cents-footer-v2 .public-footer-links{gap:13px!important}
+ .cents-footer-v2 .public-footer-links button{font-size:9px!important}
+ .cents-footer-v2 .public-footer-copy{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .cents-art-logo,.cents-art-halo{animation:none!important}
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
