@@ -4525,3 +4525,90 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
  .cents-art-logo,.cents-art-halo{animation:none!important}
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* 100¢ЕНТОВ landing: responsive layout correction */
+@media (max-width: 1100px) {
+  .cents-landing .cents-topbar {
+    height: 72px !important;
+    min-height: 72px !important;
+    padding: 0 22px !important;
+    gap: 14px !important;
+  }
+  .cents-desktop-nav,
+  .cents-login-link { display: none !important; }
+  .cents-top-actions { margin-left: auto !important; gap: 10px !important; }
+  .cents-menu-button { display: grid !important; flex: 0 0 44px !important; }
+  .cents-main { width: calc(100% - 40px) !important; padding-top: 24px !important; }
+  .cents-hero-v2 {
+    grid-template-columns: minmax(0, 1.12fr) minmax(250px, .88fr) !important;
+    min-height: 500px !important;
+    padding: 38px 34px 52px !important;
+    gap: 12px !important;
+  }
+  .cents-hero-title { font-size: clamp(42px, 5.2vw, 58px) !important; letter-spacing: -2.8px !important; }
+  .cents-hero-copy-v2 > p { font-size: 15px !important; line-height: 1.65 !important; }
+  .cents-hero-art { min-height: 330px !important; }
+  .cents-art-logo { width: min(300px, 100%) !important; }
+  .cents-art-halo { width: 300px !important; height: 300px !important; }
+  .cents-art-ring { width: 300px !important; height: 300px !important; }
+  .cents-art-ring-b { width: 350px !important; height: 350px !important; }
+}
+@media (max-width: 680px) {
+  .cents-landing .cents-topbar {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+  .cents-brand { gap: 7px !important; font-size: 18px !important; }
+  .cents-brand-logo { width: 42px !important; height: 42px !important; }
+  .cents-top-actions { gap: 6px !important; }
+  .cents-language { height: 36px !important; padding: 0 7px !important; }
+  .cents-language select { max-width: 76px !important; font-size: 10px !important; }
+  .cents-menu-button { width: 40px !important; height: 40px !important; flex-basis: 40px !important; }
+  .cents-main { width: calc(100% - 24px) !important; padding-top: 14px !important; }
+  .cents-hero-v2 {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 24px 18px 20px !important;
+    border-radius: 19px !important;
+  }
+  .cents-hero-copy-v2 { max-width: none !important; padding: 0 0 150px !important; }
+  .cents-overline { font-size: 8px !important; letter-spacing: 1.1px !important; }
+  .cents-hero-title {
+    margin: 17px 0 12px !important;
+    font-size: clamp(35px, 9vw, 46px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -2px !important;
+  }
+  .cents-hero-copy-v2 > p { font-size: 13px !important; line-height: 1.55 !important; }
+  .cents-hero-cta { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-top: 18px !important; }
+  .cents-primary-v2, .cents-secondary-v2 {
+    min-height: 46px !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
+    border-radius: 11px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  .cents-proof-row { display: grid !important; gap: 8px !important; margin-top: 15px !important; font-size: 9px !important; }
+  .cents-hero-art {
+    position: absolute !important;
+    right: 10px !important;
+    bottom: 8px !important;
+    width: 158px !important;
+    min-height: 158px !important;
+    height: 158px !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+  }
+  .cents-art-logo { width: 150px !important; animation: none !important; }
+  .cents-art-halo { width: 160px !important; height: 160px !important; }
+  .cents-art-ring { width: 150px !important; height: 150px !important; }
+  .cents-art-ring-b { width: 175px !important; height: 175px !important; }
+  .cents-float-chip, .cents-art-caption, .cents-hero-bottom { display: none !important; }
+  .cents-metrics { grid-template-columns: 1fr !important; gap: 8px !important; margin: 12px 0 44px !important; }
+  .cents-metrics article { padding: 11px 13px !important; }
+  .cents-section-v2, .cents-direction-section, .cents-faq-section { margin-bottom: 48px !important; }
+}
