@@ -3020,28 +3020,23 @@ function App() {
       setNotice('')
     }
     const publicPage = <div className="public-shell cents-landing">
-      <header className="cents-topbar">
+      <header className="cents-topbar cents-topbar-clean">
+        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
+          {menu ? <X size={23}/> : <Menu size={23}/>}
+        </button>
         <a className="cents-brand" href="#top" aria-label="100 центов — главная">
           <PublicCentLogo className="cents-brand-logo" />
           <span>100<span>¢</span>ЕНТОВ</span>
         </a>
-        <nav className="cents-desktop-nav" aria-label="Основная навигация">
-          <a href="#how-it-works">Как это работает</a>
-          <a href="#advantages">Преимущества</a>
-          <a href="#questions">Вопросы</a>
-        </nav>
-        <div className="cents-top-actions">
+        <div className="cents-top-actions cents-top-actions-clean">
+          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
           <label className="cents-language" aria-label="Язык"><span>◎</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <button type="button" className="cents-login-link" onClick={() => openPublicAuth('login')}>Войти</button>
-          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Начать обмен <ArrowLeftRight size={17}/></button>
+          <span className="cents-online"><i/> ONLINE</span>
         </div>
-        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
-          {menu ? <X size={24}/> : <Menu size={24}/>}
-        </button>
         {menu && <div className="cents-menu-popover">
-          <a href="#how-it-works" onClick={() => setMenu(false)}>Как это работает</a>
-          <a href="#advantages" onClick={() => setMenu(false)}>Преимущества</a>
-          <a href="#questions" onClick={() => setMenu(false)}>Вопросы и ответы</a>
+          <a href="#features" onClick={() => setMenu(false)}>Платформа</a>
+          <a href="#directions" onClick={() => setMenu(false)}>Продать или купить</a>
+          <a href="#trust" onClick={() => setMenu(false)}>Безопасность</a>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти в аккаунт</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
         </div>}
@@ -3067,94 +3062,48 @@ function App() {
             <div className="cents-hero-grid" aria-hidden="true"/>
             <div className="cents-hero-copy-v2">
               <div className="cents-overline"><i/> НЕБОЛЬШИЕ СУММЫ. БОЛЬШИЕ ВОЗМОЖНОСТИ.</div>
-              <div className="cents-hero-title">Твой обмен.<br/><span>Твои правила.</span></div>
-              <p>Покупай и продавай криптовалюту через объявления сообщества. Начни с суммы от <b>$1</b> — без перегруженного интерфейса.</p>
+              <div className="cents-h          <section className="cents-hero-v2 cents-reference-hero">
+            <div className="cents-hero-grid" aria-hidden="true"/>
+            <div className="cents-hero-copy-v2">
+              <div className="cents-overline"><i/> 100¢ЕНТОВ · ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <h1 className="cents-hero-title">Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
+              <p>Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
+              <div className="cents-price-line">Обмен от <b>$1</b></div>
               <div className="cents-hero-cta">
-                <button type="button" className="cents-primary-v2" onClick={() => openPublicAuth('signup')}>Создать аккаунт <ArrowLeftRight size={20}/></button>
-                <button type="button" className="cents-secondary-v2" onClick={() => openPublicAuth('login')}><UserRound size={19}/> Уже есть аккаунт</button>
+                <button type="button" className="cents-primary-v2" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={21}/> Создать аккаунт</button>
+                <button type="button" className="cents-secondary-v2" onClick={() => openPublicAuth('login')}><UserRound size={20}/> Войти</button>
               </div>
-              <div className="cents-proof-row">
-                <span><Shield size={17}/> Модерация объявлений</span>
-                <span><Mail size={17}/> Поддержка на платформе</span>
-              </div>
+              <div className="cents-proof-row"><span><Shield size={18}/> Объявления модерируются.</span><span>Поддержка — внутри платформы.</span></div>
             </div>
-            <div className="cents-hero-art">
+            <div className="cents-hero-art cents-reference-art">
               <div className="cents-art-halo"/>
-              <div className="cents-art-ring cents-art-ring-a"/>
-              <div className="cents-art-ring cents-art-ring-b"/>
-              <div className="cents-art-logo"><img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="Оригинальный логотип 100 центов"/></div>
-              <div className="cents-float-chip cents-float-one"><span className="cents-chip-dot"/> ОБМЕН ОТ <b>$1</b></div>
-              <div className="cents-float-chip cents-float-two"><ArrowLeftRight size={16}/> BUY <span> / </span> SELL</div>
-              <div className="cents-art-caption">100¢ЕНТОВ <span>•</span> МАЛЕНЬКИЕ СУММЫ</div>
-            </div>
-            <div className="cents-hero-bottom"><span>ПОНЯТНО</span><i/><span>УДОБНО</span><i/><span>ПО ДЕЛУ</span><b>01 / 03</b></div>
-          </section>
-
-          <section className="cents-metrics" aria-label="Основные условия">
-            <article><span className="cents-metric-icon"><Gem size={20}/></span><div><b>От $1</b><small>Минимальная сумма</small></div></article>
-            <article><span className="cents-metric-icon"><ArrowLeftRight size={20}/></span><div><b>2 направления</b><small>Покупка и продажа</small></div></article>
-            <article><span className="cents-metric-icon"><Shield size={20}/></span><div><b>С модерацией</b><small>Объявления проверяются</small></div></article>
-          </section>
-
-          <section className="cents-section-v2" id="how-it-works">
-            <div className="cents-section-topline"><span>01 / ПРОСТОЙ СТАРТ</span><i/></div>
-            <div className="cents-section-intro">
-              <div><div className="cents-overline"><i/> ВСЁ НА СВОИХ МЕСТАХ</div><h2>Обмен без<br/><span>лишних шагов.</span></h2></div>
-              <p>Всё необходимое собрано в одном пространстве. Выбирай направление, находи подходящее объявление и общайся с участниками.</p>
-            </div>
-            <div className="cents-steps">
-              <article className="cents-step"><div className="cents-step-number">01</div><span className="cents-step-icon"><UserRound size={24}/></span><h3>Создай аккаунт</h3><p>Зарегистрируйся, чтобы пользоваться возможностями платформы.</p><ArrowLeftRight className="cents-step-arrow" size={20}/></article>
-              <article className="cents-step"><div className="cents-step-number">02</div><span className="cents-step-icon"><Search size={24}/></span><h3>Выбери объявление</h3><p>Открой раздел «Продам» или «Куплю» и найди подходящий вариант.</p><ArrowLeftRight className="cents-step-arrow" size={20}/></article>
-              <article className="cents-step"><div className="cents-step-number">03</div><span className="cents-step-icon"><MessageCircle size={24}/></span><h3>Свяжись с участником</h3><p>Обсуди условия сделки и детали напрямую через платформу.</p><ArrowLeftRight className="cents-step-arrow" size={20}/></article>
+              <img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="Оригинальный логотип 100¢ЕНТОВ"/>
             </div>
           </section>
 
-          <section className="cents-showcase" id="advantages">
-            <div className="cents-showcase-visual">
-              <div className="cents-showcase-orbit"/>
-              <div className="cents-showcase-coin"><img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="100 центов"/></div>
-              <div className="cents-showcase-label"><span/> 100¢ЕНТОВ PLATFORM</div>
+          <section className="cents-platform-section" id="features">
+            <div className="cents-platform-kicker"><i/> ПЛАТФОРМА 100¢ЕНТОВ</div>
+            <h2>Всё важное — в одном месте</h2>
+            <p className="cents-platform-subtitle">Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
+            <div className="cents-quick-grid" id="directions">
+              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('signup')}>
+                <span className="cents-quick-icon"><ArrowLeftRight size={29}/></span><span><b>Продам</b><small>Открыть объявление</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('signup')}>
+                <span className="cents-quick-icon"><ArrowLeftRight size={29}/></span><span><b>Куплю</b><small>Открыть объявление</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('login')}>
+                <span className="cents-quick-icon"><UserRound size={29}/></span><span><b>Личный кабинет</b><small>Открыть кабинет</small></span><strong>›</strong>
+              </button>
+              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('login')}>
+                <span className="cents-quick-icon"><Mail size={28}/></span><span><b>Поддержка</b><small>Связаться с нами</small></span><strong>›</strong>
+              </button>
             </div>
-            <div className="cents-showcase-copy">
-              <div className="cents-overline"><i/> МЕНЬШЕ СЛОЖНОСТИ — БОЛЬШЕ ЯСНОСТИ</div>
-              <h2>Всё важное.<br/><span>В одном месте.</span></h2>
-              <p>Понятная структура помогает сосредоточиться на главном: объявлениях, личном кабинете и общении с поддержкой.</p>
-              <div className="cents-benefit-list">
-                <div><span><Store size={18}/></span><p><b>Маркетплейс объявлений</b><small>Отдельные разделы для покупки и продажи</small></p></div>
-                <div><span><Wallet size={18}/></span><p><b>Личный кабинет</b><small>Управление аккаунтом и своими действиями</small></p></div>
-                <div><span><Shield size={18}/></span><p><b>Поддержка и модерация</b><small>Помощь и контроль объявлений на платформе</small></p></div>
-              </div>
-              <button type="button" className="cents-text-link" onClick={() => openPublicAuth('signup')}>Присоединиться к 100¢ЕНТОВ <span>↗</span></button>
-            </div>
+            <button type="button" className="cents-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
+              <Shield size={31}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
+            </button>
           </section>
-
-          <section className="cents-direction-section">
-            <div className="cents-section-topline"><span>02 / ДВА НАПРАВЛЕНИЯ</span><i/></div>
-            <div className="cents-section-intro"><div><div className="cents-overline"><i/> ВЫБИРАЙ СВОЁ</div><h2>Что ты<br/><span>ищешь сегодня?</span></h2></div><p>Начни с нужного раздела — всё остальное под рукой.</p></div>
-            <div className="cents-direction-grid">
-              <button type="button" className="cents-direction-card" onClick={() => openPublicAuth('signup')}><span className="cents-direction-symbol"><ArrowLeftRight size={30}/></span><span className="cents-direction-index">01 / SELL</span><b>Продать криптовалюту</b><small>Разместить объявление и найти покупателя</small><strong>Открыть раздел <span>↗</span></strong></button>
-              <button type="button" className="cents-direction-card" onClick={() => openPublicAuth('signup')}><span className="cents-direction-symbol"><CreditCard size={30}/></span><span className="cents-direction-index">02 / BUY</span><b>Купить криптовалюту</b><small>Посмотреть предложения и выбрать продавца</small><strong>Открыть раздел <span>↗</span></strong></button>
-            </div>
-          </section>
-
-          <section className="cents-trust-banner">
-            <div className="cents-trust-emblem"><Shield size={28}/></div>
-            <div><span>ПОДХОД 100¢ЕНТОВ</span><h2>Понятно с первого взгляда.</h2><p>Мы делаем пространство для небольших обменов простым и удобным.</p></div>
-            <button type="button" onClick={() => setPublicInfoPage('faq')}>Узнать больше <span>↗</span></button>
-          </section>
-
-          <section className="cents-faq-section" id="questions">
-            <div className="cents-section-topline"><span>03 / ЕСТЬ ВОПРОСЫ?</span><i/></div>
-            <div className="cents-faq-layout"><div><div className="cents-overline"><i/> КОРОТКО О ГЛАВНОМ</div><h2>Хорошо,<br/><span>когда понятно.</span></h2><p>Ответы на самые частые вопросы о платформе.</p><button type="button" className="cents-text-link" onClick={() => setPublicInfoPage('faq')}>Все ответы FAQ <span>↗</span></button></div>
-              <div className="cents-faq-cards"><article><b>С чего начать?</b><p>Создай аккаунт, чтобы открыть доступ к объявлениям и личному кабинету.</p></article><article><b>Какая минимальная сумма?</b><p>Платформа ориентирована на небольшие суммы — от эквивалента $1.</p></article><article><b>Где получить помощь?</b><p>После входа открой раздел «Поддержка» в меню платформы.</p></article></div>
-            </div>
-          </section>
-          <section className="cents-final-cta"><div className="cents-final-glow"/><div><div className="cents-overline"><i/> ТВОЙ СЛЕДУЮЩИЙ ШАГ</div><h2>Начни с одного<br/><span>доллара.</span></h2><p>Создай аккаунт и познакомься с возможностями 100¢ЕНТОВ.</p></div><button type="button" onClick={() => openPublicAuth('signup')}>Создать аккаунт <ArrowLeftRight size={19}/></button></section>
-          {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
-        </>}
-      </main>
-      <footer className="public-footer cents-footer-v2">
-        <div className="cents-footer-brand"><PublicCentLogo className="cents-footer-logo"/><div><b>100<span>¢</span>ЕНТОВ</b><small>МАЛЕНЬКИЕ СУММЫ. ПОНЯТНЫЙ ОБМЕН.</small></div></div>
+rand"><PublicCentLogo className="cents-footer-logo"/><div><b>100<span>¢</span>ЕНТОВ</b><small>МАЛЕНЬКИЕ СУММЫ. ПОНЯТНЫЙ ОБМЕН.</small></div></div>
         <p>Платформа объявлений для небольших обменов криптовалюты.</p>
         <nav className="public-footer-links" aria-label="Информация">
           <button type="button" onClick={() => setPublicFooterOpen(v => v === 'contacts' ? '' : 'contacts')}>Контакты</button>
