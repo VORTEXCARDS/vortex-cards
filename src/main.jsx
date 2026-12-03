@@ -32,10 +32,10 @@ function BrandLogo({ className = '' }) {
     <circle cx="150" cy="150" r="132" fill="url(#brand-coin)" stroke="url(#brand-cyan)" strokeWidth="7"/>
     <circle cx="150" cy="150" r="116" fill="none" stroke="#0879a9" strokeWidth="2" opacity=".75"/>
     <circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" strokeWidth="2"/>
-    <path d="M61 139 A99 99 0 0 1 213 70" fill="none" stroke="url(#brand-cyan)" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M190 38 L263 79 L190 96 Q204 72 190 38Z" fill="#12e7fa" stroke="#42f6ff" strokeWidth="1.5"/>
-    <path d="M239 162 A99 99 0 0 1 87 230" fill="none" stroke="url(#brand-cyan)" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M110 263 L37 222 L111 204 Q97 230 110 263Z" fill="#079fe8" stroke="#20d9f4" strokeWidth="1.5"/>
+    <path d="M61 151 C61 91 103 49 158 49 C202 49 235 70 254 104" fill="none" stroke="url(#brand-cyan)" strokeWidth="16" strokeLinecap="round"/>
+    <path d="M235 69 L281 124 L216 115 Q243 98 235 69Z" fill="#12e7fa" stroke="#42f6ff" strokeWidth="1.5"/>
+    <path d="M239 149 C239 209 197 251 142 251 C98 251 65 230 46 196" fill="none" stroke="url(#brand-cyan)" strokeWidth="16" strokeLinecap="round"/>
+    <path d="M65 231 L19 176 L84 185 Q57 202 65 231Z" fill="#079fe8" stroke="#20d9f4" strokeWidth="1.5"/>
     <text x="150" y="166" textAnchor="middle" fontFamily="Arial,Helvetica,sans-serif" fontSize="72" fontStyle="italic" fontWeight="800" letterSpacing="-5" fill="#f5f9ff">100<tspan fill="url(#brand-gold)">¢</tspan></text>
     <path d="M111 190h78" stroke="#20e5f7" strokeWidth="3.5" strokeLinecap="round"/>
   </svg>
@@ -2699,7 +2699,7 @@ function App() {
       <main className="main">
         <div className="page-head">
           <div><div className="eyebrow">{t('100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ')}</div><h1>{title}</h1></div>
-          <div className="avatar">{user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар" /> : (user?.email?.[0]?.toUpperCase() || 'G')}</div>
+          {tab === 'home' ? <div className="reference-v-mark" aria-hidden="true">V</div> : <div className="avatar">{user?.user_metadata?.avatar_url ? <img src={user.user_metadata.avatar_url} alt="Аватар" /> : (user?.email?.[0]?.toUpperCase() || 'G')}</div>}
         </div>
 
         {notice && <div className="notice" role="status">
