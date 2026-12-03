@@ -3037,6 +3037,9 @@ function App() {
             </div>
           </>}
         </section> : <>
+        <div className="page-head public-title-head">
+          <div><div className="eyebrow">100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</div><h1>Обзор</h1></div>
+        </div>
         <section className="overview-hero public-overview-hero">
           <div className="overview-hero-glow overview-glow-one"/>
           <div className="overview-hero-glow overview-glow-two"/>
