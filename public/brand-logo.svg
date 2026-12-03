@@ -26,11 +26,14 @@
 <circle cx="150" cy="150" r="112" fill="none" stroke="#0879a9" stroke-width="1.5" opacity=".7" stroke-dasharray="2 7"/>
 <circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" stroke-width="2"/>
 <circle cx="150" cy="150" r="84" fill="none" stroke="#1c7192" stroke-width="1" opacity=".42"/>
-<!-- Exchange arrows, retained as the central signature -->
-<path d="M61 139 A99 99 0 0 1 213 70" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M190 38 L263 79 L190 96 Q204 72 190 38Z" fill="#12e7fa" stroke="#42f6ff" stroke-width="1.5" filter="url(#glow)"/>
-<path d="M239 162 A99 99 0 0 1 87 230" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M110 263 L37 222 L111 204 Q97 230 110 263Z" fill="#079fe8" stroke="#20d9f4" stroke-width="1.5" filter="url(#glow)"/>
+<!-- Smooth circular exchange arrows with tangent rounded arrowheads -->
+<defs>
+ <marker id="exchangeHead" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+  <path d="M1 1 L11 6 L1 11 L3.5 6Z" fill="#18dff2" stroke="#72f7ff" stroke-width=".6"/>
+ </marker>
+</defs>
+<path d="M75.8 75.8 A105 105 0 0 1 224.2 75.8" fill="none" stroke="url(#cyan)" stroke-width="9" stroke-linecap="round" marker-end="url(#exchangeHead)" filter="url(#glow)"/>
+<path d="M224.2 224.2 A105 105 0 0 1 75.8 224.2" fill="none" stroke="url(#cyan)" stroke-width="9" stroke-linecap="round" marker-end="url(#exchangeHead)" filter="url(#glow)"/>
 <!-- Center medallion -->
 <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-style="italic" font-weight="800" letter-spacing="-5" fill="#f5f9ff">100<tspan fill="url(#gold)">¢</tspan></text>
 <path d="M111 190h78" stroke="#20e5f7" stroke-width="3.5" stroke-linecap="round" filter="url(#softGlow)"/>
