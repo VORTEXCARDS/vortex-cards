@@ -26,7 +26,13 @@ function BrandLogo({ className = '' }) {
 }
 
 function PublicCentLogo({ className = '' }) {
-  return <img className={className} src={`${import.meta.env.BASE_URL}brand-logo.svg?v=6`} alt="100¢ЕНТОВ" />;
+  return <svg className={className} viewBox="0 0 120 120" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#00f4ef"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient></defs>
+    <circle cx="66" cy="60" r="48" fill="#03152d" stroke="url(#public-cent-ring)" strokeWidth="5"/>
+    <circle cx="66" cy="60" r="40" fill="none" stroke="#00c9ef" strokeWidth="1.5" opacity=".65"/>
+    <path d="M3 38h22M0 49h20M7 60h17" stroke="#00dff2" strokeWidth="4" strokeLinecap="round" opacity=".95"/>
+    <text x="66" y="82" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="75" fontWeight="800" fill="#ffc83d">¢</text>
+  </svg>
 }
 
 function App() {
@@ -3010,7 +3016,7 @@ function App() {
         </button>
         <a className="ref-brand" href="#top" aria-label="100 ЦЕНТОВ — главная">
           <PublicCentLogo className="ref-brand-logo"/>
-          <span>100 <b>Ц</b>ЕНТОВ</span>
+          <span>100<b>¢</b>ЕНТОВ</span>
         </a>
         <div className="ref-header-spacer"/>
         <button type="button" className="ref-exchange-button" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
@@ -3021,7 +3027,6 @@ function App() {
           </select>
           <span className="ref-chevron">⌄</span>
         </label>
-        <span className="ref-online"><i/>ONLINE</span>
         {menu && <nav className="ref-menu-popover" aria-label="Меню">
           <a href="#directions" onClick={() => setMenu(false)}>Продам / Куплю</a>
           <a href="#trust" onClick={() => setMenu(false)}>О платформе</a>
@@ -3048,10 +3053,9 @@ function App() {
           </>}
         </section> : <>
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
-          <div className="ref-page-kicker"><i/>100 ЦЕНТОВ <b>•</b> МАЛЕНЬКИЕ СУММЫ</div>
           <section className="ref-hero" aria-labelledby="ref-hero-title">
             <div className="ref-hero-copy">
-              <div className="ref-hero-kicker"><i/>100 ЦЕНТОВ <b>•</b> ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <div className="ref-hero-kicker"><i/>100¢ЕНТОВ <b>•</b> МИКРООБМЕН</div>
               <h1 id="ref-hero-title">Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
               <p>Покупка и продажа криптовалюты от эквивалента $1 —<br className="ref-desktop-break"/> просто и без лишних разделов.</p>
               <div className="ref-price-line">Обмен от <b>$1</b></div>
@@ -3060,12 +3064,6 @@ function App() {
                 <button type="button" className="ref-secondary-button" onClick={() => openPublicAuth('login')}><UserRound size={26}/>Войти</button>
               </div>
               <div className="ref-proof"><Shield size={29}/><span>Объявления модерируются. Поддержка — внутри платформы.</span></div>
-            </div>
-            <div className="ref-hero-art" aria-label="Оригинальный логотип 100 ЦЕНТОВ">
-              <div className="ref-art-dots"/>
-              <div className="ref-art-beam ref-art-beam-one"/>
-              <div className="ref-art-beam ref-art-beam-two"/>
-              <PublicCentLogo className="ref-hero-logo"/>
             </div>
           </section>
           <section className="ref-platform-section" id="directions">
