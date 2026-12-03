@@ -3058,61 +3058,11 @@ function App() {
               <article><h3>Что такое 100¢ЕНТОВ?</h3><p>100¢ЕНТОВ — доска объявлений для небольших обменов криптовалюты. Доступны два раздела: «Продам» и «Куплю». Минимальная сумма — эквивалент $1.</p></article>
               <article><h3>Как создать аккаунт?</h3><p>Нажмите «Создать аккаунт» и следуйте инструкциям на экране.</p></article>
               <article><h3>Как войти в свой аккаунт?</h3><p>Нажмите «Войти» и укажите email и пароль, использованные при регистрации.</p></article>
-              <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и открой          <section className="cents-hero-v2 cents-reference-hero">
-            <div className="cents-hero-copy-v2">
-              <div className="cents-overline"><i/> ДОСКА ОБЪЯВЛЕНИЙ 100¢ЕНТОВ</div>
-              <h1 className="cents-hero-title">Небольшие суммы.<br/><span>Большие возможности.</span></h1>
-              <p>Находите предложения и размещайте свои объявления о покупке или продаже криптовалюты. Начать можно с эквивалента <b>$1</b>.</p>
-              <div className="cents-hero-cta">
-                <button type="button" className="cents-primary-v2" onClick={() => openPublicAuth('signup')}>Разместить объявление <span>↗</span></button>
-                <button type="button" className="cents-secondary-v2" onClick={() => openPublicAuth('login')}>У меня уже есть аккаунт</button>
-              </div>
-              <div className="cents-proof-row"><span><Shield size={17}/> Модерация объявлений</span><span>Поддержка пользователей</span></div>
+              <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и откройте раздел «Поддержка» в меню сайта.</p></article>
+              <article><h3>Как установить приложение?</h3><p>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если такая возможность доступна.</p></article>
             </div>
-            <div className="cents-reference-art">
-              <div className="cents-art-orbit cents-art-orbit-one"/><div className="cents-art-orbit cents-art-orbit-two"/>
-              <div className="cents-logo-stage"><img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="Логотип 100¢ЕНТОВ"/></div>
-              <div className="cents-floating-note cents-note-top"><span className="cents-note-dot"/> Обмен от <b>$1</b></div>
-              <div className="cents-floating-note cents-note-bottom"><span>↔</span> Продам <i/> Куплю</div>
-            </div>
-          </section>
-
-          <section className="cents-platform-section" id="directions">
-            <div className="cents-section-heading">
-              <div><div className="cents-platform-kicker"><i/> ПРОСТОЙ СТАРТ</div><h2>Найдите нужное предложение</h2></div>
-              <p>Два направления — один понятный интерфейс.</p>
-            </div>
-            <div className="cents-quick-grid">
-              <button type="button" className="cents-quick-card cents-sale-card" onClick={() => openPublicAuth('signup')}>
-                <span className="cents-quick-icon"><ArrowLeftRight size={27}/></span><span><small>ЕСТЬ ЧТО ПРЕДЛОЖИТЬ?</small><b>Продать криптовалюту</b><em>Создать объявление и указать условия</em></span><strong>↗</strong>
-              </button>
-              <button type="button" className="cents-quick-card cents-buy-card" onClick={() => openPublicAuth('signup')}>
-                <span className="cents-quick-icon"><Wallet size={27}/></span><span><small>ИЩЕТЕ ВАРИАНТ?</small><b>Купить криптовалюту</b><em>Разместить запрос на покупку</em></span><strong>↗</strong>
-              </button>
-            </div>
-          </section>
-
-          <section className="cents-how-section" id="how">
-            <div className="cents-platform-kicker"><i/> ТРИ ПОНЯТНЫХ ШАГА</div>
-            <h2>Как работает 100¢ЕНТОВ</h2>
-            <div className="cents-steps-grid">
-              <article><span>01</span><div><b>Создайте аккаунт</b><p>Зарегистрируйтесь, чтобы размещать объявления и пользоваться личным кабинетом.</p></div></article>
-              <article><span>02</span><div><b>Выберите направление</b><p>Опубликуйте предложение о продаже или запрос на покупку с нужными условиями.</p></div></article>
-              <article><span>03</span><div><b>Свяжитесь по объявлению</b><p>Изучите детали предложения и договоритесь о дальнейших действиях с другой стороной.</p></div></article>
-            </div>
-          </section>
-
-          <section className="cents-trust-section" id="trust">
-            <div className="cents-trust-mark"><Shield size={25}/></div>
-            <div><b>Понятные условия — до начала общения</b><p>Читайте описание объявления, проверяйте детали и не отправляйте средства, пока не убедитесь, что условия вам подходят.</p></div>
-            <button type="button" onClick={() => setPublicInfoPage('faq')}>Частые вопросы <span>↗</span></button>
-          </section>
-             </button>
-            </div>
-            <button type="button" className="cents-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
-              <Shield size={31}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
-            </button>
-          </section>
+          </>}
+        </section> : <>
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
         </>}
       </main>
