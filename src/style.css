@@ -5023,7 +5023,7 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   display:flex!important;align-items:center!important;gap:12px!important;color:#00d9ee!important;
   font-size:16px!important;font-weight:700!important;letter-spacing:2.1px!important;line-height:1.4!important;
 }
-.ref-page-kicker{margin:0 0 26px 9px!important;font-size:17px!important;letter-spacing:2.8px!important}
+.ref-page-kicker{margin:0 0 59px 9px!important;font-size:17px!important;letter-spacing:2.8px!important}
 .ref-page-kicker i,.ref-hero-kicker i,.ref-section-kicker i{
   display:inline-block!important;width:13px!important;height:13px!important;flex:0 0 13px!important;
   border-radius:50%!important;background:#00e5f7!important;box-shadow:0 0 15px #00dfff!important;
@@ -5085,11 +5085,11 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 .ref-art-dots{position:absolute!important;inset:7% 0 5%!important;background:radial-gradient(circle,#008bdb 1px,transparent 1.7px)!important;background-size:10px 10px!important;opacity:.22!important;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%)!important}
 .ref-art-beam{position:absolute!important;z-index:1!important;height:2px!important;width:145%!important;left:-16%!important;background:linear-gradient(90deg,transparent,#007bd9,#00dfff,#007bd9,transparent)!important;box-shadow:0 0 13px #00bfff!important;transform:rotate(-39deg)!important}
 .ref-art-beam-one{top:68%!important}.ref-art-beam-two{top:43%!important;opacity:.6!important}
-.ref-platform-section{margin:35px 0 0!important;padding:0!important}
+.ref-platform-section{margin:45px 0 0!important;padding:0!important}
 .ref-section-kicker{margin:0 0 5px 6px!important;font-size:17px!important;letter-spacing:2.4px!important}
 .ref-section-kicker i{width:55px!important;height:6px!important;flex:0 0 55px!important;border-radius:5px!important}
 .ref-platform-section h2{margin:0!important;color:#f5f7ff!important;font-size:37px!important;line-height:1.2!important;letter-spacing:-1.1px!important;font-weight:850!important}
-.ref-section-subtitle{margin:7px 0 21px!important;color:#bdcbed!important;font-size:21px!important;line-height:1.4!important}
+.ref-section-subtitle{margin:7px 0 13px!important;color:#bdcbed!important;font-size:21px!important;line-height:1.4!important}
 .ref-action-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 21px!important}
 .ref-action-card{
   display:flex!important;align-items:center!important;gap:22px!important;min-width:0!important;height:91px!important;
