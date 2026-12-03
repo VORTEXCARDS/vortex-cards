@@ -3003,7 +3003,7 @@ function App() {
       setPublicAuthOpen(true)
       setNotice('')
     }
-    const publicPage = <div className="public-shell">
+    const publicPage = <div className="public-shell public-landing">
       <header className="public-topbar public-topbar-showcase topbar">
         <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
           {menu ? <X size={25}/> : <Menu size={25}/>}
@@ -3020,7 +3020,7 @@ function App() {
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('faq') }}>FAQ</button>
         </div>}
       </header>
-      <main className="public-main">
+      <main className="public-main public-landing-main">
         {publicInfoPage ? <section className="public-info-page">
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
