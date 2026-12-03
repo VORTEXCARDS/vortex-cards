@@ -5465,3 +5465,77 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 .app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill,.app-shell .fee{
   background:#030936!important;
 }
+
+
+/* ION-BLUE ACCENTS — replace turquoise/cyan accents with deeper saturated ion blue */
+.public-shell.cents-landing.ref-landing{
+  --cyan:#3155ff!important;
+  --teal:#2448f5!important;
+}
+.public-shell.cents-landing.ref-landing .ref-brand b,
+.public-shell.cents-landing.ref-landing .ref-hero h1 span,
+.public-shell.cents-landing.ref-landing .ref-hero-kicker,
+.public-shell.cents-landing.ref-landing .ref-section-kicker,
+.public-shell.cents-landing.ref-landing .ref-action-icon,
+.public-shell.cents-landing.ref-landing .ref-trust-strip svg{
+  color:#3155ff!important;
+  text-shadow:0 0 16px rgba(49,85,255,.32)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-header,
+.public-shell.cents-landing.ref-landing .ref-action-card,
+.public-shell.cents-landing.ref-landing .ref-trust-strip{
+  border-color:#2448f5!important;
+}
+.public-shell.cents-landing.ref-landing .ref-hero:before{
+  background:
+    linear-gradient(137deg,transparent 51%,rgba(35,66,255,.20) 51.2%,rgba(35,66,255,.34) 51.5%,transparent 52.1%),
+    linear-gradient(137deg,transparent 63%,rgba(35,66,255,.18) 63.2%,rgba(35,66,255,.29) 63.6%,transparent 64.2%),
+    linear-gradient(137deg,transparent 79%,rgba(35,66,255,.16) 79.2%,rgba(35,66,255,.24) 79.6%,transparent 80.2%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-icon{
+  background:linear-gradient(145deg,#1029b8,#07145c)!important;
+}
+.app-shell{
+  --cyan:#3155ff!important;
+  --teal:#2448f5!important;
+  --vortex-teal:#3155ff!important;
+}
+.app-shell .brand-mark b,
+.app-shell .hero h2 span,
+.app-shell .overview-hero h2 span,
+.app-shell .overview-kicker,
+.app-shell .eyebrow,
+.app-shell .section-kicker,
+.app-shell .pill,
+.app-shell .admin-head,
+.app-shell .nav-item.active svg,
+.app-shell .quick .arrow,
+.app-shell .overview-trust-line svg,
+.app-shell .action-icon,.app-shell .stat-icon,
+.app-shell .quick-icon,.app-shell .balance-icon,
+.app-shell .fee,.app-shell .ref-link span,
+.app-shell .owned-card-symbol{
+  color:#3155ff!important;
+  text-shadow:0 0 14px rgba(49,85,255,.22)!important;
+}
+.app-shell .brand-gem,
+.app-shell .orb,
+.app-shell .orb div{
+  border-color:#3155ff!important;
+  box-shadow:0 0 20px rgba(49,85,255,.24),inset 0 0 14px rgba(49,85,255,.12)!important;
+}
+.app-shell .nav-item.active{
+  box-shadow:inset 3px 0 #3155ff!important;
+}
+.app-shell .panel input:focus,
+.app-shell input:focus,.app-shell select:focus,.app-shell textarea:focus{
+  border-color:#3155ff!important;
+  box-shadow:0 0 0 3px rgba(49,85,255,.16)!important;
+}
+.app-shell .action-icon,.app-shell .stat-icon,.app-shell .quick-icon,
+.app-shell .balance-icon,.app-shell .ref-icon,.app-shell .overview-feature-icon{
+  background:linear-gradient(145deg,#1029b8,#07145c)!important;
+}
+.app-shell .fee,.app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill{
+  border-color:#2448f5!important;
+}
