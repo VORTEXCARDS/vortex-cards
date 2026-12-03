@@ -22,7 +22,7 @@ const supabase = createClient(supabaseUrl, supabaseKey, { auth: { storageKey: au
 
 
 function BrandLogo({ className = '' }) {
-  return <img className={className} src={\`${import.meta.env.BASE_URL}100c-logo.webp\`} alt="100¢ЕНТОВ" />;
+  return <img className={className} src={import.meta.env.BASE_URL + '100c-logo.webp'} alt="100¢ЕНТОВ" />;
 }
 
 function PublicCentLogo({ className = '' }) {
