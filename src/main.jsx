@@ -22,23 +22,7 @@ const supabase = createClient(supabaseUrl, supabaseKey, { auth: { storageKey: au
 
 
 function BrandLogo({ className = '' }) {
-  return <svg className={className} viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="brand-coin" cx="48%" cy="34%" r="72%"><stop stopColor="#12395d"/><stop offset=".62" stopColor="#082344"/><stop offset="1" stopColor="#03132d"/></radialGradient>
-      <linearGradient id="brand-cyan" x1="40" y1="35" x2="260" y2="265" gradientUnits="userSpaceOnUse"><stop stopColor="#25f5ff"/><stop offset=".48" stopColor="#00b9f2"/><stop offset="1" stopColor="#087bd0"/></linearGradient>
-      <linearGradient id="brand-gold" x1="118" y1="105" x2="190" y2="205" gradientUnits="userSpaceOnUse"><stop stopColor="#ffe99b"/><stop offset="1" stopColor="#d5a23e"/></linearGradient>
-    </defs>
-    <circle cx="150" cy="150" r="145" fill="#020d22" stroke="#06365c" strokeWidth="5"/>
-    <circle cx="150" cy="150" r="132" fill="url(#brand-coin)" stroke="url(#brand-cyan)" strokeWidth="7"/>
-    <circle cx="150" cy="150" r="116" fill="none" stroke="#0879a9" strokeWidth="2" opacity=".75"/>
-    <circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" strokeWidth="2"/>
-    <path d="M61 151 C61 91 103 49 158 49 C202 49 235 70 254 104" fill="none" stroke="url(#brand-cyan)" strokeWidth="16" strokeLinecap="round"/>
-    <path d="M235 69 L281 124 L216 115 Q243 98 235 69Z" fill="#12e7fa" stroke="#42f6ff" strokeWidth="1.5"/>
-    <path d="M239 149 C239 209 197 251 142 251 C98 251 65 230 46 196" fill="none" stroke="url(#brand-cyan)" strokeWidth="16" strokeLinecap="round"/>
-    <path d="M65 231 L19 176 L84 185 Q57 202 65 231Z" fill="#079fe8" stroke="#20d9f4" strokeWidth="1.5"/>
-    <text x="150" y="166" textAnchor="middle" fontFamily="Arial,Helvetica,sans-serif" fontSize="72" fontStyle="italic" fontWeight="800" letterSpacing="-5" fill="#f5f9ff">100<tspan fill="url(#brand-gold)">¢</tspan></text>
-    <path d="M111 190h78" stroke="#20e5f7" strokeWidth="3.5" strokeLinecap="round"/>
-  </svg>
+  return <img className={className} src={\`${import.meta.env.BASE_URL}100c-logo.webp\`} alt="100¢ЕНТОВ" />;
 }
 
 function PublicCentLogo({ className = '' }) {
