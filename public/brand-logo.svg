@@ -1,30 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ">
-  <defs>
-    <linearGradient id="ring" x1="42" y1="30" x2="260" y2="270" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#19efff"/><stop offset=".48" stop-color="#00a9f5"/><stop offset="1" stop-color="#0874c9"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="112" y1="104" x2="192" y2="204" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffe59a"/><stop offset="1" stop-color="#d5a33e"/>
-    </linearGradient>
-    <radialGradient id="disc" cx="50%" cy="35%" r="70%">
-      <stop stop-color="#12345a"/><stop offset="1" stop-color="#06172f"/>
-    </radialGradient>
-    <filter id="neon" x="-55%" y="-55%" width="210%" height="210%">
-      <feGaussianBlur stdDeviation="7" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0.72  0 0 0 0 1  0 0 0 1 0" result="cyanGlow"/>
-      <feMerge><feMergeNode in="cyanGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-  <circle cx="150" cy="150" r="143" fill="#020d22" stroke="#07345c" stroke-width="5"/>
-  <circle cx="150" cy="150" r="127" fill="url(#disc)" stroke="url(#ring)" stroke-width="8" filter="url(#neon)"/>
-  <circle cx="150" cy="150" r="109" fill="none" stroke="#0c5c89" stroke-width="2" opacity=".8"/>
-  <!-- Верхняя сплошная стрелка: движение по часовой стрелке -->
-  <path d="M65 133 A99 99 0 0 1 220 78" fill="none" stroke="url(#ring)" stroke-width="15" stroke-linecap="round" filter="url(#neon)"/>
-  <path d="M190 39 L258 76 L190 91 Q201 72 190 39Z" fill="#16eaff" filter="url(#neon)"/>
-  <!-- Нижняя сплошная стрелка: движение против часовой стрелки -->
-  <path d="M235 169 A99 99 0 0 1 80 222" fill="none" stroke="url(#ring)" stroke-width="15" stroke-linecap="round" filter="url(#neon)"/>
-  <path d="M109 260 L42 225 L110 207 Q99 226 109 260Z" fill="#079fe8" filter="url(#neon)"/>
-  <circle cx="150" cy="150" r="77" fill="#0b2543" stroke="#24658b" stroke-width="2"/>
-  <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" letter-spacing="-5" fill="#f4f9ff">100<tspan fill="url(#gold)">¢</tspan></text>
-  <path d="M111 190h78" stroke="#21d9f4" stroke-width="3.5" stroke-linecap="round"/>
+<defs>
+ <radialGradient id="coin" cx="48%" cy="34%" r="72%"><stop stop-color="#12395d"/><stop offset=".62" stop-color="#082344"/><stop offset="1" stop-color="#03132d"/></radialGradient>
+ <linearGradient id="cyan" x1="40" y1="35" x2="260" y2="265" gradientUnits="userSpaceOnUse"><stop stop-color="#25f5ff"/><stop offset=".48" stop-color="#00b9f2"/><stop offset="1" stop-color="#087bd0"/></linearGradient>
+ <linearGradient id="gold" x1="118" y1="105" x2="190" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe99b"/><stop offset="1" stop-color="#d5a23e"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 .78 0 0 0 0 1 0 0 0 1 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></filter>
+</defs>
+<circle cx="150" cy="150" r="145" fill="#020d22" stroke="#06365c" stroke-width="5"/>
+<circle cx="150" cy="150" r="132" fill="url(#coin)" stroke="url(#cyan)" stroke-width="7" filter="url(#glow)"/>
+<circle cx="150" cy="150" r="116" fill="none" stroke="#0879a9" stroke-width="2" opacity=".75"/>
+<circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" stroke-width="2"/>
+<path d="M61 139 A99 99 0 0 1 213 70" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M190 38 L263 79 L190 96 Q204 72 190 38Z" fill="#12e7fa" stroke="#42f6ff" stroke-width="1.5" filter="url(#glow)"/>
+<path d="M239 162 A99 99 0 0 1 87 230" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M110 263 L37 222 L111 204 Q97 230 110 263Z" fill="#079fe8" stroke="#20d9f4" stroke-width="1.5" filter="url(#glow)"/>
+<text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-style="italic" font-weight="800" letter-spacing="-5" fill="#f5f9ff">100<tspan fill="url(#gold)">¢</tspan></text>
+<path d="M111 190h78" stroke="#20e5f7" stroke-width="3.5" stroke-linecap="round"/>
 </svg>
