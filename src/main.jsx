@@ -3021,22 +3021,27 @@ function App() {
     }
     const publicPage = <div className="public-shell cents-landing">
       <header className="cents-topbar cents-topbar-clean">
-        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
-          {menu ? <X size={23}/> : <Menu size={23}/>}
-        </button>
         <a className="cents-brand" href="#top" aria-label="100 центов — главная">
           <PublicCentLogo className="cents-brand-logo" />
           <span>100<span>¢</span>ЕНТОВ</span>
         </a>
+        <nav className="cents-desktop-nav" aria-label="Главная навигация">
+          <a href="#how">Как это работает</a>
+          <a href="#directions">Продать / купить</a>
+          <a href="#trust">О платформе</a>
+        </nav>
         <div className="cents-top-actions cents-top-actions-clean">
-          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
           <label className="cents-language" aria-label="Язык"><span>◎</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <span className="cents-online"><i/> ONLINE</span>
+          <button type="button" className="cents-login-top" onClick={() => openPublicAuth('login')}>Войти</button>
+          <button type="button" className="cents-exchange" onClick={() => openPublicAuth('signup')}>Создать аккаунт <span>↗</span></button>
         </div>
+        <button className="cents-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
+          {menu ? <X size={22}/> : <Menu size={22}/>}
+        </button>
         {menu && <div className="cents-menu-popover">
-          <a href="#features" onClick={() => setMenu(false)}>Платформа</a>
+          <a href="#how" onClick={() => setMenu(false)}>Как это работает</a>
           <a href="#directions" onClick={() => setMenu(false)}>Продать или купить</a>
-          <a href="#trust" onClick={() => setMenu(false)}>Безопасность</a>
+          <a href="#trust" onClick={() => setMenu(false)}>О платформе</a>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти в аккаунт</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
         </div>}
@@ -3053,47 +3058,56 @@ function App() {
               <article><h3>Что такое 100¢ЕНТОВ?</h3><p>100¢ЕНТОВ — доска объявлений для небольших обменов криптовалюты. Доступны два раздела: «Продам» и «Куплю». Минимальная сумма — эквивалент $1.</p></article>
               <article><h3>Как создать аккаунт?</h3><p>Нажмите «Создать аккаунт» и следуйте инструкциям на экране.</p></article>
               <article><h3>Как войти в свой аккаунт?</h3><p>Нажмите «Войти» и укажите email и пароль, использованные при регистрации.</p></article>
-              <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и откройте раздел «Поддержка» в меню сайта.</p></article>
-              <article><h3>Как установить приложение?</h3><p>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если такая возможность доступна.</p></article>
-            </div>
-          </>}
-        </section> : <>
-          <section className="cents-hero-v2 cents-reference-hero">
-            <div className="cents-hero-grid" aria-hidden="true"/>
+              <article><h3>Где обратиться за помощью?</h3><p>Войдите в аккаунт и открой          <section className="cents-hero-v2 cents-reference-hero">
             <div className="cents-hero-copy-v2">
-              <div className="cents-overline"><i/> 100¢ЕНТОВ · ЦИФРОВАЯ ПЛАТФОРМА</div>
-              <h1 className="cents-hero-title">Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
-              <p>Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
-              <div className="cents-price-line">Обмен от <b>$1</b></div>
+              <div className="cents-overline"><i/> ДОСКА ОБЪЯВЛЕНИЙ 100¢ЕНТОВ</div>
+              <h1 className="cents-hero-title">Небольшие суммы.<br/><span>Большие возможности.</span></h1>
+              <p>Находите предложения и размещайте свои объявления о покупке или продаже криптовалюты. Начать можно с эквивалента <b>$1</b>.</p>
               <div className="cents-hero-cta">
-                <button type="button" className="cents-primary-v2" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={21}/> Создать аккаунт</button>
-                <button type="button" className="cents-secondary-v2" onClick={() => openPublicAuth('login')}><UserRound size={20}/> Войти</button>
+                <button type="button" className="cents-primary-v2" onClick={() => openPublicAuth('signup')}>Разместить объявление <span>↗</span></button>
+                <button type="button" className="cents-secondary-v2" onClick={() => openPublicAuth('login')}>У меня уже есть аккаунт</button>
               </div>
-              <div className="cents-proof-row"><span><Shield size={18}/> Объявления модерируются.</span><span>Поддержка — внутри платформы.</span></div>
+              <div className="cents-proof-row"><span><Shield size={17}/> Модерация объявлений</span><span>Поддержка пользователей</span></div>
             </div>
-            <div className="cents-hero-art cents-reference-art">
-              <div className="cents-art-halo"/>
-              <img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="Оригинальный логотип 100¢ЕНТОВ"/>
+            <div className="cents-reference-art">
+              <div className="cents-art-orbit cents-art-orbit-one"/><div className="cents-art-orbit cents-art-orbit-two"/>
+              <div className="cents-logo-stage"><img src={`${import.meta.env.BASE_URL}100c-logo.webp`} alt="Логотип 100¢ЕНТОВ"/></div>
+              <div className="cents-floating-note cents-note-top"><span className="cents-note-dot"/> Обмен от <b>$1</b></div>
+              <div className="cents-floating-note cents-note-bottom"><span>↔</span> Продам <i/> Куплю</div>
             </div>
           </section>
 
-          <section className="cents-platform-section" id="features">
-            <div className="cents-platform-kicker"><i/> ПЛАТФОРМА 100¢ЕНТОВ</div>
-            <h2>Всё важное — в одном месте</h2>
-            <p className="cents-platform-subtitle">Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
-            <div className="cents-quick-grid" id="directions">
-              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('signup')}>
-                <span className="cents-quick-icon"><ArrowLeftRight size={29}/></span><span><b>Продам</b><small>Открыть объявление</small></span><strong>›</strong>
+          <section className="cents-platform-section" id="directions">
+            <div className="cents-section-heading">
+              <div><div className="cents-platform-kicker"><i/> ПРОСТОЙ СТАРТ</div><h2>Найдите нужное предложение</h2></div>
+              <p>Два направления — один понятный интерфейс.</p>
+            </div>
+            <div className="cents-quick-grid">
+              <button type="button" className="cents-quick-card cents-sale-card" onClick={() => openPublicAuth('signup')}>
+                <span className="cents-quick-icon"><ArrowLeftRight size={27}/></span><span><small>ЕСТЬ ЧТО ПРЕДЛОЖИТЬ?</small><b>Продать криптовалюту</b><em>Создать объявление и указать условия</em></span><strong>↗</strong>
               </button>
-              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('signup')}>
-                <span className="cents-quick-icon"><ArrowLeftRight size={29}/></span><span><b>Куплю</b><small>Открыть объявление</small></span><strong>›</strong>
+              <button type="button" className="cents-quick-card cents-buy-card" onClick={() => openPublicAuth('signup')}>
+                <span className="cents-quick-icon"><Wallet size={27}/></span><span><small>ИЩЕТЕ ВАРИАНТ?</small><b>Купить криптовалюту</b><em>Разместить запрос на покупку</em></span><strong>↗</strong>
               </button>
-              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('login')}>
-                <span className="cents-quick-icon"><UserRound size={29}/></span><span><b>Личный кабинет</b><small>Открыть кабинет</small></span><strong>›</strong>
-              </button>
-              <button type="button" className="cents-quick-card" onClick={() => openPublicAuth('login')}>
-                <span className="cents-quick-icon"><Mail size={28}/></span><span><b>Поддержка</b><small>Связаться с нами</small></span><strong>›</strong>
-              </button>
+            </div>
+          </section>
+
+          <section className="cents-how-section" id="how">
+            <div className="cents-platform-kicker"><i/> ТРИ ПОНЯТНЫХ ШАГА</div>
+            <h2>Как работает 100¢ЕНТОВ</h2>
+            <div className="cents-steps-grid">
+              <article><span>01</span><div><b>Создайте аккаунт</b><p>Зарегистрируйтесь, чтобы размещать объявления и пользоваться личным кабинетом.</p></div></article>
+              <article><span>02</span><div><b>Выберите направление</b><p>Опубликуйте предложение о продаже или запрос на покупку с нужными условиями.</p></div></article>
+              <article><span>03</span><div><b>Свяжитесь по объявлению</b><p>Изучите детали предложения и договоритесь о дальнейших действиях с другой стороной.</p></div></article>
+            </div>
+          </section>
+
+          <section className="cents-trust-section" id="trust">
+            <div className="cents-trust-mark"><Shield size={25}/></div>
+            <div><b>Понятные условия — до начала общения</b><p>Читайте описание объявления, проверяйте детали и не отправляйте средства, пока не убедитесь, что условия вам подходят.</p></div>
+            <button type="button" onClick={() => setPublicInfoPage('faq')}>Частые вопросы <span>↗</span></button>
+          </section>
+             </button>
             </div>
             <button type="button" className="cents-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
               <Shield size={31}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
