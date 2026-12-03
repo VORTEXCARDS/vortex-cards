@@ -5235,3 +5235,46 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 }
 .ref-info-page{background:#061f4a!important}
 .ref-menu-popover{background:#061f49!important}
+
+
+/* Deep ion-blue correction: darker surfaces, saturated blue, no pale-blue wash */
+.ref-landing{
+  background:linear-gradient(180deg,#00051f 0%,#000a3d 54%,#00051f 100%)!important;
+}
+.ref-landing:before{
+  background:
+    linear-gradient(145deg,transparent 19%,rgba(0,35,190,.18) 19.2%,transparent 20.1%),
+    linear-gradient(145deg,transparent 42%,rgba(0,48,220,.20) 42.2%,transparent 43.2%),
+    linear-gradient(145deg,transparent 72%,rgba(0,38,190,.18) 72.2%,transparent 73.2%)!important;
+}
+.ref-header{
+  background:linear-gradient(90deg,#00051e 0%,#000b45 58%,#00051e 100%)!important;
+  border-bottom-color:#123dff!important;
+}
+.ref-menu-button,.ref-exchange-button,.ref-language{
+  background:linear-gradient(145deg,#07165f 0%,#030b38 100%)!important;
+  border-color:#173cff!important;
+}
+.ref-hero{
+  background:linear-gradient(115deg,#030b3e 0%,#07165f 54%,#020a39 100%)!important;
+  box-shadow:inset 0 0 28px rgba(17,48,255,.13),0 0 18px rgba(13,42,255,.12)!important;
+  border-color:#153cff!important;
+}
+.ref-hero:before{
+  background:
+    linear-gradient(137deg,transparent 51%,rgba(20,49,255,.20) 51.2%,rgba(0,77,255,.28) 51.5%,transparent 52.1%),
+    linear-gradient(137deg,transparent 63%,rgba(20,49,255,.18) 63.2%,rgba(0,77,255,.24) 63.6%,transparent 64.2%),
+    linear-gradient(137deg,transparent 79%,rgba(20,49,255,.16) 79.2%,rgba(0,77,255,.20) 79.6%,transparent 80.2%)!important;
+}
+.ref-action-card{
+  background:linear-gradient(115deg,#06134f 0%,#091d70 100%)!important;
+  border-color:#173cff!important;
+  box-shadow:inset 0 0 18px rgba(17,48,255,.12)!important;
+}
+.ref-action-icon{background:linear-gradient(145deg,#0929a0,#06165d)!important}
+.ref-trust-strip{
+  background:linear-gradient(105deg,#06134f 0%,#091d70 58%,#0a247e 100%)!important;
+  border-color:#1744ff!important;
+  box-shadow:inset 0 0 18px rgba(17,48,255,.14)!important;
+}
+.ref-info-page,.ref-menu-popover{background:#050f48!important;border-color:#173cff!important}
