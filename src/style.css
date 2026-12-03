@@ -5394,3 +5394,74 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 }
 .app-shell .overview-hero h2 span,.app-shell .overview-kicker,
 .app-shell .eyebrow,.app-shell .section-kicker{color:#00d9f5!important}
+
+
+/* DARKER ION BLUE — deepen both public site and signed-in app without changing layout */
+.public-shell.cents-landing.ref-landing{
+  background:linear-gradient(180deg,#000014 0%,#000326 54%,#000014 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-header{
+  background:linear-gradient(90deg,#000014 0%,#00052c 52%,#000014 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-menu-button,
+.public-shell.cents-landing.ref-landing .ref-exchange-button,
+.public-shell.cents-landing.ref-landing .ref-language{
+  background:linear-gradient(145deg,#020936 0%,#00051f 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-hero{
+  background:linear-gradient(112deg,#010322 0%,#030944 52%,#010322 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card{
+  background:linear-gradient(110deg,#010528 0%,#030a3d 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-icon{
+  background:linear-gradient(145deg,#06136b,#020936)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-trust-strip{
+  background:linear-gradient(105deg,#010528 0%,#030a3d 100%)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-info-page,
+.public-shell.cents-landing.ref-landing .ref-menu-popover{
+  background:#010528!important;
+}
+.app-shell{
+  --bg:#000014;--bg2:#000326;--panel:#02052e;--panel2:#050b45;
+  --vortex-bg:#000014;--vortex-panel:#02052e;--vortex-panel-deep:#010322;
+  background:linear-gradient(180deg,#000014 0%,#000326 52%,#000014 100%)!important;
+}
+.app-shell .topbar{
+  background:linear-gradient(90deg,#000014 0%,#00052c 52%,#000014 100%)!important;
+}
+.app-shell .sidebar,.app-shell .mobile-menu,.app-shell .side-menu,.app-shell .menu-panel{
+  background:#00021e!important;
+}
+.app-shell .nav-item.active{
+  background:linear-gradient(100deg,#050d50,#02062b)!important;
+}
+.app-shell .panel,.app-shell .card,.app-shell .stat,.app-shell .quick,
+.app-shell .balance-panel,.app-shell .listing,.app-shell .admin-card,
+.app-shell .settings-card,.app-shell .profile-card,.app-shell .account-section,
+.app-shell .games-panel,.app-shell .support-center,.app-shell .support-form,
+.app-shell .wanted-card,.app-shell .memory-card,.app-shell .market-card-compact,
+.app-shell .community-chat-panel,.app-shell .micro-hero,.app-shell .wanted-hero,
+.app-shell .rare-hero,.app-shell .referral-panel,.app-shell .profile-summary-card,
+.app-shell .profile-settings-panel,.app-shell .account-stat,.app-shell .admin-section{
+  background:linear-gradient(135deg,#02052e 0%,#050b45 100%)!important;
+}
+.app-shell .hero,.app-shell .overview-hero,.app-shell .public-overview-hero{
+  background:linear-gradient(115deg,#010322 0%,#030944 54%,#010322 100%)!important;
+}
+.app-shell .hero-card,.app-shell .owned-card,.app-shell .quick-card{
+  background:linear-gradient(135deg,#020735,#050d50)!important;
+}
+.app-shell input,.app-shell select,.app-shell textarea,.app-shell .input,
+.app-shell .field,.app-shell .search-input{
+  background:#00021c!important;
+}
+.app-shell .action-icon,.app-shell .stat-icon,.app-shell .quick-icon,
+.app-shell .balance-icon,.app-shell .ref-icon,.app-shell .overview-feature-icon{
+  background:linear-gradient(145deg,#07115b,#02062b)!important;
+}
+.app-shell .badge,.app-shell .tag,.app-shell .chip,.app-shell .status-pill,.app-shell .fee{
+  background:#030936!important;
+}
