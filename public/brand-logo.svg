@@ -1,21 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ — надёжный обмен">
   <defs>
-    <linearGradient id="ring" x1="35" y1="35" x2="265" y2="265" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#42d5cf"/>
-      <stop offset=".52" stop-color="#159b9a"/>
-      <stop offset="1" stop-color="#236b70"/>
+    <linearGradient id="ring" x1="40" y1="40" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70e0d5"/>
+      <stop offset=".55" stop-color="#25b7c1"/>
+      <stop offset="1" stop-color="#176b91"/>
     </linearGradient>
-    <linearGradient id="gold" x1="92" y1="72" x2="210" y2="228" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f3d58b"/>
-      <stop offset=".5" stop-color="#d5a94f"/>
-      <stop offset="1" stop-color="#a9782d"/>
+    <linearGradient id="gold" x1="100" y1="100" x2="205" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4d58a"/>
+      <stop offset="1" stop-color="#c69a48"/>
     </linearGradient>
   </defs>
-  <circle cx="150" cy="150" r="119" fill="#07172a" stroke="#16384a" stroke-width="2"/>
-  <circle cx="150" cy="150" r="104" fill="none" stroke="url(#ring)" stroke-width="7"/>
-  <circle cx="150" cy="150" r="87" fill="#0b2035" stroke="#28485a" stroke-width="1.5"/>
-  <path d="M150 46a104 104 0 0 1 90 52" fill="none" stroke="#65d8c9" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  <path d="M150 254a104 104 0 0 1-90-52" fill="none" stroke="#65d8c9" stroke-width="3" stroke-linecap="round" opacity=".45"/>
-  <text x="150" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="132" font-weight="600" fill="url(#gold)">¢</text>
-  <path d="M220 78l12 12" stroke="#d7b66d" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="132" fill="#07182d" stroke="#1c3b55" stroke-width="3"/>
+  <circle cx="150" cy="150" r="116" fill="#0b2036" stroke="url(#ring)" stroke-width="7"/>
+  <path d="M70 91a101 101 0 0 1 155-14" fill="none" stroke="#55d1ca" stroke-width="8" stroke-linecap="round"/>
+  <path d="m214 57 22 18-28 5" fill="none" stroke="#55d1ca" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M230 209a101 101 0 0 1-155 14" fill="none" stroke="#238eaa" stroke-width="8" stroke-linecap="round"/>
+  <path d="m86 243-22-18 28-5" fill="none" stroke="#238eaa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="150" r="76" fill="#102b43" stroke="#294e64" stroke-width="2"/>
+  <text x="150" y="164" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="73" font-weight="800" letter-spacing="-5" fill="#f1f6fb">100<tspan fill="url(#gold)">¢</tspan></text>
+  <path d="M112 188h76" stroke="#55d1ca" stroke-width="3" stroke-linecap="round" opacity=".75"/>
 </svg>
