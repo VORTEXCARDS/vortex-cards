@@ -20,6 +20,27 @@ const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches 
 const authStorageKey = isStandaloneApp ? 'vortex-unit-installed-app-auth' : 'sb-rrpjzfaqmkrawvtvpqfm-auth-token'
 const supabase = createClient(supabaseUrl, supabaseKey, { auth: { storageKey: authStorageKey } })
 
+
+function BrandLogo({ className = '' }) {
+  return <svg className={className} viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="brand-coin" cx="48%" cy="34%" r="72%"><stop stopColor="#12395d"/><stop offset=".62" stopColor="#082344"/><stop offset="1" stopColor="#03132d"/></radialGradient>
+      <linearGradient id="brand-cyan" x1="40" y1="35" x2="260" y2="265" gradientUnits="userSpaceOnUse"><stop stopColor="#25f5ff"/><stop offset=".48" stopColor="#00b9f2"/><stop offset="1" stopColor="#087bd0"/></linearGradient>
+      <linearGradient id="brand-gold" x1="118" y1="105" x2="190" y2="205" gradientUnits="userSpaceOnUse"><stop stopColor="#ffe99b"/><stop offset="1" stopColor="#d5a23e"/></linearGradient>
+    </defs>
+    <circle cx="150" cy="150" r="145" fill="#020d22" stroke="#06365c" strokeWidth="5"/>
+    <circle cx="150" cy="150" r="132" fill="url(#brand-coin)" stroke="url(#brand-cyan)" strokeWidth="7"/>
+    <circle cx="150" cy="150" r="116" fill="none" stroke="#0879a9" strokeWidth="2" opacity=".75"/>
+    <circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" strokeWidth="2"/>
+    <path d="M61 139 A99 99 0 0 1 213 70" fill="none" stroke="url(#brand-cyan)" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M190 38 L263 79 L190 96 Q204 72 190 38Z" fill="#12e7fa" stroke="#42f6ff" strokeWidth="1.5"/>
+    <path d="M239 162 A99 99 0 0 1 87 230" fill="none" stroke="url(#brand-cyan)" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M110 263 L37 222 L111 204 Q97 230 110 263Z" fill="#079fe8" stroke="#20d9f4" strokeWidth="1.5"/>
+    <text x="150" y="166" textAnchor="middle" fontFamily="Arial,Helvetica,sans-serif" fontSize="72" fontStyle="italic" fontWeight="800" letterSpacing="-5" fill="#f5f9ff">100<tspan fill="url(#brand-gold)">¢</tspan></text>
+    <path d="M111 190h78" stroke="#20e5f7" strokeWidth="3.5" strokeLinecap="round"/>
+  </svg>
+}
+
 function App() {
   const [tab, setTab] = useState('home')
   const [rareView, setRareView] = useState('gallery')
@@ -2646,7 +2667,7 @@ function App() {
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
-        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" />
+        <BrandLogo className="brand-coin brand-symbol-img" />
         <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
@@ -2705,7 +2726,7 @@ function App() {
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
               <div className="overview-core">
-                <img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=8" alt="100¢ЕНТОВ"/>
+                <BrandLogo className="overview-logo" />
               </div>
             </div>
           </section>
@@ -2974,7 +2995,7 @@ function App() {
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><BrandLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -2987,7 +3008,7 @@ function App() {
         <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
           {menu ? <X size={25}/> : <Menu size={25}/>}
         </button>
-        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="brand-mark"><BrandLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="top-actions public-top-actions">
           <div className="exchange-from-badge"><b>{t("Обмен от $1")}</b></div>
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
@@ -3036,7 +3057,7 @@ function App() {
           <div className="overview-visual" aria-label="Логотип 100¢ЕНТОВ">
             <div className="overview-orbit orbit-a"/>
             <div className="overview-orbit orbit-b"/>
-            <div className="overview-core"><img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=8" alt="100¢ЕНТОВ"/></div>
+            <div className="overview-core"><BrandLogo className="overview-logo" /></div>
           </div>
         </section>
         <section className="overview-intro">
