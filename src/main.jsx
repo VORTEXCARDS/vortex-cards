@@ -2665,7 +2665,7 @@ function App() {
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
-        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=7" alt="" />
+        <img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" />
         <span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span>
       </div>
       <div className="top-actions">
@@ -2724,7 +2724,7 @@ function App() {
               <div className="overview-orbit orbit-a"/>
               <div className="overview-orbit orbit-b"/>
               <div className="overview-core">
-                <img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=7" alt="100¢ЕНТОВ"/>
+                <img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=8" alt="100¢ЕНТОВ"/>
               </div>
             </div>
           </section>
@@ -2993,7 +2993,7 @@ function App() {
     </div>
   </div>
 
-  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=7" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
+  if (authLoading) return <div className="public-loading"><div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div><p>Проверяем вход в аккаунт...</p></div>
 
   if (!user) {
     const openPublicAuth = mode => {
@@ -3006,7 +3006,7 @@ function App() {
         <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
           {menu ? <X size={25}/> : <Menu size={25}/>}
         </button>
-        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=7" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="brand-mark"><img className="brand-coin brand-symbol-img" src="/vortex-cards/brand-logo.svg?v=8" alt="" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="top-actions public-top-actions">
           <div className="exchange-from-badge"><b>{t("Обмен от $1")}</b></div>
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
@@ -3035,7 +3035,7 @@ function App() {
             </div>
           </>}
         </section> : <>
-        <div className="page-head public-page-head">
+        <div className="page-head public-page-head reference-page-head">
           <div><div className="eyebrow">100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</div><h1>Обзор</h1></div>
         </div>
         <section className="overview-hero public-overview-hero">
@@ -3055,7 +3055,7 @@ function App() {
           <div className="overview-visual" aria-label="Логотип 100¢ЕНТОВ">
             <div className="overview-orbit orbit-a"/>
             <div className="overview-orbit orbit-b"/>
-            <div className="overview-core"><img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=7" alt="100¢ЕНТОВ"/></div>
+            <div className="overview-core"><img className="overview-logo" src="/vortex-cards/brand-logo.svg?v=8" alt="100¢ЕНТОВ"/></div>
           </div>
         </section>
         <section className="overview-intro">
