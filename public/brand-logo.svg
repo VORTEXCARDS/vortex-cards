@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ — надёжный обмен">
   <defs>
-    <linearGradient id="ring" x1="40" y1="40" x2="260" y2="260" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#70e0d5"/>
-      <stop offset=".55" stop-color="#25b7c1"/>
-      <stop offset="1" stop-color="#176b91"/>
+    <linearGradient id="a" x1="45" y1="35" x2="255" y2="265" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54e3ed"/><stop offset=".52" stop-color="#169fc8"/><stop offset="1" stop-color="#17618e"/>
     </linearGradient>
-    <linearGradient id="gold" x1="100" y1="100" x2="205" y2="205" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f4d58a"/>
-      <stop offset="1" stop-color="#c69a48"/>
+    <linearGradient id="g" x1="112" y1="104" x2="192" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe39a"/><stop offset="1" stop-color="#c89a43"/>
     </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <circle cx="150" cy="150" r="132" fill="#07182d" stroke="#1c3b55" stroke-width="3"/>
-  <circle cx="150" cy="150" r="116" fill="#0b2036" stroke="url(#ring)" stroke-width="7"/>
-  <path d="M70 91a101 101 0 0 1 155-14" fill="none" stroke="#55d1ca" stroke-width="8" stroke-linecap="round"/>
-  <path d="m214 57 22 18-28 5" fill="none" stroke="#55d1ca" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M230 209a101 101 0 0 1-155 14" fill="none" stroke="#238eaa" stroke-width="8" stroke-linecap="round"/>
-  <path d="m86 243-22-18 28-5" fill="none" stroke="#238eaa" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="150" cy="150" r="76" fill="#102b43" stroke="#294e64" stroke-width="2"/>
-  <text x="150" y="164" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="73" font-weight="800" letter-spacing="-5" fill="#f1f6fb">100<tspan fill="url(#gold)">¢</tspan></text>
-  <path d="M112 188h76" stroke="#55d1ca" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <circle cx="150" cy="150" r="137" fill="#06152b" stroke="#173957" stroke-width="4"/>
+  <circle cx="150" cy="150" r="119" fill="#0a2039" stroke="url(#a)" stroke-width="7"/>
+  <path d="M65 111A101 101 0 0 1 224 75" fill="none" stroke="url(#a)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="m205 52 29 22-34 7" fill="none" stroke="#42d9e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M235 189A101 101 0 0 1 76 225" fill="none" stroke="#168fbd" stroke-width="12" stroke-linecap="round"/>
+  <path d="m95 247-30-22 34-7" fill="none" stroke="#27b9d5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="150" r="77" fill="#102b47" stroke="#2b5a77" stroke-width="2"/>
+  <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" letter-spacing="-5" fill="#f1f7fc">100<tspan fill="url(#g)">¢</tspan></text>
+  <path d="M111 190h78" stroke="#3ccbd8" stroke-width="3" stroke-linecap="round"/>
 </svg>
