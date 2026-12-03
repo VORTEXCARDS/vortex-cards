@@ -3058,11 +3058,7 @@ function App() {
             </div>
           </>}
         </section> : <>
-          <section className="cents-hero-v2">
-            <div className="cents-hero-grid" aria-hidden="true"/>
-            <div className="cents-hero-copy-v2">
-              <div className="cents-overline"><i/> НЕБОЛЬШИЕ СУММЫ. БОЛЬШИЕ ВОЗМОЖНОСТИ.</div>
-              <div className="cents-h          <section className="cents-hero-v2 cents-reference-hero">
+          <section className="cents-hero-v2 cents-reference-hero">
             <div className="cents-hero-grid" aria-hidden="true"/>
             <div className="cents-hero-copy-v2">
               <div className="cents-overline"><i/> 100¢ЕНТОВ · ЦИФРОВАЯ ПЛАТФОРМА</div>
@@ -3103,7 +3099,11 @@ function App() {
               <Shield size={31}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
             </button>
           </section>
-rand"><PublicCentLogo className="cents-footer-logo"/><div><b>100<span>¢</span>ЕНТОВ</b><small>МАЛЕНЬКИЕ СУММЫ. ПОНЯТНЫЙ ОБМЕН.</small></div></div>
+          {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
+        </>}
+      </main>
+      <footer className="public-footer cents-footer-v2">
+        <div className="cents-footer-brand"><PublicCentLogo className="cents-footer-logo"/><div><b>100<span>¢</span>ЕНТОВ</b><small>МАЛЕНЬКИЕ СУММЫ. ПОНЯТНЫЙ ОБМЕН.</small></div></div>
         <p>Платформа объявлений для небольших обменов криптовалюты.</p>
         <nav className="public-footer-links" aria-label="Информация">
           <button type="button" onClick={() => setPublicFooterOpen(v => v === 'contacts' ? '' : 'contacts')}>Контакты</button>
