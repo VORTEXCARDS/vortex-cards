@@ -4153,3 +4153,69 @@ body{
  .cents-landing .cents-bottom-trust span{font-size:11px!important}
  .cents-landing .cents-bottom-trust strong{font-size:27px!important}
 }
+
+
+/* Final color and scale correction: deep midnight navy with restrained cyan accents. */
+.cents-landing{
+  background:radial-gradient(ellipse at 78% 7%,#05254b 0,transparent 34%),linear-gradient(145deg,#01091a 0%,#020e25 58%,#01091b 100%)!important;
+}
+.cents-landing:before{
+  opacity:.22!important;
+  background:repeating-linear-gradient(145deg,transparent 0 230px,#006bb51a 232px,#00cfff0c 234px,transparent 240px 430px)!important;
+}
+.cents-topbar{
+  background:linear-gradient(110deg,#020d20f5,#03132af5 55%,#010a1cf5)!important;
+  border-bottom-color:#07517f!important;
+}
+.cents-menu-button{
+  background:linear-gradient(145deg,#061d39,#031329)!important;
+  border-color:#07517d!important;
+  color:#eaf8ff!important;
+  box-shadow:inset 0 0 14px #008acb12!important;
+}
+.cents-exchange{
+  background:linear-gradient(145deg,#031a34,#04142a)!important;
+  color:#16dff2!important;
+  border-color:#00a9d5!important;
+  box-shadow:0 0 12px #00cfff18!important;
+}
+.cents-language{
+  background:#03142b!important;
+  border-color:#07517d!important;
+}
+.cents-hero{
+  background:radial-gradient(ellipse at 78% 45%,#06376566 0,transparent 39%),linear-gradient(115deg,#020e27 0%,#031735 58%,#020d25 100%)!important;
+  border-color:#0877b7!important;
+}
+.cents-hero:before{
+  background:repeating-linear-gradient(135deg,transparent 0 210px,#006eb51a 212px,#00cfff0e 214px,transparent 220px 390px)!important;
+}
+.cents-hero:after{opacity:.10!important}
+.cents-emblem{
+  width:min(320px,27vw)!important;
+  background:radial-gradient(circle at 45% 40%,#082447,#010b1d 75%)!important;
+  border-color:#00bce8!important;
+  box-shadow:0 0 0 8px #006eaa30,0 0 25px 5px #00bde955,inset 0 0 25px #007dbb30!important;
+}
+.cents-emblem svg{overflow:visible!important}
+.cents-feature{
+  background:linear-gradient(110deg,#020f29,#031632)!important;
+  border-color:#10517f!important;
+  box-shadow:inset 0 0 18px #0077b20a!important;
+}
+.cents-feature-icon{
+  background:linear-gradient(145deg,#06304a,#041d37)!important;
+  border:1px solid #075c80!important;
+  color:#10d9ed!important;
+  box-shadow:inset 0 0 15px #00a9d51a!important;
+}
+.cents-bottom-trust{
+  background:linear-gradient(105deg,#031b37,#03142d 70%,#041b37)!important;
+  border-color:#0879ac!important;
+  box-shadow:inset 0 0 20px #00a9d510!important;
+}
+@media(max-width:760px){
+ .cents-emblem{width:clamp(180px,45vw,230px)!important}
+ .cents-hero{background:linear-gradient(115deg,#020d25 0%,#03152f 58%,#020c22 100%)!important}
+ .cents-feature-icon{background:linear-gradient(145deg,#06304a,#041b33)!important}
+}
