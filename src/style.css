@@ -5189,3 +5189,49 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
  .ref-hero h1{font-size:32px!important}
  .ref-primary-button,.ref-secondary-button{font-size:11px!important}
 }
+
+
+/* Richer saturated midnight-blue palette */
+.ref-landing{
+  background:
+    radial-gradient(ellipse at 76% 32%,rgba(0,105,220,.24),transparent 39%),
+    radial-gradient(ellipse at 9% 82%,rgba(0,73,177,.20),transparent 40%),
+    linear-gradient(180deg,#000923 0%,#00143b 55%,#000b2b 100%)!important;
+}
+.ref-landing:before{
+  background:
+    linear-gradient(145deg,transparent 19%,rgba(0,100,232,.22) 19.2%,transparent 20.1%),
+    linear-gradient(145deg,transparent 42%,rgba(0,117,255,.27) 42.2%,transparent 43.2%),
+    linear-gradient(145deg,transparent 72%,rgba(0,110,242,.23) 72.2%,transparent 73.2%)!important;
+}
+.ref-header{
+  background:linear-gradient(90deg,#000a27 0%,#00163e 58%,#000a27 100%)!important;
+  border-bottom-color:#087ed0!important;
+}
+.ref-menu-button{background:linear-gradient(145deg,#0a326c,#061f4b)!important}
+.ref-exchange-button{background:linear-gradient(110deg,#082e62,#06234e)!important}
+.ref-language{background:linear-gradient(120deg,#0b2b5d,#071f49)!important}
+.ref-hero{
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(0,126,230,.30),transparent 39%),
+    linear-gradient(115deg,#041b49 0%,#062958 54%,#031b47 100%)!important;
+  box-shadow:0 0 24px #0076cf2e,inset 0 0 30px #0076cf20!important;
+}
+.ref-hero:before{
+  background:
+    linear-gradient(137deg,transparent 51%,rgba(0,105,226,.26) 51.2%,rgba(0,179,255,.48) 51.5%,transparent 52.1%),
+    linear-gradient(137deg,transparent 63%,rgba(0,111,238,.24) 63.2%,rgba(0,185,255,.38) 63.6%,transparent 64.2%),
+    linear-gradient(137deg,transparent 79%,rgba(0,108,235,.22) 79.2%,rgba(0,179,255,.32) 79.6%,transparent 80.2%)!important;
+}
+.ref-action-card{
+  background:linear-gradient(115deg,#062657 0%,#08336a 100%)!important;
+  border-color:#078edc!important;
+  box-shadow:inset 0 0 22px #0077d326,0 0 14px #006dbb18!important;
+}
+.ref-action-icon{background:linear-gradient(145deg,#087eae,#075080)!important}
+.ref-trust-strip{
+  background:linear-gradient(105deg,#062b5b,#07356b 58%,#084078)!important;
+  box-shadow:inset 0 0 23px #0085cb27,0 0 15px #008ed324!important;
+}
+.ref-info-page{background:#061f4a!important}
+.ref-menu-popover{background:#061f49!important}
