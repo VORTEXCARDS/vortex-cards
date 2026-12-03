@@ -3010,9 +3010,7 @@ function App() {
         </button>
         <div className="brand-mark"><BrandLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="top-actions public-top-actions">
-          <div className="exchange-from-badge"><b>{t("Обмен от $1")}</b></div>
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
-          <span className="status"><i/> ONLINE</span>
         </div>
         {menu && <div className="public-menu-popover">
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
@@ -3041,7 +3039,7 @@ function App() {
           <div className="overview-hero-glow overview-glow-one"/>
           <div className="overview-hero-glow overview-glow-two"/>
           <div className="overview-hero-content">
-            <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> ЦИФРОВАЯ ПЛАТФОРМА</div>
+            <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> МИКРООБМЕН</div>
             <h2>Маленькие суммы.<br/><span>Понятный обмен.</span></h2>
             <p>Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.</p>
             <div className="overview-minimum">Обмен от <strong>$1</strong></div>
