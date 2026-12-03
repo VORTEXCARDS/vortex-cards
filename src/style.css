@@ -3036,3 +3036,60 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
   .overview-feature-copy small{font-size:13px!important}
   .overview-bottom{min-height:78px!important;height:78px!important}
 }
+
+
+/* Exact reference composition for the compact tablet viewport */
+@media(max-width:760px){
+  .overview-hero.public-overview-hero,
+  .overview-hero{
+    grid-template-columns:minmax(0,1.28fr) minmax(138px,.72fr)!important;
+    min-height:320px!important;
+    height:auto!important;
+    padding:20px 18px!important;
+    gap:4px!important;
+    border-radius:22px!important;
+    background:
+      radial-gradient(ellipse at 78% 50%,#07518a 0%,#062b58 28%,transparent 61%),
+      radial-gradient(ellipse at 0% 100%,#07396e 0%,transparent 48%),
+      linear-gradient(112deg,#03122f 0%,#061c3d 57%,#03132f 100%)!important;
+  }
+  .overview-hero:before,.public-overview-hero:before{
+    background:
+      linear-gradient(145deg,transparent 0 37%,#00b8f01c 37.15%,transparent 37.7%),
+      linear-gradient(145deg,transparent 0 66%,#00a9ed27 66.15%,transparent 66.7%),
+      linear-gradient(145deg,transparent 0 83%,#00b8ef1d 83.15%,transparent 83.7%),
+      radial-gradient(circle,#21c9ee 1px,transparent 1.85px)!important;
+    background-size:auto,auto,auto,9px 9px!important;
+    background-position:center,center,center,76% 3%!important;
+    -webkit-mask-image:radial-gradient(ellipse 48% 78% at 82% 48%,#000 0%,#000 48%,transparent 100%)!important;
+    mask-image:radial-gradient(ellipse 48% 78% at 82% 48%,#000 0%,#000 48%,transparent 100%)!important;
+    opacity:.48!important;
+  }
+  .overview-hero-content{max-width:none!important;min-width:0!important}
+  .overview-kicker{font-size:10px!important;letter-spacing:1.25px!important;gap:6px!important}
+  .overview-hero h2{font-size:clamp(27px,5.8vw,42px)!important;line-height:1.04!important;letter-spacing:-1.2px!important;margin:17px 0 10px!important}
+  .overview-hero-content>p{font-size:12px!important;line-height:1.45!important;max-width:100%!important}
+  .overview-minimum{font-size:18px!important;margin-top:13px!important}
+  .overview-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;margin-top:13px!important}
+  .overview-actions button{flex:1 1 0!important;min-width:0!important;min-height:48px!important;padding:0 7px!important;font-size:10px!important;gap:5px!important;white-space:nowrap!important}
+  .overview-actions button svg{width:16px!important;height:16px!important;flex:0 0 auto!important}
+  .overview-trust-line{font-size:9px!important;line-height:1.35!important;margin-top:11px!important;gap:6px!important;white-space:normal!important}
+  .overview-trust-line svg{width:15px!important;height:15px!important;flex:0 0 auto!important}
+  .overview-visual{min-height:0!important;height:100%!important;margin:0!important;display:grid!important;place-items:center!important}
+  .overview-core{width:clamp(135px,25vw,190px)!important;height:clamp(135px,25vw,190px)!important}
+  .overview-logo{filter:drop-shadow(0 0 22px #00dfff77)!important}
+  .overview-orbit{width:clamp(170px,34vw,230px)!important;height:clamp(95px,19vw,132px)!important}
+  .overview-orbit.orbit-b{width:clamp(185px,37vw,245px)!important;height:clamp(105px,21vw,145px)!important}
+}
+@media(max-width:470px){
+  .overview-hero.public-overview-hero,.overview-hero{
+    grid-template-columns:minmax(0,1.2fr) minmax(112px,.8fr)!important;
+    min-height:300px!important;
+    padding:17px 12px!important;
+  }
+  .overview-hero h2{font-size:clamp(24px,5.8vw,30px)!important}
+  .overview-kicker{font-size:8px!important;letter-spacing:.8px!important}
+  .overview-hero-content>p{font-size:10px!important}
+  .overview-actions button{font-size:8px!important;padding:0 3px!important}
+  .overview-core{width:clamp(108px,27vw,135px)!important;height:clamp(108px,27vw,135px)!important}
+}
