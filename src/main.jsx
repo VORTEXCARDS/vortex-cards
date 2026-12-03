@@ -43,12 +43,17 @@ function BrandLogo({ className = '' }) {
 
 function PublicCentLogo({ className = '' }) {
   return <svg className={className} viewBox="0 0 120 120" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#00f4ef"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient></defs>
-    <circle cx="60" cy="60" r="49" fill="#03152d" stroke="url(#public-cent-ring)" strokeWidth="5"/>
-    <circle cx="60" cy="60" r="40" fill="none" stroke="#00c9ef" strokeWidth="2" opacity=".7"/>
-    <path d="M7 37h22M1 48h25M8 59h18" stroke="#00dff2" strokeWidth="4" strokeLinecap="round" opacity=".9"/>
-    <text x="60" y="82" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="75" fontWeight="800" fill="#ffc83d">¢</text>
-    <path d="M33 20Q60 2 87 20" fill="none" stroke="#00e6f3" strokeWidth="3" strokeLinecap="round" opacity=".9"/>
+    <defs>
+      <linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#13f4ff"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient>
+      <filter id="public-cent-glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="60" cy="60" r="52" fill="#03152d" stroke="url(#public-cent-ring)" strokeWidth="4"/>
+    <circle cx="60" cy="60" r="45" fill="none" stroke="#00c9ef" strokeWidth="2" opacity=".65"/>
+    <path d="M25 56A37 37 0 0 1 86 28" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
+    <path d="M78 16L101 30L75 35Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
+    <path d="M95 64A37 37 0 0 1 34 92" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
+    <path d="M42 104L19 90L45 85Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
+    <text x="60" y="67" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="23" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc83d">¢</tspan></text>
   </svg>
 }
 
