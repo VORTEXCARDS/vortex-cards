@@ -1,18 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ">
 <defs>
  <radialGradient id="coin" cx="48%" cy="34%" r="72%"><stop stop-color="#12395d"/><stop offset=".62" stop-color="#082344"/><stop offset="1" stop-color="#03132d"/></radialGradient>
- <linearGradient id="cyan" x1="40" y1="35" x2="260" y2="265" gradientUnits="userSpaceOnUse"><stop stop-color="#25f5ff"/><stop offset=".48" stop-color="#00b9f2"/><stop offset="1" stop-color="#087bd0"/></linearGradient>
+ <linearGradient id="cyan" x1="40" y1="35" x2="260" y2="265" gradientUnits="userSpaceOnUse"><stop stop-color="#8afaff"/><stop offset=".35" stop-color="#00e5f7"/><stop offset=".72" stop-color="#00a9d8"/><stop offset="1" stop-color="#087bd0"/></linearGradient>
+ <linearGradient id="rim" x1="32" y1="24" x2="270" y2="278" gradientUnits="userSpaceOnUse"><stop stop-color="#8afaff"/><stop offset=".28" stop-color="#087da5"/><stop offset=".62" stop-color="#00d9e9"/><stop offset="1" stop-color="#06466f"/></linearGradient>
  <linearGradient id="gold" x1="118" y1="105" x2="190" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe99b"/><stop offset="1" stop-color="#d5a23e"/></linearGradient>
- <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 .78 0 0 0 0 1 0 0 0 1 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></filter>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 .78 0 0 0 0 1 0 0 0 1 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="150" cy="150" r="145" fill="#020d22" stroke="#06365c" stroke-width="5"/>
-<circle cx="150" cy="150" r="132" fill="url(#coin)" stroke="url(#cyan)" stroke-width="7" filter="url(#glow)"/>
-<circle cx="150" cy="150" r="116" fill="none" stroke="#0879a9" stroke-width="2" opacity=".75"/>
+<!-- Dark coin body and precision-machined outer rim -->
+<circle cx="150" cy="150" r="146" fill="#020d22" stroke="#06365c" stroke-width="4"/>
+<circle cx="150" cy="150" r="139" fill="none" stroke="#0a5274" stroke-width="1.5" opacity=".8"/>
+<circle cx="150" cy="150" r="132" fill="url(#coin)" stroke="url(#rim)" stroke-width="7" filter="url(#glow)"/>
+<circle cx="150" cy="150" r="122" fill="none" stroke="#2ceafa" stroke-width="1" opacity=".42"/>
+<!-- Fine radial calibration marks -->
+<g stroke="#38dff0" stroke-linecap="round" opacity=".62">
+ <path d="M150 13v8 M150 279v8 M13 150h8 M279 150h8" stroke-width="2.5"/>
+ <path d="M53 53l6 6 M241 241l6 6 M247 53l-6 6 M59 241l-6 6" stroke-width="2"/>
+ <path d="M91 25l2 6 M207 269l2 6 M25 91l6 2 M269 207l6 2 M209 25l-2 6 M91 269l2-6 M275 91l-6 2 M25 209l6-2" stroke-width="1.4" opacity=".7"/>
+</g>
+<!-- Small illuminated orbit points -->
+<g fill="#72f7ff" filter="url(#softGlow)">
+ <circle cx="150" cy="13" r="2.5"/><circle cx="287" cy="150" r="2.5"/>
+ <circle cx="150" cy="287" r="2.5"/><circle cx="13" cy="150" r="2.5"/>
+</g>
+<circle cx="150" cy="150" r="112" fill="none" stroke="#0879a9" stroke-width="1.5" opacity=".7" stroke-dasharray="2 7"/>
 <circle cx="150" cy="150" r="91" fill="#0b294a" stroke="#1b5b83" stroke-width="2"/>
+<circle cx="150" cy="150" r="84" fill="none" stroke="#1c7192" stroke-width="1" opacity=".42"/>
+<!-- Exchange arrows, retained as the central signature -->
 <path d="M61 139 A99 99 0 0 1 213 70" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
 <path d="M190 38 L263 79 L190 96 Q204 72 190 38Z" fill="#12e7fa" stroke="#42f6ff" stroke-width="1.5" filter="url(#glow)"/>
 <path d="M239 162 A99 99 0 0 1 87 230" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
 <path d="M110 263 L37 222 L111 204 Q97 230 110 263Z" fill="#079fe8" stroke="#20d9f4" stroke-width="1.5" filter="url(#glow)"/>
+<!-- Center medallion -->
 <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-style="italic" font-weight="800" letter-spacing="-5" fill="#f5f9ff">100<tspan fill="url(#gold)">¢</tspan></text>
-<path d="M111 190h78" stroke="#20e5f7" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M111 190h78" stroke="#20e5f7" stroke-width="3.5" stroke-linecap="round" filter="url(#softGlow)"/>
 </svg>
