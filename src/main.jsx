@@ -3025,6 +3025,8 @@ function App() {
         {menu && <nav className="ref-menu-popover" aria-label="Меню">
           <a href="#directions" onClick={() => setMenu(false)}>Продам / Куплю</a>
           <a href="#trust" onClick={() => setMenu(false)}>О платформе</a>
+          <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('terms') }}>Пользовательское соглашение</button>
+          <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('faq') }}>FAQ</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти</button>
           <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
         </nav>}
@@ -3088,10 +3090,6 @@ function App() {
           <button type="button" className="ref-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
             <Shield size={39}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
           </button>
-          <footer className="ref-footer">
-            <span>© 2026 100 ЦЕНТОВ</span>
-            <div><button type="button" onClick={() => setPublicInfoPage('terms')}>Пользовательское соглашение</button><button type="button" onClick={() => setPublicInfoPage('faq')}>FAQ</button></div>
-          </footer>
         </>}
       </main>
     </div>
