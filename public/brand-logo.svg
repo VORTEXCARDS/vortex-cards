@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ — надёжный обмен">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="100¢ЕНТОВ">
   <defs>
-    <linearGradient id="a" x1="45" y1="35" x2="255" y2="265" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#54e3ed"/><stop offset=".52" stop-color="#169fc8"/><stop offset="1" stop-color="#17618e"/>
+    <linearGradient id="ring" x1="42" y1="30" x2="260" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19efff"/><stop offset=".48" stop-color="#00a9f5"/><stop offset="1" stop-color="#0874c9"/>
     </linearGradient>
-    <linearGradient id="g" x1="112" y1="104" x2="192" y2="204" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffe39a"/><stop offset="1" stop-color="#c89a43"/>
+    <linearGradient id="gold" x1="112" y1="104" x2="192" y2="204" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe59a"/><stop offset="1" stop-color="#d5a33e"/>
     </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <radialGradient id="disc" cx="50%" cy="35%" r="70%">
+      <stop stop-color="#12345a"/><stop offset="1" stop-color="#06172f"/>
+    </radialGradient>
+    <filter id="neon" x="-55%" y="-55%" width="210%" height="210%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 0.72  0 0 0 0 1  0 0 0 1 0" result="cyanGlow"/>
+      <feMerge><feMergeNode in="cyanGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <circle cx="150" cy="150" r="137" fill="#06152b" stroke="#173957" stroke-width="4"/>
-  <circle cx="150" cy="150" r="119" fill="#0a2039" stroke="url(#a)" stroke-width="7"/>
-  <path d="M65 111A101 101 0 0 1 224 75" fill="none" stroke="url(#a)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
-  <path d="m205 52 29 22-34 7" fill="none" stroke="#42d9e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M235 189A101 101 0 0 1 76 225" fill="none" stroke="#168fbd" stroke-width="12" stroke-linecap="round"/>
-  <path d="m95 247-30-22 34-7" fill="none" stroke="#27b9d5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="150" cy="150" r="77" fill="#102b47" stroke="#2b5a77" stroke-width="2"/>
-  <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" letter-spacing="-5" fill="#f1f7fc">100<tspan fill="url(#g)">¢</tspan></text>
-  <path d="M111 190h78" stroke="#3ccbd8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="143" fill="#020d22" stroke="#07345c" stroke-width="5"/>
+  <circle cx="150" cy="150" r="127" fill="url(#disc)" stroke="url(#ring)" stroke-width="8" filter="url(#neon)"/>
+  <circle cx="150" cy="150" r="109" fill="none" stroke="#0c5c89" stroke-width="2" opacity=".8"/>
+  <!-- Верхняя сплошная стрелка: движение по часовой стрелке -->
+  <path d="M65 133 A99 99 0 0 1 220 78" fill="none" stroke="url(#ring)" stroke-width="15" stroke-linecap="round" filter="url(#neon)"/>
+  <path d="M190 39 L258 76 L190 91 Q201 72 190 39Z" fill="#16eaff" filter="url(#neon)"/>
+  <!-- Нижняя сплошная стрелка: движение против часовой стрелки -->
+  <path d="M235 169 A99 99 0 0 1 80 222" fill="none" stroke="url(#ring)" stroke-width="15" stroke-linecap="round" filter="url(#neon)"/>
+  <path d="M109 260 L42 225 L110 207 Q99 226 109 260Z" fill="#079fe8" filter="url(#neon)"/>
+  <circle cx="150" cy="150" r="77" fill="#0b2543" stroke="#24658b" stroke-width="2"/>
+  <text x="150" y="166" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" letter-spacing="-5" fill="#f4f9ff">100<tspan fill="url(#gold)">¢</tspan></text>
+  <path d="M111 190h78" stroke="#21d9f4" stroke-width="3.5" stroke-linecap="round"/>
 </svg>
