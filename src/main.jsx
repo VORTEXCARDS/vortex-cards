@@ -41,6 +41,17 @@ function BrandLogo({ className = '' }) {
   </svg>
 }
 
+function PublicCentLogo({ className = '' }) {
+  return <svg className={className} viewBox="0 0 120 120" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#00f4ef"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient></defs>
+    <circle cx="60" cy="60" r="49" fill="#03152d" stroke="url(#public-cent-ring)" strokeWidth="5"/>
+    <circle cx="60" cy="60" r="40" fill="none" stroke="#00c9ef" strokeWidth="2" opacity=".7"/>
+    <path d="M7 37h22M1 48h25M8 59h18" stroke="#00dff2" strokeWidth="4" strokeLinecap="round" opacity=".9"/>
+    <text x="60" y="82" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="75" fontWeight="800" fill="#ffc83d">¢</text>
+    <path d="M33 20Q60 2 87 20" fill="none" stroke="#00e6f3" strokeWidth="3" strokeLinecap="round" opacity=".9"/>
+  </svg>
+}
+
 function App() {
   const [tab, setTab] = useState('home')
   const [rareView, setRareView] = useState('gallery')
@@ -3008,7 +3019,7 @@ function App() {
         <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
           {menu ? <X size={25}/> : <Menu size={25}/>}
         </button>
-        <div className="brand-mark"><BrandLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
+        <div className="brand-mark"><PublicCentLogo className="brand-coin brand-symbol-img" /><span className="brand-wordmark">100<span className="brand-cent">¢</span>ЕНТОВ</span></div>
         <div className="top-actions public-top-actions">
           <label className="language-picker" aria-label="Language"><span>🌐</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
         </div>
