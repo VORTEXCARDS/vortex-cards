@@ -2004,3 +2004,116 @@ body{
 @media(max-width:760px){
   .public-showcase-hero{background:linear-gradient(145deg,#0b1d35,#0d2b43 65%,#0a2037)!important}
 }
+
+
+/* FINAL BRAND PALETTE — midnight navy + turquoise, across the entire platform */
+:root{
+  color-scheme:dark;
+  --bg:#061326!important;
+  --bg2:#091a2e!important;
+  --panel:#10243a!important;
+  --panel2:#0c2035!important;
+  --line:#29465e!important;
+  --cyan:#42c9c6!important;
+  --teal:#35b8b7!important;
+  --purple:#167f9b!important;
+  --green:#35b8b7!important;
+  --muted:#9aafc4!important;
+}
+html,body,#root,#app,.app,.app-shell,.app-layout,.main-content,.content,.public-shell,.public-main{
+  background-color:#061326!important;
+  color:#edf5fb!important;
+}
+body{
+  background-image:radial-gradient(ellipse at 50% 0%,#0b2945 0%,transparent 46%),linear-gradient(180deg,#061326 0%,#08192e 55%,#061326 100%)!important;
+}
+header,.topbar,.public-topbar,.public-topbar-showcase,.sidebar,.mobile-menu,.side-menu,.menu-panel{
+  background:#07162a!important;
+  border-color:#203b55!important;
+}
+main section,.section,.content-section,.page-section,.dashboard-section{
+  color:#edf5fb!important;
+}
+.panel,.card,.stat,.quick,.balance-panel,.listing,.public-card,.auth-panel,.public-auth-panel,
+.profile-summary-card,.profile-settings-panel,.account-hero,.account-stat,.account-section,
+.admin-section,.admin-card,.support-center,.support-form,.support-direct,.games-panel,
+.rare-hero,.wanted-hero,.micro-hero,.referral-panel,.profile-avatar-card,
+.market-card-compact,.wanted-card,.memory-card,.public-discover-card,.community-chat-panel,
+.overview-feature,.overview-feature-compact,.public-home-action,.overview-hero,
+.public-hero,.public-hero-premium,.public-showcase-hero,.hero,.showcase-world{
+  background-color:#10243a!important;
+  background-image:linear-gradient(145deg,#10243a 0%,#0b1d32 100%)!important;
+  border-color:#29465e!important;
+  box-shadow:inset 0 1px #ffffff08!important;
+}
+.public-showcase-hero,.public-hero,.public-hero-premium,.overview-hero,.hero{
+  background-image:radial-gradient(ellipse at 78% 55%,#0b3449 0%,transparent 46%),linear-gradient(125deg,#0b1d35 0%,#0d2943 60%,#0a2038 100%)!important;
+  border-color:#294c68!important;
+}
+button,.btn,.primary,.btn-primary,.showcase-start,.public-nav-primary,.overview-primary,
+button[type=submit],.action-primary{
+  background:linear-gradient(105deg,#138fa5,#167f9e)!important;
+  border:1px solid #2a9ca9!important;
+  color:#f2fbff!important;
+  box-shadow:none!important;
+}
+.secondary,.outline,.btn-secondary,.showcase-login,.public-nav-secondary,
+.install-btn,.icon-btn,.language-picker,.language-chip,.tab,.nav-item{
+  background:#10253d!important;
+  border-color:#34516a!important;
+  color:#e5eff7!important;
+  box-shadow:none!important;
+}
+input,select,textarea,.input,.field,.search-input{
+  background:#081a2d!important;
+  border-color:#2a485f!important;
+  color:#edf6fb!important;
+}
+input::placeholder,textarea::placeholder{color:#8199ad!important}
+input:focus,select:focus,textarea:focus{
+  border-color:#42c9c6!important;
+  box-shadow:0 0 0 3px #42c9c61c!important;
+}
+h1,h2,h3,h4,h5,strong,b,.title,.heading{color:#edf5fb}
+p,.muted,.subtitle,.description,.helper-text,.secondary-text{color:#a8bbcd}
+a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#69d2cd!important}
+h1 span,h2 span,.highlight,.text-accent,.showcase-copy h1 span,.public-copy h1 span{
+  color:#55d0ca!important;text-shadow:none!important;
+}
+.badge,.tag,.chip,.status-pill,.fee{
+  background:#103440!important;
+  border-color:#2c6870!important;
+  color:#80d9d2!important;
+}
+.notice,.alert,.success-message,.info-message,.toast{
+  background:#102e40!important;
+  border-color:#326574!important;
+  color:#e4f5f5!important;
+}
+.action-icon,.stat-icon,.quick-icon,.balance-icon,.ref-icon,.overview-feature-icon{
+  background:linear-gradient(145deg,#12495a,#12364b)!important;
+  color:#62d5d0!important;
+}
+.public-home-action.profile .action-icon,.public-home-action.support .action-icon,
+.public-home-action.buy .action-icon{
+  background:linear-gradient(145deg,#12495a,#12364b)!important;
+  color:#62d5d0!important;
+}
+.showcase-trust,.public-home-trust,.overview-bottom,.trust-banner,.security-banner{
+  background:linear-gradient(100deg,#0d3545,#102b43)!important;
+  border-color:#2c6573!important;
+  color:#e5f4f7!important;
+}
+.nav-item.active,.tab.active,.selected,.active-card{
+  background:#12374b!important;
+  border-color:#347582!important;
+  color:#8be0d9!important;
+}
+hr,.divider,.separator{border-color:#203b55!important}
+table,thead,tbody,tr,td,th{border-color:#29465e!important}
+thead,th{background:#10243a!important;color:#c7e4e8!important}
+.modal,.dialog,.dropdown-menu,.popover{
+  background:#10243a!important;border-color:#34516a!important;color:#edf5fb!important;
+}
+::-webkit-scrollbar-track{background:#07162a!important}
+::-webkit-scrollbar-thumb{background:#24516a!important;border-radius:8px}
