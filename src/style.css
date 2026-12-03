@@ -4219,3 +4219,26 @@ body{
  .cents-hero{background:linear-gradient(115deg,#020d25 0%,#03152f 58%,#020c22 100%)!important}
  .cents-feature-icon{background:linear-gradient(145deg,#06304a,#041b33)!important}
 }
+
+
+/* Use the user's supplied 100-cent logo artwork as-is in both positions. */
+.cents-brand-logo{
+  width:82px!important;height:82px!important;object-fit:contain!important;
+  filter:drop-shadow(0 0 10px #00cfff66)!important;
+}
+.cents-emblem{
+  width:min(350px,30vw)!important;aspect-ratio:1!important;
+  display:grid!important;place-items:center!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+.cents-emblem:before,.cents-emblem:after{content:none!important;display:none!important}
+.cents-emblem img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 0 16px #00cfff55);
+}
+@media(max-width:760px){
+  .cents-brand-logo{width:64px!important;height:64px!important}
+  .cents-emblem{width:clamp(205px,48vw,270px)!important}
+}
