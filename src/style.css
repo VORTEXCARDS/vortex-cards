@@ -4061,3 +4061,95 @@ body{
  .main .overview-bottom h3{font-size:11px!important}
  .main .overview-bottom-arrow{font-size:27px!important}
 }
+
+
+/* Public landing page — strict corrections against the supplied 100¢ЕНТОВ reference. */
+.cents-landing .cents-main{padding-top:32px!important}
+.cents-landing .cents-page-kicker{display:flex!important;margin:2px 8px 22px!important}
+.cents-landing .cents-hero{
+  min-height:492px!important;
+  grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:34px 38px!important;
+  border:1px solid #078cce!important;
+  border-radius:25px!important;
+  background:radial-gradient(ellipse at 78% 45%,#07538b99 0,transparent 40%),linear-gradient(115deg,#04142fef,#041b3bef 58%,#03132e)!important;
+}
+.cents-landing .cents-hero-copy{max-width:670px!important;min-width:0!important}
+.cents-landing .cents-hero h1{margin:26px 0 12px!important;font-size:clamp(39px,5.3vw,66px)!important;line-height:1.04!important;letter-spacing:-2.2px!important}
+.cents-landing .cents-hero h1 span{color:#08d8ed!important;text-shadow:0 0 24px #00cfff33!important}
+.cents-landing .cents-hero-copy>p{font-size:19px!important;line-height:1.5!important}
+.cents-landing .cents-minimum{margin-top:22px!important;font-size:26px!important}
+.cents-landing .cents-hero-actions{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;margin-top:16px!important}
+.cents-landing .cents-hero-actions button{height:67px!important;min-width:0!important;flex:1 1 0!important;padding:0 16px!important;border-radius:18px!important;font-size:clamp(15px,1.8vw,21px)!important;white-space:nowrap!important}
+.cents-landing .cents-primary{flex:1.2 1 0!important;border:1px solid #00dfff!important;background:linear-gradient(110deg,#04d4e8,#078ed5)!important;color:#fff!important;box-shadow:0 0 24px #00cfff40!important}
+.cents-landing .cents-secondary{flex:.9 1 0!important;border:1px solid #0799d9!important;background:#031a36!important;color:#f5f8ff!important}
+.cents-landing .cents-trust-line{font-size:13px!important;gap:10px!important;white-space:nowrap!important}
+.cents-landing .cents-hero-visual{min-height:360px!important}
+.cents-landing .cents-emblem{width:min(278px,24vw)!important;border:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 0 13px #00cfff99)!important}
+.cents-landing .cents-emblem:before,.cents-landing .cents-emblem:after{display:none!important}
+.cents-landing .cents-emblem svg{display:block!important;width:100%!important;height:100%!important}
+.cents-landing .cents-orbit{display:none!important}
+.cents-landing .cents-section-heading{margin:34px 5px 18px!important}
+.cents-landing .cents-feature-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 20px!important}
+.cents-landing .cents-feature{
+  min-height:94px!important;height:94px!important;display:flex!important;align-items:center!important;
+  gap:20px!important;padding:12px 18px!important;border:1px solid #17659e!important;
+  border-radius:22px!important;background:linear-gradient(110deg,#061a38,#061b3d)!important;
+  color:#f3f7ff!important;text-align:left!important;box-shadow:inset 0 0 20px #008dff0c!important;
+}
+.cents-landing .cents-feature-icon{width:74px!important;height:70px!important;flex:0 0 74px!important;border-radius:19px!important;background:linear-gradient(145deg,#08728b,#06416a)!important;color:#09e4f5!important}
+.cents-landing .cents-feature b{font-size:21px!important}
+.cents-landing .cents-feature small{color:#aebfdd!important;font-size:16px!important}
+.cents-landing .cents-bottom-trust{min-height:78px!important;margin-top:24px!important;padding:14px 26px!important;border:1px solid #079bd2!important;border-radius:22px!important;background:linear-gradient(105deg,#06345a,#06254a 70%,#07345c)!important}
+@media(max-width:1050px){
+ .cents-landing .cents-hero{grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr)!important;padding:28px 28px!important}
+ .cents-landing .cents-hero h1{font-size:clamp(36px,5vw,52px)!important}
+ .cents-landing .cents-hero-copy>p{font-size:17px!important}
+ .cents-landing .cents-hero-actions button{height:58px!important;font-size:16px!important;padding:0 10px!important}
+ .cents-landing .cents-trust-line{font-size:11px!important}
+ .cents-landing .cents-emblem{width:min(245px,25vw)!important}
+}
+@media(max-width:760px){
+ .cents-landing .cents-topbar{min-height:78px!important;height:auto!important;gap:10px!important;padding:9px 12px!important}
+ .cents-landing .cents-menu-button{width:48px!important;height:48px!important}
+ .cents-landing .cents-brand-logo{width:52px!important;height:52px!important}
+ .cents-landing .cents-brand{font-size:20px!important;gap:6px!important}
+ .cents-landing .cents-top-actions{gap:6px!important}
+ .cents-landing .cents-exchange{min-height:40px!important;padding:0 10px!important;font-size:12px!important}
+ .cents-landing .cents-language{height:40px!important;padding:0 7px!important}
+ .cents-landing .cents-language select{max-width:75px!important;font-size:11px!important}
+ .cents-landing .cents-online{font-size:9px!important}
+ .cents-landing .cents-main{width:calc(100% - 28px)!important;padding-top:22px!important}
+ .cents-landing .cents-page-kicker{font-size:11px!important;letter-spacing:1.2px!important;margin:2px 4px 17px!important}
+ .cents-landing .cents-hero{min-height:0!important;grid-template-columns:minmax(0,1.2fr) minmax(118px,.8fr)!important;padding:20px 17px!important;gap:4px!important}
+ .cents-landing .cents-eyebrow{font-size:9px!important;letter-spacing:.8px!important;gap:5px!important}
+ .cents-landing .cents-eyebrow i{width:9px!important;height:9px!important}
+ .cents-landing .cents-hero h1{font-size:clamp(27px,6.2vw,39px)!important;letter-spacing:-1px!important;margin:17px 0 9px!important}
+ .cents-landing .cents-hero-copy>p{font-size:12px!important;line-height:1.45!important}
+ .cents-landing .cents-minimum{font-size:19px!important;margin-top:13px!important}
+ .cents-landing .cents-hero-actions{gap:7px!important;margin-top:12px!important}
+ .cents-landing .cents-hero-actions button{height:46px!important;padding:0 5px!important;font-size:10px!important;gap:5px!important;border-radius:12px!important}
+ .cents-landing .cents-hero-actions button svg{width:17px!important;height:17px!important}
+ .cents-landing .cents-trust-line{font-size:9px!important;white-space:normal!important;line-height:1.3!important;gap:6px!important;margin-top:10px!important}
+ .cents-landing .cents-trust-line svg{width:17px!important;height:17px!important}
+ .cents-landing .cents-hero-visual{min-height:150px!important}
+ .cents-landing .cents-emblem{width:clamp(112px,31vw,150px)!important}
+ .cents-landing .cents-section-heading{margin:23px 2px 12px!important}
+ .cents-landing .cents-section-label{font-size:10px!important;gap:9px!important}
+ .cents-landing .cents-section-label i{width:38px!important;height:4px!important}
+ .cents-landing .cents-section-heading h2{font-size:25px!important;margin:8px 0 4px!important}
+ .cents-landing .cents-section-heading p{font-size:12px!important}
+ .cents-landing .cents-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .cents-landing .cents-feature{height:72px!important;min-height:72px!important;padding:7px 8px!important;gap:8px!important;border-radius:14px!important}
+ .cents-landing .cents-feature-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:11px!important}
+ .cents-landing .cents-feature-icon svg{width:24px!important;height:24px!important}
+ .cents-landing .cents-feature b{font-size:13px!important}
+ .cents-landing .cents-feature small{font-size:9px!important}
+ .cents-landing .cents-feature>strong{font-size:25px!important}
+ .cents-landing .cents-bottom-trust{min-height:62px!important;margin-top:13px!important;padding:8px 10px!important;gap:10px!important;border-radius:14px!important}
+ .cents-landing .cents-bottom-trust svg{width:27px!important}
+ .cents-landing .cents-bottom-trust span{font-size:11px!important}
+ .cents-landing .cents-bottom-trust strong{font-size:27px!important}
+}
