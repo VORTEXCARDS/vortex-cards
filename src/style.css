@@ -5278,3 +5278,47 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   box-shadow:inset 0 0 18px rgba(17,48,255,.14)!important;
 }
 .ref-info-page,.ref-menu-popover{background:#050f48!important;border-color:#173cff!important}
+
+
+/* Final high-specificity ion-blue surfaces for the actual public landing wrapper */
+.public-shell.cents-landing.ref-landing{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(8,28,160,.12),transparent 55%),
+    linear-gradient(180deg,#010329 0%,#03084a 52%,#010329 100%)!important;
+  color:#f5f7ff!important;
+}
+.public-shell.cents-landing.ref-landing .ref-header{
+  background:linear-gradient(90deg,#010329 0%,#050d61 52%,#010329 100%)!important;
+  border-bottom:1px solid #1426a8!important;
+}
+.public-shell.cents-landing.ref-landing .ref-menu-button,
+.public-shell.cents-landing.ref-landing .ref-exchange-button,
+.public-shell.cents-landing.ref-landing .ref-language{
+  background:#07105e!important;
+  border-color:#1a32c5!important;
+  box-shadow:none!important;
+}
+.public-shell.cents-landing.ref-landing .ref-hero{
+  background:linear-gradient(112deg,#03083e 0%,#091477 52%,#03083e 100%)!important;
+  border:1px solid #1729a8!important;
+  box-shadow:inset 0 0 0 1px rgba(43,65,255,.08)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card{
+  background:linear-gradient(110deg,#050d55 0%,#0a1b82 100%)!important;
+  border-color:#1a32bd!important;
+  box-shadow:none!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-icon{
+  background:linear-gradient(145deg,#1027a7,#07115d)!important;
+  box-shadow:none!important;
+}
+.public-shell.cents-landing.ref-landing .ref-trust-strip{
+  background:linear-gradient(105deg,#050d55 0%,#0a1b82 100%)!important;
+  border-color:#1a32bd!important;
+  box-shadow:none!important;
+}
+.public-shell.cents-landing.ref-landing .ref-info-page,
+.public-shell.cents-landing.ref-landing .ref-menu-popover{
+  background:#050b4c!important;
+  border-color:#1a32bd!important;
+}
