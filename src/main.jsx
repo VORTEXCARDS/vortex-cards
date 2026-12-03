@@ -3037,10 +3037,6 @@ function App() {
             </div>
           </>}
         </section> : <>
-        <div className="page-head public-page-head reference-page-head">
-          <div><div className="eyebrow">100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</div><h1>Обзор</h1></div>
-          <div className="reference-v-mark" aria-hidden="true">V</div>
-        </div>
         <section className="overview-hero public-overview-hero">
           <div className="overview-hero-glow overview-glow-one"/>
           <div className="overview-hero-glow overview-glow-two"/>
