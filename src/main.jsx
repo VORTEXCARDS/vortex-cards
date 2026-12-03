@@ -2661,7 +2661,7 @@ function App() {
 
   const page = <div className="app-shell">
     <header className="topbar">
-      <button className="icon-btn mobile-only" type="button" onClick={() => setMenu(!menu)}>
+      <button className="icon-btn top-menu-toggle" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(!menu)}>
         {menu ? <X /> : <Menu />}
       </button>
       <div className="brand-mark">
@@ -2711,13 +2711,13 @@ function App() {
             <div className="overview-hero-glow overview-glow-two"/>
             <div className="overview-hero-content">
               <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
-              <h2>{t("Маленькие суммы.")}<br/><span>{t("Больше возможностей.")}</span></h2>
-              <p>{t("Пространство для тех, кто ценит каждую выплату. Объединяйте небольшие криптовалютные остатки, следите за заявками и развивайтесь вместе с сообществом 100¢ЕНТОВ.")}</p>
+              <h2>{t("Маленькие суммы.")}<br/><span>{t("Понятный обмен.")}</span></h2>
+              <p>{t("Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.")}</p>
               <div className="overview-actions">
-                <button type="button" className="overview-primary" onClick={() => setTab('sellBoard')}><ArrowLeftRight size={18}/> {t("Перейти к микрообмену")}</button>
+                <button type="button" className="overview-primary" onClick={() => setTab('sellBoard')}><ArrowLeftRight size={18}/> {t("Микрообмен")}</button>
                 <button type="button" className="overview-secondary" onClick={() => setTab(user ? 'profile' : 'support')}><UserRound size={17}/> {t(user ? 'Мой кабинет' : 'Связаться с нами')}</button>
               </div>
-              <div className="overview-trust-line"><Shield size={15}/> {t("Прозрачные условия и понятная история операций")}</div>
+              <div className="overview-trust-line"><Shield size={15}/> {t("Объявления модерируются. Поддержка — внутри платформы.")}</div>
             </div>
             <div className="overview-visual" aria-hidden="true">
               <div className="overview-orbit orbit-a"/>
