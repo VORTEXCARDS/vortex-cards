@@ -3068,7 +3068,21 @@ function App() {
             <div className="cents-hero-visual" aria-label="Логотип 100 центов">
               <div className="cents-orbit cents-orbit-one"/>
               <div className="cents-orbit cents-orbit-two"/>
-              <div className="cents-emblem"><span>100<strong>¢</strong></span></div>
+              <div className="cents-emblem" aria-label="100 центов">
+                <svg viewBox="0 0 300 300" role="img" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="centArrow" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#13f4ff"/><stop offset="1" stopColor="#0089e9"/></linearGradient>
+                    <filter id="centGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <circle cx="150" cy="150" r="139" fill="#03152e" stroke="#00bdf4" strokeWidth="5"/>
+                  <circle cx="150" cy="150" r="125" fill="none" stroke="#0877bd" strokeWidth="4"/>
+                  <path d="M55 140 A105 105 0 0 1 229 79" fill="none" stroke="url(#centArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#centGlow)"/>
+                  <path d="M215 43 L270 83 L204 91 Z" fill="#08d9fa" filter="url(#centGlow)"/>
+                  <path d="M245 160 A105 105 0 0 1 71 221" fill="none" stroke="url(#centArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#centGlow)"/>
+                  <path d="M84 257 L29 217 L95 209 Z" fill="#08d9fa" filter="url(#centGlow)"/>
+                  <text x="150" y="169" textAnchor="middle" fontSize="68" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc43d">¢</tspan></text>
+                </svg>
+              </div>
             </div>
           </section>
           <section className="cents-section-heading">
