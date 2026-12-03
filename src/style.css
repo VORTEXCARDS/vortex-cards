@@ -2117,3 +2117,120 @@ thead,th{background:#10243a!important;color:#c7e4e8!important}
 }
 ::-webkit-scrollbar-track{background:#07162a!important}
 ::-webkit-scrollbar-thumb{background:#24516a!important;border-radius:8px}
+
+
+/* PALETTE CORRECTION: remove green cast; navy is dominant, turquoise is a small accent */
+:root{
+  --bg:#050f20!important;
+  --bg2:#08172b!important;
+  --panel:#101f36!important;
+  --panel2:#0d1b31!important;
+  --line:#263d5b!important;
+  --cyan:#39bfc8!important;
+  --teal:#39bfc8!important;
+  --green:#39bfc8!important;
+  --vortex-bg:#050f20!important;
+  --vortex-panel:#101f36!important;
+  --vortex-panel-deep:#0a172b!important;
+  --vortex-teal:#39bfc8!important;
+  --vortex-teal-soft:#247e9b!important;
+  --vortex-border:#263d5b!important;
+}
+html,body,.app-shell,.public-shell{
+  background:#050f20!important;
+  color:#edf3fa!important;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#10264a 0%,transparent 43%),
+    linear-gradient(180deg,#050f20 0%,#08172b 58%,#050f20 100%)!important;
+}
+.topbar,.public-topbar,.public-topbar-showcase,.sidebar,.mobile-menu,.side-menu{
+  background:#060f20!important;
+  border-color:#1d3451!important;
+}
+.public-showcase-hero,.public-hero,.hero,.overview-hero,.account-hero,
+.public-auth-panel,.panel,.card,.stat,.quick,.balance-panel,.listing,.public-card,
+.public-home-action,.overview-feature-compact,.admin-card,.admin-section,
+.profile-summary-card,.profile-settings-panel,.account-section,.support-center,
+.support-form,.games-panel,.rare-hero,.wanted-hero,.micro-hero,.referral-panel{
+  background-color:#101f36!important;
+  background-image:linear-gradient(145deg,#12233d 0%,#0d1b31 100%)!important;
+  border-color:#263d5b!important;
+}
+.public-showcase-hero,.public-hero,.hero,.overview-hero{
+  background-image:
+    radial-gradient(ellipse at 80% 52%,#10345a 0%,transparent 43%),
+    linear-gradient(120deg,#0b1830 0%,#102747 58%,#0b1b34 100%)!important;
+}
+.showcase-trust,.public-home-trust,.overview-bottom,.trust-banner,.security-banner{
+  background:linear-gradient(100deg,#102844,#10233d)!important;
+  border-color:#294967!important;
+  color:#e5eff8!important;
+}
+.public-home-action.buy .action-icon,
+.public-home-action.profile .action-icon,
+.public-home-action.support .action-icon,
+.public-home-action .action-icon,.action-icon,.stat-icon,.quick-icon,
+.balance-icon,.ref-icon,.overview-feature-icon{
+  background:linear-gradient(145deg,#153653,#12304b)!important;
+  color:#55cbd0!important;
+}
+.showcase-start,.public-nav-primary,.primary,.btn-primary,button[type=submit],
+.action-primary{
+  background:linear-gradient(105deg,#159ab5,#187bb0)!important;
+  border-color:#287f9f!important;
+  color:#f3f8fc!important;
+  box-shadow:none!important;
+}
+.showcase-login,.public-nav-secondary,.outline,.btn-secondary,
+.install-btn,.icon-btn,.language-picker,.language-chip,.tab,.nav-item{
+  background:#10213a!important;
+  border-color:#2a4563!important;
+  color:#e5edf6!important;
+}
+.showcase-eyebrow,.showcase-section-heading,.eyebrow,.pill,.kicker,
+.section-kicker,a,.link,.accent{
+  color:#70cbd0!important;
+}
+.showcase-copy h1 span,.public-copy h1 span,.hero h2 span,
+h1 span,h2 span,.highlight,.text-accent{
+  color:#59cbd0!important;
+}
+.showcase-rule,.showcase-section-heading>span{
+  background:#39bfc8!important;
+  box-shadow:none!important;
+}
+.fee,.badge,.tag,.chip,.status-pill{
+  background:#142d45!important;
+  border-color:#31536c!important;
+  color:#83d5d8!important;
+}
+.notice,.alert,.success-message,.info-message,.toast{
+  background:#102842!important;
+  border-color:#2b4c69!important;
+  color:#e3eff7!important;
+}
+input,select,textarea,.input,.field,.search-input,
+.public-auth-panel input,.panel input,.panel select,.panel textarea{
+  background:#09172b!important;
+  border-color:#29435e!important;
+  color:#edf3fa!important;
+}
+input:focus,select:focus,textarea:focus,.panel input:focus,
+.panel select:focus,.panel textarea:focus{
+  border-color:#39bfc8!important;
+  box-shadow:0 0 0 3px #39bfc81a!important;
+}
+.nav-item.active,.tab.active,.selected,.active-card{
+  background:#142c49!important;
+  border-color:#315a78!important;
+  color:#7bd5dc!important;
+}
+.listing-avatar,.avatar{
+  background:linear-gradient(145deg,#17476a,#153454)!important;
+  color:#8adce0!important;
+}
+.showcase-art:before,.showcase-art:after{
+  border-color:#278eae!important;
+}
