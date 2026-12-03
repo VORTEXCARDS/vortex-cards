@@ -45,15 +45,15 @@ function PublicCentLogo({ className = '' }) {
   return <svg className={className} viewBox="0 0 120 120" role="img" aria-label="100¢ЕНТОВ" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="public-cent-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#13f4ff"/><stop offset=".55" stopColor="#00a9ef"/><stop offset="1" stopColor="#0064b9"/></linearGradient>
-      <filter id="public-cent-glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="public-cent-glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <circle cx="60" cy="60" r="52" fill="#03152d" stroke="url(#public-cent-ring)" strokeWidth="4"/>
-    <circle cx="60" cy="60" r="45" fill="none" stroke="#00c9ef" strokeWidth="2" opacity=".65"/>
-    <path d="M25 56A37 37 0 0 1 86 28" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
-    <path d="M78 16L101 30L75 35Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
-    <path d="M95 64A37 37 0 0 1 34 92" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
-    <path d="M42 104L19 90L45 85Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
-    <text x="60" y="67" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="23" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc83d">¢</tspan></text>
+    <circle cx="60" cy="60" r="53" fill="#031027" stroke="url(#public-cent-ring)" strokeWidth="3.5"/>
+    <circle cx="60" cy="60" r="47" fill="none" stroke="#087fc0" strokeWidth="1.8" opacity=".8"/>
+    <path d="M23 60 C23 39 40 22 60 19 C75 17 88 23 97 34" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
+    <path d="M88 24 L105 39 L81 38 Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
+    <path d="M97 60 C97 81 80 98 60 101 C45 103 32 97 23 86" fill="none" stroke="#08dff7" strokeWidth="5" strokeLinecap="round" filter="url(#public-cent-glow)"/>
+    <path d="M32 96 L15 81 L39 82 Z" fill="#08dff7" filter="url(#public-cent-glow)"/>
+    <text x="60" y="69" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="25" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc83d">¢</tspan></text>
   </svg>
 }
 
@@ -3091,12 +3091,12 @@ function App() {
                     <linearGradient id="centArrow" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#13f4ff"/><stop offset="1" stopColor="#0089e9"/></linearGradient>
                     <filter id="centGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                   </defs>
-                  <circle cx="150" cy="150" r="139" fill="#03152e" stroke="#00bdf4" strokeWidth="5"/>
+                  <circle cx="150" cy="150" r="139" fill="#020f28" stroke="#00bdf4" strokeWidth="5"/>
                   <circle cx="150" cy="150" r="125" fill="none" stroke="#0877bd" strokeWidth="4"/>
-                  <path d="M55 140 A105 105 0 0 1 229 79" fill="none" stroke="url(#centArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#centGlow)"/>
-                  <path d="M215 43 L270 83 L204 91 Z" fill="#08d9fa" filter="url(#centGlow)"/>
-                  <path d="M245 160 A105 105 0 0 1 71 221" fill="none" stroke="url(#centArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#centGlow)"/>
-                  <path d="M84 257 L29 217 L95 209 Z" fill="#08d9fa" filter="url(#centGlow)"/>
+                  <path d="M54 150 C54 98 96 55 148 45 C181 39 210 53 230 77" fill="none" stroke="url(#centArrow)" strokeWidth="16" strokeLinecap="round" filter="url(#centGlow)"/>
+                  <path d="M253 99 L211 62 L204 105 Z" fill="#08d9fa" filter="url(#centGlow)"/>
+                  <path d="M246 150 C246 202 204 245 152 255 C119 261 90 247 70 223" fill="none" stroke="url(#centArrow)" strokeWidth="16" strokeLinecap="round" filter="url(#centGlow)"/>
+                  <path d="M47 201 L89 238 L96 195 Z" fill="#08d9fa" filter="url(#centGlow)"/>
                   <text x="150" y="169" textAnchor="middle" fontSize="68" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc43d">¢</tspan></text>
                 </svg>
               </div>
