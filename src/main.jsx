@@ -3062,7 +3062,7 @@ function App() {
             </div>
           </section>
           <button type="button" className="ref-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
-            <Shield size={39}/><span>Строим платформу, которой можно доверять</span><strong>›</strong>
+            <Users size={45}/><span><strong>Надёжная площадка</strong><small>для обмена криптовалюты</small></span><b className="ref-trust-arrow">›</b>
           </button>
         </>}
       </main>
