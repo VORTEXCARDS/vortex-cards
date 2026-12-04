@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import {
   Home, CreditCard, Users, Store, UserRound, Shield, ArrowLeftRight,
-  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag, Pin, PinOff, ClipboardList
+  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag, Pin, PinOff, ClipboardList, Globe
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
@@ -3021,7 +3021,7 @@ function App() {
         </a>
         <div className="ref-header-spacer"/>
         <label className="ref-language" aria-label="Язык">
-          <span className="ref-globe">◎</span>
+          <Globe className="ref-globe" size={23}/>
           <select value={language} onChange={e => setLanguage(e.target.value)}>
             <option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
           </select>
