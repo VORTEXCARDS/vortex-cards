@@ -3077,32 +3077,65 @@ function App() {
             <div><div className="landing-v2-eyebrow"><i/>100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</div><h1>Обзор</h1></div>
             <div className="landing-v2-avatar">V</div>
           </div>
-          <section className="landing-v2-hero">
-            <div className="landing-v2-hero-copy">
-              <div className="landing-v2-eyebrow"><i/>100¢ЕНТОВ · ЦИФРОВАЯ ПЛАТФОРМА</div>
-              <h2>Маленькие суммы.<br/><em>Понятный обмен.</em></h2>
-              <p>Покупка и продажа криптовалюты от эквивалента $1 —<br className="landing-v2-desktop-break"/> просто и без лишних разделов.</p>
-              <div className="landing-v2-hero-price">Обмен от <b>$1</b></div>
-              <div className="landing-v2-actions">
-                <button type="button" className="landing-v2-create" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={34}/>Создать аккаунт</button>
-                <button type="button" className="landing-v2-login" onClick={() => openPublicAuth('login')}><LogIn size={31}/>Войти</button>
+          <section className="overview-hero">
+            <div className="overview-hero-glow overview-glow-one"/>
+            <div className="overview-hero-glow overview-glow-two"/>
+            <div className="overview-hero-content">
+              <div className="overview-kicker"><span className="overview-live-dot"/> 100¢ЕНТОВ <i/> {t("ЦИФРОВАЯ ПЛАТФОРМА")}</div>
+              <h2>{t("Маленькие суммы.")}<br/><span>{t("Понятный обмен.")}</span></h2>
+              <p>{t("Покупка и продажа криптовалюты от эквивалента $1 — просто и без лишних разделов.")}</p>
+              <div className="overview-minimum">{t("Обмен от")} <strong>$1</strong></div>
+              <div className="overview-actions">
+                <button type="button" className="overview-primary" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={20}/> {t("Создать аккаунт")}</button>
+                <button type="button" className="overview-secondary" onClick={() => openPublicAuth('login')}><LogIn size={18}/> {t("Войти")}</button>
               </div>
-              <div className="landing-v2-note"><Shield size={31}/>Объявления модерируются. Поддержка — внутри платформы.</div>
+              <div className="overview-trust-line"><Shield size={15}/> {t("Объявления модерируются. Поддержка — внутри платформы.")}</div>
             </div>
-            <div className="landing-v2-hero-art"><LandingExchangeMark/></div>
-          </section>
-          <section className="landing-v2-platform">
-            <div className="landing-v2-section-kicker"><i/>ПЛАТФОРМА 100¢ЕНТОВ</div>
-            <h2>Всё важное – в одном месте</h2>
-            <p>Удобные инструменты, личный кабинет и поддержка – без лишнего шума.</p>
-            <div className="landing-v2-cards">
-              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><ArrowLeftRight/></span><span><strong>Продам</strong><small>Открыть объявление</small></span><ChevronRight/></button>
-              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><ArrowLeftRight/></span><span><strong>Куплю</strong><small>Открыть объявление</small></span><ChevronRight/></button>
-              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><UserRound/></span><span><strong>Личный кабинет</strong><small>Открыть кабинет</small></span><ChevronRight/></button>
-              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><Mail/></span><span><strong>Поддержка</strong><small>Связаться с нами</small></span><ChevronRight/></button>
+            <div className="overview-visual" aria-label="Логотип 100¢ЕНТОВ">
+              <div className="overview-orbit orbit-a"/>
+              <div className="overview-orbit orbit-b"/>
+              <div className="overview-core" aria-label="100 центов">
+                <svg viewBox="0 0 300 300" role="img" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="overviewArrow" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#13f4ff"/><stop offset="1" stopColor="#0089e9"/></linearGradient>
+                    <filter id="overviewGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <circle cx="150" cy="150" r="139" fill="#03152e" stroke="#00bdf4" strokeWidth="5"/>
+                  <circle cx="150" cy="150" r="125" fill="none" stroke="#0877bd" strokeWidth="4"/>
+                  <path d="M55 140 A105 105 0 0 1 229 79" fill="none" stroke="url(#overviewArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#overviewGlow)"/>
+                  <path d="M215 43 L270 83 L204 91 Z" fill="#08d9fa" filter="url(#overviewGlow)"/>
+                  <path d="M245 160 A105 105 0 0 1 71 221" fill="none" stroke="url(#overviewArrow)" strokeWidth="17" strokeLinecap="round" filter="url(#overviewGlow)"/>
+                  <path d="M84 257 L29 217 L95 209 Z" fill="#08d9fa" filter="url(#overviewGlow)"/>
+                  <text x="150" y="169" textAnchor="middle" fontSize="68" fontWeight="800" fontStyle="italic" fill="#f7fbff">100<tspan fill="#ffc43d">¢</tspan></text>
+                </svg>
+              </div>
             </div>
           </section>
-          <button type="button" className="landing-v2-trust" onClick={() => setPublicInfoPage('faq')}><Shield/><span>Строим платформу, которой можно доверять</span><ChevronRight/></button>
+
+          <section className="overview-intro">
+            <div><span className="eyebrow">{t("ПЛАТФОРМА 100¢ЕНТОВ")}</span><h3>{t("Всё важное — в одном месте")}</h3></div>
+            <p>{t("Удобные инструменты, личный кабинет и поддержка — без лишнего шума и сложных интерфейсов.")}</p>
+          </section>
+          <div className="overview-feature-grid overview-feature-grid-compact">
+            <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => openPublicAuth('login')}>
+              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Продам")}</b><small>{t("Открыть объявление")}</small></span><span className="overview-feature-arrow">›</span>
+            </button>
+            <button type="button" className="overview-feature overview-feature-compact feature-green" onClick={() => openPublicAuth('login')}>
+              <span className="overview-feature-icon"><ArrowLeftRight size={20}/></span><span className="overview-feature-copy"><b>{t("Куплю")}</b><small>{t("Открыть объявление")}</small></span><span className="overview-feature-arrow">›</span>
+            </button>
+            <button type="button" className="overview-feature overview-feature-compact feature-violet" onClick={() => openPublicAuth('login')}>
+              <span className="overview-feature-icon"><UserRound size={20}/></span><span className="overview-feature-copy"><b>{t("Личный кабинет")}</b><small>{t("Открыть кабинет")}</small></span><span className="overview-feature-arrow">›</span>
+            </button>
+            <button type="button" className="overview-feature overview-feature-compact feature-cyan" onClick={() => openPublicAuth('login')}>
+              <span className="overview-feature-icon"><Mail size={20}/></span><span className="overview-feature-copy"><b>{t("Поддержка")}</b><small>{t("Связаться с нами")}</small></span><span className="overview-feature-arrow">›</span>
+            </button>
+          </div>
+
+          <section className="overview-bottom">
+            <div className="overview-bottom-icon"><Shield size={28}/></div>
+            <h3>{t("Строим платформу, которой можно доверять")}</h3>
+            <span className="overview-bottom-arrow">›</span>
+          </section>
         </>}
       </main>
     </div>
