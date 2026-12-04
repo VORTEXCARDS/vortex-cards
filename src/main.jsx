@@ -3037,6 +3037,9 @@ function App() {
         <button className="landing-v2-menu" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(v => !v)}>
           {menu ? <X size={27}/> : <Menu size={27}/>}
         </button>
+        <a className="landing-v2-brand" href="#top" aria-label="100 ЦЕНТОВ — главная">
+          <span>100<b>¢</b>ЕНТОВ</span>
+        </a>
         <div className="landing-v2-header-spacer"/>
         <div className="landing-v2-price">Обмен от $1</div>
         <label className="landing-v2-language" aria-label="Язык">
