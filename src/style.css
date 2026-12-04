@@ -5697,170 +5697,368 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
 }
 
  
-/* Public title page: dimensions and layout from the approved 100¢ЕНТОВ reference */
+/* Public landing page — aligned to the Dec 3, 15:32 reference */
 .public-shell.cents-landing.ref-landing{
   min-height:100vh!important;
   color:#f5f7ff!important;
+  overflow-x:hidden!important;
   background:
-    radial-gradient(ellipse at 8% 48%,rgba(0,218,220,.13),transparent 35%),
-    radial-gradient(ellipse at 95% 72%,rgba(133,38,220,.16),transparent 34%),
-    linear-gradient(145deg,#020b20 0%,#03132d 55%,#020b20 100%)!important;
+    radial-gradient(ellipse at 4% 48%,rgba(0,220,220,.12),transparent 34%),
+    radial-gradient(ellipse at 100% 76%,rgba(106,37,207,.17),transparent 35%),
+    linear-gradient(145deg,#020b20 0%,#03132d 54%,#020a20 100%)!important;
 }
 .public-shell.cents-landing.ref-landing:before{
   inset:0!important;
+  opacity:1!important;
   background:
-    linear-gradient(145deg,transparent 0 30%,rgba(0,174,235,.15) 30.2%,transparent 30.8%),
-    linear-gradient(145deg,transparent 0 59%,rgba(0,174,235,.17) 59.2%,transparent 59.8%),
-    linear-gradient(145deg,transparent 0 82%,rgba(139,42,221,.18) 82.2%,transparent 82.8%)!important;
+    linear-gradient(128deg,transparent 0 48%,rgba(0,168,230,.12) 48.2%,transparent 49%),
+    linear-gradient(128deg,transparent 0 72%,rgba(0,168,230,.10) 72.2%,transparent 73%),
+    linear-gradient(128deg,transparent 0 91%,rgba(135,42,220,.12) 91.2%,transparent 92%)!important;
+  pointer-events:none!important;
 }
 .public-shell.cents-landing.ref-landing .ref-header{
-  height:136px!important;min-height:136px!important;
-  gap:20px!important;padding:0 20px!important;
-  border-bottom:1px solid #0874a9!important;
-  background:linear-gradient(100deg,#020b20 0%,#03142e 56%,#020b20 100%)!important;
+  position:relative!important;
+  z-index:5!important;
+  display:flex!important;
+  align-items:center!important;
+  height:108px!important;
+  min-height:108px!important;
+  padding:0 20px!important;
+  gap:20px!important;
+  border:0!important;
+  background:linear-gradient(100deg,#020b20 0%,#03142e 58%,#020b20 100%)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-menu-button{
-  width:62px!important;height:58px!important;flex:0 0 62px!important;
-  border:1px solid #12608a!important;border-radius:15px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 62px!important;
+  width:62px!important;
+  height:58px!important;
+  padding:0!important;
+  border:1px solid #12608a!important;
+  border-radius:15px!important;
+  color:#f4f8ff!important;
   background:#061d3a!important;
+  box-shadow:0 0 12px rgba(0,160,230,.10)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-brand{
-  gap:10px!important;font-size:36px!important;letter-spacing:-1.2px!important;
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  gap:16px!important;
+  color:#f5f7ff!important;
+  font-size:36px!important;
+  line-height:1!important;
+  letter-spacing:-1.2px!important;
+  white-space:nowrap!important;
 }
 .public-shell.cents-landing.ref-landing .ref-brand-logo{
-  width:88px!important;height:88px!important;flex:0 0 88px!important;
-  filter:drop-shadow(0 0 13px #00d9ff77)!important;
+  display:block!important;
+  width:120px!important;
+  height:110px!important;
+  flex:0 0 120px!important;
+  filter:drop-shadow(0 0 13px rgba(0,217,255,.48))!important;
 }
 .public-shell.cents-landing.ref-landing .ref-brand b{color:#ffc83d!important}
 .public-shell.cents-landing.ref-landing .ref-header-spacer{display:block!important;flex:1 1 auto!important}
+.public-shell.cents-landing.ref-landing .ref-exchange-button{display:none!important}
 .public-shell.cents-landing.ref-landing .ref-language{
-  display:flex!important;height:58px!important;min-height:58px!important;
-  padding:0 17px!important;border:1px solid #14527e!important;
-  border-radius:21px!important;background:#061b38!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  height:58px!important;
+  min-height:58px!important;
+  padding:0 17px!important;
+  gap:10px!important;
+  border:1px solid #14527e!important;
+  border-radius:21px!important;
+  color:#f5f7ff!important;
+  background:#061b38!important;
 }
-.public-shell.cents-landing.ref-landing .ref-globe{font-size:25px!important}
-.public-shell.cents-landing.ref-landing .ref-language select{max-width:125px!important;font-size:18px!important}
-.public-shell.cents-landing.ref-landing .ref-chevron{font-size:24px!important}
+.public-shell.cents-landing.ref-landing .ref-globe{font-size:25px!important;color:#00dff3!important}
+.public-shell.cents-landing.ref-landing .ref-language select{
+  max-width:125px!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  color:#f5f7ff!important;
+  background:transparent!important;
+  font-size:18px!important;
+}
+.public-shell.cents-landing.ref-landing .ref-chevron{font-size:24px!important;color:#f5f7ff!important}
 .public-shell.cents-landing.ref-landing .ref-main{
-  width:calc(100% - 42px)!important;max-width:1120px!important;
-  padding:28px 0 48px!important;
+  position:relative!important;
+  z-index:1!important;
+  width:calc(100% - 40px)!important;
+  max-width:1120px!important;
+  margin:0 auto!important;
+  padding:22px 0 110px!important;
 }
 .public-shell.cents-landing.ref-landing .ref-page-kicker{display:none!important}
 .public-shell.cents-landing.ref-landing .ref-hero{
-  display:block!important;min-height:0!important;height:auto!important;
-  margin:0!important;padding:34px 36px 32px!important;
-  border:1.5px solid transparent!important;border-radius:32px!important;
-  background:linear-gradient(145deg,rgba(3,23,47,.97),rgba(3,17,40,.97)) padding-box,
-    linear-gradient(125deg,#00e4d8 0%,#087bd4 55%,#b735ed 100%) border-box!important;
-  box-shadow:0 0 28px #00c8df24,inset 0 0 42px #00d9ed13!important;
+  position:relative!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  min-height:647px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:34px 36px 32px!important;
+  overflow:hidden!important;
+  border:1.5px solid transparent!important;
+  border-radius:36px!important;
+  background:
+    linear-gradient(145deg,rgba(3,23,47,.97),rgba(3,17,40,.97)) padding-box,
+    linear-gradient(125deg,#00e4d8 0%,#087bd4 57%,#b735ed 100%) border-box!important;
+  box-shadow:0 0 28px rgba(0,200,223,.14),inset 0 0 42px rgba(0,217,237,.08)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-hero:before{
+  content:""!important;
+  position:absolute!important;
   z-index:0!important;
+  inset:0!important;
+  pointer-events:none!important;
   background:
-    radial-gradient(ellipse at 3% 40%,rgba(0,220,215,.18),transparent 36%),
-    radial-gradient(ellipse at 100% 90%,rgba(154,38,220,.24),transparent 35%),
-    linear-gradient(145deg,transparent 0 55%,rgba(0,185,238,.22) 55.2%,transparent 55.8%),
-    linear-gradient(155deg,transparent 0 78%,rgba(0,185,238,.2) 78.2%,transparent 78.8%)!important;
+    radial-gradient(ellipse at 2% 42%,rgba(0,220,215,.18),transparent 35%),
+    radial-gradient(ellipse at 100% 94%,rgba(154,38,220,.23),transparent 35%),
+    linear-gradient(145deg,transparent 0 50%,rgba(0,185,238,.13) 50.2%,transparent 51%),
+    linear-gradient(145deg,transparent 0 64%,rgba(0,185,238,.18) 64.2%,transparent 65%),
+    linear-gradient(145deg,transparent 0 83%,rgba(0,185,238,.16) 83.2%,transparent 84%)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-hero:after{
-  z-index:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  pointer-events:none!important;
+  opacity:1!important;
   background:
-    linear-gradient(150deg,transparent 0 67%,rgba(0,207,255,.16) 67.2%,transparent 67.8%),
-    linear-gradient(145deg,transparent 0 89%,rgba(163,45,229,.2) 89.2%,transparent 89.8%)!important;
-  opacity:1!important;mask-image:none!important;
+    linear-gradient(150deg,transparent 0 59%,rgba(0,207,255,.14) 59.2%,transparent 60%),
+    linear-gradient(150deg,transparent 0 77%,rgba(0,207,255,.12) 77.2%,transparent 78%),
+    linear-gradient(145deg,transparent 0 91%,rgba(163,45,229,.18) 91.2%,transparent 92%)!important;
+  mask-image:none!important;
 }
-.public-shell.cents-landing.ref-landing .ref-hero-copy{z-index:1!important}
+.public-shell.cents-landing.ref-landing .ref-hero-copy{position:relative!important;z-index:1!important}
 .public-shell.cents-landing.ref-landing .ref-hero-kicker{
-  position:relative!important;z-index:1!important;
-  margin:0 0 30px!important;font-size:18px!important;letter-spacing:2.4px!important;
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:18px!important;
+  margin:0 0 30px!important;
   color:#00e4e9!important;
+  font-size:18px!important;
+  letter-spacing:2.4px!important;
 }
 .public-shell.cents-landing.ref-landing .ref-hero-kicker i{
-  width:16px!important;height:16px!important;flex-basis:16px!important;
+  display:block!important;
+  width:16px!important;
+  height:16px!important;
+  flex:0 0 16px!important;
+  border-radius:50%!important;
+  background:#00e5e8!important;
+  box-shadow:0 0 16px #00e5e8!important;
 }
 .public-shell.cents-landing.ref-landing .ref-hero h1{
-  margin:0 0 18px!important;font-size:clamp(54px,7.2vw,76px)!important;
-  line-height:1.08!important;letter-spacing:-2.8px!important;
+  margin:0 0 18px!important;
+  color:#f5f7ff!important;
+  font-size:clamp(54px,7.1vw,70px)!important;
+  line-height:1.08!important;
+  letter-spacing:-2.8px!important;
+  font-weight:750!important;
 }
-.public-shell.cents-landing.ref-landing .ref-hero h1 span{color:#00cfe0!important}
+.public-shell.cents-landing.ref-landing .ref-hero h1 span{
+  color:#00cfe0!important;
+  text-shadow:0 0 16px rgba(0,207,224,.12)!important;
+}
 .public-shell.cents-landing.ref-landing .ref-hero-copy>p{
-  max-width:850px!important;margin:0!important;font-size:26px!important;
-  line-height:1.42!important;color:#9ebfe9!important;
+  max-width:850px!important;
+  margin:0!important;
+  color:#9ebfe9!important;
+  font-size:24px!important;
+  line-height:1.42!important;
 }
 .public-shell.cents-landing.ref-landing .ref-price-line{
-  margin:36px 0 26px!important;font-size:38px!important;
+  margin:36px 0 26px!important;
+  color:#f5f7ff!important;
+  font-size:38px!important;
+  line-height:1.2!important;
+  font-weight:650!important;
 }
-.public-shell.cents-landing.ref-landing .ref-price-line b{font-size:48px!important;color:#ffc52d!important}
+.public-shell.cents-landing.ref-landing .ref-price-line b{
+  color:#ffc52d!important;
+  font-size:48px!important;
+}
 .public-shell.cents-landing.ref-landing .ref-hero-actions{
-  display:grid!important;grid-template-columns:1.08fr 1fr!important;
-  gap:20px!important;margin:0!important;
+  display:grid!important;
+  grid-template-columns:1.08fr 1fr!important;
+  gap:20px!important;
+  margin:0!important;
 }
 .public-shell.cents-landing.ref-landing .ref-primary-button,
 .public-shell.cents-landing.ref-landing .ref-secondary-button{
-  min-width:0!important;width:100%!important;height:82px!important;
-  padding:0 20px!important;border-radius:22px!important;font-size:25px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:100%!important;
+  height:82px!important;
+  min-height:82px!important;
+  padding:0 20px!important;
+  gap:22px!important;
+  border-radius:22px!important;
+  color:#f5f7ff!important;
+  font-size:25px!important;
+  font-weight:650!important;
 }
 .public-shell.cents-landing.ref-landing .ref-primary-button{
+  border:1px solid #04e5e5!important;
   background:linear-gradient(105deg,#00e2c7 0%,#078be9 100%)!important;
-  border:1px solid #04e5e5!important;box-shadow:0 0 24px #00d8e955,inset 0 1px #ffffff66!important;
+  box-shadow:0 0 24px rgba(0,216,233,.34),inset 0 1px rgba(255,255,255,.4)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-secondary-button{
-  background:rgba(3,23,47,.94)!important;border:1px solid #078cbb!important;
+  border:1px solid #078cbb!important;
+  background:rgba(3,23,47,.94)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-proof{
-  margin-top:26px!important;gap:16px!important;font-size:19px!important;color:#9dbde4!important;
+  display:flex!important;
+  align-items:center!important;
+  margin-top:26px!important;
+  gap:16px!important;
+  color:#9dbde4!important;
+  font-size:19px!important;
 }
-.public-shell.cents-landing.ref-landing .ref-proof svg{width:34px!important;height:34px!important;color:#00e4e7!important}
+.public-shell.cents-landing.ref-landing .ref-proof svg{
+  width:34px!important;
+  height:34px!important;
+  flex:0 0 34px!important;
+  color:#00e4e7!important;
+}
 .public-shell.cents-landing.ref-landing .ref-platform-section{margin:60px 4px 28px!important}
 .public-shell.cents-landing.ref-landing .ref-section-kicker{
-  margin:0 0 12px!important;font-size:18px!important;letter-spacing:2.6px!important;color:#93b9e9!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:24px!important;
+  margin:0 0 12px!important;
+  color:#93b9e9!important;
+  font-size:18px!important;
+  letter-spacing:2.6px!important;
 }
 .public-shell.cents-landing.ref-landing .ref-section-kicker i{
-  width:58px!important;height:5px!important;flex-basis:58px!important;background:#00e1e5!important;
+  display:block!important;
+  width:58px!important;
+  height:5px!important;
+  flex:0 0 58px!important;
+  background:#00e1e5!important;
 }
 .public-shell.cents-landing.ref-landing .ref-platform-section h2{
-  margin:0!important;font-size:42px!important;line-height:1.2!important;
+  margin:0!important;
+  color:#f5f7ff!important;
+  font-size:42px!important;
+  line-height:1.2!important;
 }
 .public-shell.cents-landing.ref-landing .ref-section-subtitle{
-  margin:8px 0 28px!important;font-size:23px!important;color:#9dbde4!important;
+  margin:8px 0 28px!important;
+  color:#9dbde4!important;
+  font-size:23px!important;
+  line-height:1.35!important;
 }
 .public-shell.cents-landing.ref-landing .ref-action-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 20px!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px 20px!important;
 }
 .public-shell.cents-landing.ref-landing .ref-action-card{
-  height:108px!important;min-height:108px!important;padding:12px 18px!important;
-  gap:18px!important;border:1px solid #087c9e!important;border-radius:25px!important;
-  background:linear-gradient(115deg,#04243c,#061936 65%,#07152e)!important;
-  box-shadow:inset 0 0 24px #00c9d51a!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  height:108px!important;
+  min-height:108px!important;
+  padding:12px 18px!important;
+  gap:18px!important;
+  border:1px solid transparent!important;
+  border-radius:25px!important;
+  color:#f5f7ff!important;
+  background:
+    linear-gradient(115deg,#04243c,#061936 65%,#07152e) padding-box,
+    linear-gradient(110deg,#00cdbf,#087ac2) border-box!important;
+  box-shadow:inset 0 0 24px rgba(0,201,213,.10)!important;
+  text-align:left!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card:nth-child(2){
+  background:
+    linear-gradient(115deg,#04243c,#061936 65%,#07152e) padding-box,
+    linear-gradient(110deg,#00cdbf,#3158c9,#a23be0) border-box!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card:nth-child(3){
+  background:
+    linear-gradient(115deg,#04243c,#061936 65%,#07152e) padding-box,
+    linear-gradient(110deg,#9a3be0,#087ac2) border-box!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card:nth-child(4){
+  background:
+    linear-gradient(115deg,#04243c,#061936 65%,#07152e) padding-box,
+    linear-gradient(110deg,#00cdbf,#a23be0) border-box!important;
 }
 .public-shell.cents-landing.ref-landing .ref-action-icon{
-  width:78px!important;height:78px!important;flex:0 0 78px!important;
-  border-radius:20px!important;background:linear-gradient(145deg,#075d70,#06415d)!important;
-  color:#00e5e9!important;border:1px solid #087fa9!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:78px!important;
+  height:78px!important;
+  flex:0 0 78px!important;
+  border-radius:20px!important;
+  border:1px solid #087fa9!important;
+  color:#00e5e9!important;
+  background:linear-gradient(145deg,#075d70,#06415d)!important;
+}
+.public-shell.cents-landing.ref-landing .ref-action-card:nth-child(3) .ref-action-icon{
+  color:#c45cff!important;
+  border-color:#8d3bd1!important;
+  background:linear-gradient(145deg,#54228b,#35185f)!important;
 }
 .public-shell.cents-landing.ref-landing .ref-action-icon svg{width:42px!important;height:42px!important}
-.public-shell.cents-landing.ref-landing .ref-action-copy{gap:7px!important}
-.public-shell.cents-landing.ref-landing .ref-action-copy b{font-size:27px!important}
-.public-shell.cents-landing.ref-landing .ref-action-copy small{font-size:19px!important;color:#9dbde4!important}
-.public-shell.cents-landing.ref-landing .ref-action-card>strong{font-size:44px!important}
-.public-shell.cents-landing.ref-landing .ref-trust-strip{
-  height:96px!important;min-height:96px!important;margin-top:24px!important;padding:14px 24px!important;
-  gap:18px!important;border:1px solid transparent!important;border-radius:25px!important;
-  background:linear-gradient(105deg,#04374a,#061936 58%,#28154d) padding-box,
-    linear-gradient(105deg,#00e3d4,#1479c8,#bd37e9) border-box!important;
-  box-shadow:inset 0 0 28px #00cfff1c!important;
+.public-shell.cents-landing.ref-landing .ref-action-copy{display:flex!important;flex-direction:column!important;gap:7px!important}
+.public-shell.cents-landing.ref-landing .ref-action-copy b{color:#f5f7ff!important;font-size:27px!important}
+.public-shell.cents-landing.ref-landing .ref-action-copy small{color:#9dbde4!important;font-size:19px!important}
+.public-shell.cents-landing.ref-landing .ref-action-card>strong{
+  margin-left:auto!important;
+  color:#f5f7ff!important;
+  font-size:44px!important;
+  font-weight:400!important;
 }
-.public-shell.cents-landing.ref-landing .ref-trust-strip svg{width:52px!important;height:52px!important;color:#00e5e8!important}
-.public-shell.cents-landing.ref-landing .ref-trust-strip span{font-size:24px!important}
-.public-shell.cents-landing.ref-landing .ref-trust-strip strong{font-size:44px!important}
+.public-shell.cents-landing.ref-landing .ref-trust-strip{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  height:96px!important;
+  min-height:96px!important;
+  margin-top:24px!important;
+  padding:14px 24px!important;
+  gap:18px!important;
+  border:1px solid transparent!important;
+  border-radius:25px!important;
+  color:#f5f7ff!important;
+  background:
+    linear-gradient(105deg,#04374a,#061936 58%,#28154d) padding-box,
+    linear-gradient(105deg,#00e3d4,#1479c8,#bd37e9) border-box!important;
+  box-shadow:inset 0 0 28px rgba(0,207,255,.11)!important;
+  text-align:left!important;
+}
+.public-shell.cents-landing.ref-landing .ref-trust-strip svg{width:52px!important;height:52px!important;flex:0 0 52px!important;color:#00e5e8!important}
+.public-shell.cents-landing.ref-landing .ref-trust-strip span{font-size:24px!important;font-weight:600!important}
+.public-shell.cents-landing.ref-landing .ref-trust-strip strong{margin-left:auto!important;font-size:44px!important;font-weight:400!important}
 @media(max-width:1050px) and (min-width:721px){
-  .public-shell.cents-landing.ref-landing .ref-header{height:130px!important;min-height:130px!important;padding:0 20px!important;gap:16px!important}
-  .public-shell.cents-landing.ref-landing .ref-brand{font-size:30px!important;gap:8px!important}
-  .public-shell.cents-landing.ref-landing .ref-brand-logo{width:82px!important;height:82px!important;flex-basis:82px!important}
-  .public-shell.cents-landing.ref-landing .ref-menu-button{width:60px!important;height:56px!important;flex-basis:60px!important}
-  .public-shell.cents-landing.ref-landing .ref-language{height:56px!important;padding:0 13px!important}
-  .public-shell.cents-landing.ref-landing .ref-language select{font-size:16px!important;max-width:105px!important}
-  .public-shell.cents-landing.ref-landing .ref-hero{padding:34px 36px 32px!important}
+  .public-shell.cents-landing.ref-landing .ref-header{height:108px!important;min-height:108px!important;padding:0 20px!important;gap:16px!important}
+  .public-shell.cents-landing.ref-landing .ref-brand{font-size:36px!important;gap:16px!important}
+  .public-shell.cents-landing.ref-landing .ref-brand-logo{width:120px!important;height:110px!important;flex-basis:120px!important}
+  .public-shell.cents-landing.ref-landing .ref-menu-button{width:62px!important;height:58px!important;flex-basis:62px!important}
+  .public-shell.cents-landing.ref-landing .ref-language{height:58px!important;padding:0 17px!important}
+  .public-shell.cents-landing.ref-landing .ref-language select{font-size:18px!important;max-width:125px!important}
+  .public-shell.cents-landing.ref-landing .ref-main{width:calc(100% - 40px)!important;padding:22px 0 110px!important}
+  .public-shell.cents-landing.ref-landing .ref-hero{min-height:647px!important;padding:34px 36px 32px!important}
   .public-shell.cents-landing.ref-landing .ref-hero h1{font-size:clamp(52px,7.1vw,70px)!important}
   .public-shell.cents-landing.ref-landing .ref-hero-copy>p{font-size:24px!important}
   .public-shell.cents-landing.ref-landing .ref-action-copy b{font-size:24px!important}
@@ -5870,15 +6068,15 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   .public-shell.cents-landing.ref-landing .ref-header{height:76px!important;min-height:76px!important;padding:0 12px!important;gap:7px!important}
   .public-shell.cents-landing.ref-landing .ref-menu-button{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:12px!important}
   .public-shell.cents-landing.ref-landing .ref-brand{font-size:18px!important;gap:4px!important;letter-spacing:-.5px!important}
-  .public-shell.cents-landing.ref-landing .ref-brand-logo{width:48px!important;height:48px!important;flex-basis:48px!important}
+  .public-shell.cents-landing.ref-landing .ref-brand-logo{width:54px!important;height:54px!important;flex-basis:54px!important}
   .public-shell.cents-landing.ref-landing .ref-header-spacer{display:block!important;flex:1 1 auto!important}
   .public-shell.cents-landing.ref-landing .ref-language{height:42px!important;min-height:42px!important;padding:0 7px!important;gap:4px!important;border-radius:12px!important}
   .public-shell.cents-landing.ref-landing .ref-globe{font-size:17px!important}
   .public-shell.cents-landing.ref-landing .ref-language select{max-width:65px!important;font-size:11px!important}
   .public-shell.cents-landing.ref-landing .ref-chevron{font-size:17px!important}
-  .public-shell.cents-landing.ref-landing .ref-main{width:calc(100% - 24px)!important;padding:18px 0 30px!important}
-  .public-shell.cents-landing.ref-landing .ref-hero{padding:23px 17px 20px!important;border-radius:20px!important}
-  .public-shell.cents-landing.ref-landing .ref-hero-kicker{font-size:10px!important;letter-spacing:1.1px!important;margin-bottom:17px!important}
+  .public-shell.cents-landing.ref-landing .ref-main{width:calc(100% - 24px)!important;padding:18px 0 40px!important}
+  .public-shell.cents-landing.ref-landing .ref-hero{min-height:0!important;padding:23px 17px 20px!important;border-radius:20px!important}
+  .public-shell.cents-landing.ref-landing .ref-hero-kicker{font-size:10px!important;letter-spacing:1.1px!important;margin-bottom:17px!important;gap:9px!important}
   .public-shell.cents-landing.ref-landing .ref-hero-kicker i{width:9px!important;height:9px!important;flex-basis:9px!important}
   .public-shell.cents-landing.ref-landing .ref-hero h1{font-size:clamp(32px,8.5vw,44px)!important;letter-spacing:-1.3px!important;margin-bottom:12px!important}
   .public-shell.cents-landing.ref-landing .ref-hero-copy>p{font-size:15px!important}
@@ -5890,7 +6088,7 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   .public-shell.cents-landing.ref-landing .ref-proof{margin-top:16px!important;font-size:11px!important;gap:8px!important}
   .public-shell.cents-landing.ref-landing .ref-proof svg{width:22px!important;height:22px!important}
   .public-shell.cents-landing.ref-landing .ref-platform-section{margin:32px 2px 16px!important}
-  .public-shell.cents-landing.ref-landing .ref-section-kicker{font-size:10px!important;letter-spacing:1.2px!important;margin-bottom:7px!important}
+  .public-shell.cents-landing.ref-landing .ref-section-kicker{font-size:10px!important;letter-spacing:1.2px!important;margin-bottom:7px!important;gap:12px!important}
   .public-shell.cents-landing.ref-landing .ref-section-kicker i{width:35px!important;height:3px!important;flex-basis:35px!important}
   .public-shell.cents-landing.ref-landing .ref-platform-section h2{font-size:24px!important}
   .public-shell.cents-landing.ref-landing .ref-section-subtitle{font-size:13px!important;margin:5px 0 14px!important}
@@ -5903,7 +6101,7 @@ a,.link,.accent,.eyebrow,.pill,.kicker,.section-kicker{color:#54dbe2}
   .public-shell.cents-landing.ref-landing .ref-action-copy small{font-size:12px!important}
   .public-shell.cents-landing.ref-landing .ref-action-card>strong{font-size:33px!important}
   .public-shell.cents-landing.ref-landing .ref-trust-strip{height:auto!important;min-height:68px!important;margin-top:13px!important;padding:10px 12px!important;gap:9px!important;border-radius:15px!important}
-  .public-shell.cents-landing.ref-landing .ref-trust-strip svg{width:34px!important;height:34px!important}
+  .public-shell.cents-landing.ref-landing .ref-trust-strip svg{width:34px!important;height:34px!important;flex-basis:34px!important}
   .public-shell.cents-landing.ref-landing .ref-trust-strip span{font-size:13px!important}
   .public-shell.cents-landing.ref-landing .ref-trust-strip strong{font-size:30px!important}
 }
