@@ -41,15 +41,18 @@ function LandingExchangeMark() {
     <defs>
       <linearGradient id="landing-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#70ffff"/><stop offset=".48" stopColor="#00b8ef"/><stop offset="1" stopColor="#0067c7"/></linearGradient>
       <radialGradient id="landing-disc"><stop stopColor="#09254a"/><stop offset="1" stopColor="#010b20"/></radialGradient>
+      <linearGradient id="landing-arrow-top" x1="0" y1="0" x2="0.8" y2="1"><stop stopColor="#a4ffff"/><stop offset=".22" stopColor="#16edff"/><stop offset=".62" stopColor="#00bfe9"/><stop offset="1" stopColor="#0876c7"/></linearGradient>
+      <linearGradient id="landing-arrow-bottom" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b5ffff"/><stop offset=".25" stopColor="#13eaff"/><stop offset=".72" stopColor="#00aee5"/><stop offset="1" stopColor="#075eb5"/></linearGradient>
       <filter id="landing-glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="landing-arrow-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/><feOffset dy="4" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <circle cx="150" cy="150" r="137" fill="none" stroke="#00baff" strokeWidth="3" opacity=".35" filter="url(#landing-glow)"/>
     <circle cx="150" cy="150" r="123" fill="url(#landing-disc)" stroke="url(#landing-ring)" strokeWidth="8" filter="url(#landing-glow)"/>
     <circle cx="150" cy="150" r="108" fill="none" stroke="#00c9f4" strokeWidth="2" opacity=".55"/>
-    <path d="M75 130C77 94 109 68 150 68C178 68 200 80 215 99" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M228 114L201 113L215 92Z" fill="#00d9f5"/>
-    <path d="M225 170C223 206 191 232 150 232C122 232 100 220 85 201" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M72 186L99 187L85 208Z" fill="#00d9f5"/>
+    <g filter="url(#landing-arrow-shadow)">
+      <path d="M43 166C37 103 81 49 143 37C201 26 253 55 280 105L294 153L225 132L249 111C228 80 190 64 151 72C108 81 79 119 82 163Z" fill="url(#landing-arrow-top)" stroke="#69f8ff" strokeWidth="2.5" strokeLinejoin="round"/>
+      <path d="M257 169C263 232 219 282 157 293C99 304 47 275 20 225L6 177L75 197L52 218C73 250 111 267 150 259C193 251 222 216 218 174Z" fill="url(#landing-arrow-bottom)" stroke="#55efff" strokeWidth="2.5" strokeLinejoin="round"/>
+    </g>
     <text x="145" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="66" fontWeight="900" fontStyle="italic" fill="#fff">100</text>
     <text x="227" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="70" fontWeight="900" fill="#ffc43d">¢</text>
   </svg>
