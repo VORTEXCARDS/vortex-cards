@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { createClient } from '@supabase/supabase-js'
 import {
   Home, CreditCard, Users, Store, UserRound, Shield, ArrowLeftRight,
-  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag, Pin, PinOff, ClipboardList, Globe
+  Plus, Copy, Menu, X, Download, Wallet, LogOut, Trash2, Sparkles, Eye, Mail, Gem, Trophy, History, Layers, Search, Gamepad2, MessageCircle, Send, Flag, Pin, PinOff, ClipboardList, Globe, ChevronRight, LogIn
 } from 'lucide-react'
 import './style.css'
 import WantedSection from './WantedSection.jsx'
@@ -33,6 +33,25 @@ function PublicCentLogo({ className = '' }) {
     <circle cx="66" cy="60" r="40" fill="none" stroke="#00c9ef" strokeWidth="1.5" opacity=".65"/>
     <path d="M3 38h22M0 49h20M7 60h17" stroke="#00dff2" strokeWidth="4" strokeLinecap="round" opacity=".95"/>
     <text x="66" y="82" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="75" fontWeight="800" fill="#ffc83d">¢</text>
+  </svg>
+}
+
+function LandingExchangeMark() {
+  return <svg viewBox="0 0 300 300" role="img" aria-label="100 центов" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="landing-ring" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#70ffff"/><stop offset=".48" stopColor="#00b8ef"/><stop offset="1" stopColor="#0067c7"/></linearGradient>
+      <radialGradient id="landing-disc"><stop stopColor="#09254a"/><stop offset="1" stopColor="#010b20"/></radialGradient>
+      <filter id="landing-glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <circle cx="150" cy="150" r="137" fill="none" stroke="#00baff" strokeWidth="3" opacity=".35" filter="url(#landing-glow)"/>
+    <circle cx="150" cy="150" r="123" fill="url(#landing-disc)" stroke="url(#landing-ring)" strokeWidth="8" filter="url(#landing-glow)"/>
+    <circle cx="150" cy="150" r="108" fill="none" stroke="#00c9f4" strokeWidth="2" opacity=".55"/>
+    <path d="M65 123A91 91 0 0 1 218 75" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M207 48l48 43-64-1z" fill="#00d9f5"/>
+    <path d="M235 177A91 91 0 0 1 82 225" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M94 251l-48-43 64 1z" fill="#00d9f5"/>
+    <text x="145" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="66" fontWeight="900" fontStyle="italic" fill="#fff">100</text>
+    <text x="227" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="70" fontWeight="900" fill="#ffc43d">¢</text>
   </svg>
 }
 
@@ -3010,29 +3029,31 @@ function App() {
       setPublicAuthOpen(true)
       setNotice('')
     }
-    const publicPage = <div className="public-shell cents-landing ref-landing">
-      <header className="ref-header">
-        <button className="ref-menu-button" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(v => !v)}>
+    const publicPage = <div className="landing-v2">
+      <header className="landing-v2-header">
+        <button className="landing-v2-menu" type="button" aria-label={menu ? "Закрыть меню" : "Открыть меню"} onClick={() => setMenu(v => !v)}>
           {menu ? <X size={27}/> : <Menu size={27}/>}
         </button>
-        <a className="ref-brand" href="#top" aria-label="100 ЦЕНТОВ — главная">
-          <PublicCentLogo className="ref-brand-logo"/>
+        <a className="landing-v2-brand" href="#top" aria-label="100 ЦЕНТОВ — главная">
+          <span className="landing-v2-small-mark"><LandingExchangeMark/></span>
           <span>100<b>¢</b>ЕНТОВ</span>
         </a>
-        <div className="ref-header-spacer"/>
-        <label className="ref-language" aria-label="Язык">
-          <Globe className="ref-globe" size={23}/>
+        <div className="landing-v2-header-spacer"/>
+        <div className="landing-v2-price">Обмен от $1</div>
+        <label className="landing-v2-language" aria-label="Язык">
+          <Globe size={23}/>
           <select value={language} onChange={e => setLanguage(e.target.value)}>
             <option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
           </select>
-          <span className="ref-chevron">⌄</span>
+          <span>⌄</span>
         </label>
-        {menu && <nav className="ref-menu-popover" aria-label="Меню">
+        <div className="landing-v2-online"><i/>ONLINE</div>
+        {menu && <nav className="landing-v2-menu-popover" aria-label="Меню">
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('terms') }}>Пользовательское соглашение</button>
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('faq') }}>FAQ</button>
         </nav>}
       </header>
-      <main className="ref-main" id="top">
+      <main className="landing-v2-main" id="top">
         {publicInfoPage ? <section className="public-info-page ref-info-page">
           <button type="button" className="outline public-back" onClick={() => setPublicInfoPage('')}>← На главную</button>
           {publicInfoPage === 'terms' ? <>
@@ -3049,21 +3070,36 @@ function App() {
           </>}
         </section> : <>
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
-          <section className="ref-hero ref-hero-centered" aria-labelledby="ref-hero-title">
-            <div className="ref-hero-copy">
-              <PublicCentLogo className="ref-hero-brand-logo"/>
-              <h1 id="ref-hero-title">100<span>¢</span>ЕНТОВ</h1>
-              <div className="ref-price-line">Обмен от <b>$1</b></div>
-              <p>Доска объявлений для небольших обменов криптовалюты.</p>
-              <div className="ref-hero-actions">
-                <button type="button" className="ref-primary-button" onClick={() => openPublicAuth('login')}>Войти</button>
-                <button type="button" className="ref-secondary-button" onClick={() => openPublicAuth('signup')}>Зарегистрироваться</button>
+          <div className="landing-v2-overview">
+            <div><div className="landing-v2-eyebrow"><i/>100¢ЕНТОВ · МАЛЕНЬКИЕ СУММЫ</div><h1>Обзор</h1></div>
+            <div className="landing-v2-avatar">V</div>
+          </div>
+          <section className="landing-v2-hero">
+            <div className="landing-v2-hero-copy">
+              <div className="landing-v2-eyebrow"><i/>100¢ЕНТОВ · ЦИФРОВАЯ ПЛАТФОРМА</div>
+              <h2>Маленькие суммы.<br/><em>Понятный обмен.</em></h2>
+              <p>Покупка и продажа криптовалюты от эквивалента $1 —<br className="landing-v2-desktop-break"/> просто и без лишних разделов.</p>
+              <div className="landing-v2-hero-price">Обмен от <b>$1</b></div>
+              <div className="landing-v2-actions">
+                <button type="button" className="landing-v2-create" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={34}/>Создать аккаунт</button>
+                <button type="button" className="landing-v2-login" onClick={() => openPublicAuth('login')}><LogIn size={31}/>Войти</button>
               </div>
+              <div className="landing-v2-note"><Shield size={31}/>Объявления модерируются. Поддержка — внутри платформы.</div>
+            </div>
+            <div className="landing-v2-hero-art"><LandingExchangeMark/></div>
+          </section>
+          <section className="landing-v2-platform">
+            <div className="landing-v2-section-kicker"><i/>ПЛАТФОРМА 100¢ЕНТОВ</div>
+            <h2>Всё важное – в одном месте</h2>
+            <p>Удобные инструменты, личный кабинет и поддержка – без лишнего шума.</p>
+            <div className="landing-v2-cards">
+              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><ArrowLeftRight/></span><span><strong>Продам</strong><small>Открыть объявление</small></span><ChevronRight/></button>
+              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><ArrowLeftRight/></span><span><strong>Куплю</strong><small>Открыть объявление</small></span><ChevronRight/></button>
+              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><UserRound/></span><span><strong>Личный кабинет</strong><small>Открыть кабинет</small></span><ChevronRight/></button>
+              <button type="button" className="landing-v2-card" onClick={() => openPublicAuth('login')}><span className="landing-v2-card-icon"><Mail/></span><span><strong>Поддержка</strong><small>Связаться с нами</small></span><ChevronRight/></button>
             </div>
           </section>
-          <button type="button" className="ref-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
-            <Users size={45}/><span><strong>Надёжная площадка</strong><small>для обмена криптовалюты</small></span><b className="ref-trust-arrow">›</b>
-          </button>
+          <button type="button" className="landing-v2-trust" onClick={() => setPublicInfoPage('faq')}><Shield/><span>Строим платформу, которой можно доверять</span><ChevronRight/></button>
         </>}
       </main>
     </div>
