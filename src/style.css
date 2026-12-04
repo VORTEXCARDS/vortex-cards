@@ -1509,14 +1509,14 @@ body{
 .install-menu-item:hover{background:#172034!important;border-color:#263d57!important;color:#fff!important}
 
 /* Compact overview actions: listings, account and app installation */
-.overview-feature-grid-compact{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.overview-feature-grid-compact{grid-template-columns:minmax(0,1fr);gap:12px}
 .overview-feature-compact{min-height:78px;height:auto;padding:13px 15px;display:flex;flex-direction:row;align-items:center;gap:12px;border-radius:13px;text-align:left}
 .overview-feature-compact .overview-feature-icon{width:42px;height:42px;min-width:42px;margin:0;border-radius:11px}
 .overview-feature-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
 .overview-feature-compact .overview-feature-copy b{margin:0;font-size:13px;line-height:1.25}
 .overview-feature-compact .overview-feature-copy small{color:#98a8bb;font-size:10px;line-height:1.35}
 .overview-feature-arrow{color:#75dcd9;font-size:17px;margin-left:auto}
-@media(max-width:760px){.overview-feature-grid-compact{grid-template-columns:1fr;gap:9px}.overview-feature-compact{min-height:68px;padding:10px 13px}.overview-feature-compact .overview-feature-icon{width:39px;height:39px;min-width:39px}.overview-feature-compact .overview-feature-copy b{font-size:13px}}
+@media(max-width:760px){.overview-feature-grid-compact{grid-template-columns:minmax(0,1fr);gap:12px}.overview-feature-compact{min-height:78px;padding:13px 15px}.overview-feature-compact .overview-feature-icon{width:42px;height:42px;min-width:42px}.overview-feature-compact .overview-feature-copy b{font-size:13px}}
 
 /* Keep sign-in and registration dialogs the same size and visual structure */
 .public-auth-panel{min-height:520px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
