@@ -3020,7 +3020,6 @@ function App() {
           <span>100<b>¢</b>ЕНТОВ</span>
         </a>
         <div className="ref-header-spacer"/>
-        <button type="button" className="ref-exchange-button" onClick={() => openPublicAuth('signup')}>Обмен от $1</button>
         <label className="ref-language" aria-label="Язык">
           <span className="ref-globe">◎</span>
           <select value={language} onChange={e => setLanguage(e.target.value)}>
@@ -3068,7 +3067,7 @@ function App() {
             </div>
           </section>
           <section className="ref-platform-section" id="directions">
-            <div className="ref-section-kicker"><i/>ПЛАТФОРМА 100 ЦЕНТОВ</div>
+            <div className="ref-section-kicker"><i/>ПЛАТФОРМА 100¢ЕНТОВ</div>
             <h2>Всё важное — в одном месте</h2>
             <p className="ref-section-subtitle">Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
             <div className="ref-action-grid">
