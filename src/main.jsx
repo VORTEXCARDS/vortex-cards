@@ -46,10 +46,10 @@ function LandingExchangeMark() {
     <circle cx="150" cy="150" r="137" fill="none" stroke="#00baff" strokeWidth="3" opacity=".35" filter="url(#landing-glow)"/>
     <circle cx="150" cy="150" r="123" fill="url(#landing-disc)" stroke="url(#landing-ring)" strokeWidth="8" filter="url(#landing-glow)"/>
     <circle cx="150" cy="150" r="108" fill="none" stroke="#00c9f4" strokeWidth="2" opacity=".55"/>
-    <path d="M65 123A91 91 0 0 1 218 75" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M207 48l48 43-64-1z" fill="#00d9f5"/>
-    <path d="M235 177A91 91 0 0 1 82 225" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M94 251l-48-43 64 1z" fill="#00d9f5"/>
+    <path d="M75 130C77 94 109 68 150 68C178 68 200 80 215 99" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M228 114L201 113L215 92Z" fill="#00d9f5"/>
+    <path d="M225 170C223 206 191 232 150 232C122 232 100 220 85 201" fill="none" stroke="#00d9f5" strokeWidth="13" strokeLinecap="round"/>
+    <path d="M72 186L99 187L85 208Z" fill="#00d9f5"/>
     <text x="145" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="66" fontWeight="900" fontStyle="italic" fill="#fff">100</text>
     <text x="227" y="165" textAnchor="middle" fontFamily="Arial,sans-serif" fontSize="70" fontWeight="900" fill="#ffc43d">¢</text>
   </svg>
