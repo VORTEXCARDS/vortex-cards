@@ -6854,3 +6854,15 @@ body:has(.public-shell.cents-landing.ref-landing) {
  .landing-v2-trust>svg:first-child{width:29px;height:29px}
  .landing-v2-trust>svg:last-child{width:21px;height:21px}
 }
+
+
+/* Landing overview: stack the four action cards vertically at full width, preserving their 78px height. */
+.main .overview-feature-grid-compact{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+}
+.main .overview-feature-compact{
+  height:78px!important;
+  min-height:78px!important;
+  box-sizing:border-box!important;
+}
