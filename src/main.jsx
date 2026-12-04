@@ -3028,12 +3028,8 @@ function App() {
           <span className="ref-chevron">⌄</span>
         </label>
         {menu && <nav className="ref-menu-popover" aria-label="Меню">
-          <a href="#directions" onClick={() => setMenu(false)}>Продам / Куплю</a>
-          <a href="#trust" onClick={() => setMenu(false)}>О платформе</a>
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('terms') }}>Пользовательское соглашение</button>
           <button type="button" onClick={() => { setMenu(false); setPublicInfoPage('faq') }}>FAQ</button>
-          <button type="button" onClick={() => { setMenu(false); openPublicAuth('login') }}>Войти</button>
-          <button type="button" onClick={() => { setMenu(false); openPublicAuth('signup') }}>Создать аккаунт</button>
         </nav>}
       </header>
       <main className="ref-main" id="top">
@@ -3053,36 +3049,16 @@ function App() {
           </>}
         </section> : <>
           {notice && <div className="notice" role="status"><span>{notice}</span><button type="button" aria-label="Закрыть" onClick={() => setNotice('')}>×</button></div>}
-          <section className="ref-hero" aria-labelledby="ref-hero-title">
+          <section className="ref-hero ref-hero-centered" aria-labelledby="ref-hero-title">
             <div className="ref-hero-copy">
-              <div className="ref-hero-kicker"><i/>100¢ЕНТОВ <b>•</b> МИКРООБМЕН</div>
-              <h1 id="ref-hero-title">Маленькие суммы.<br/><span>Понятный обмен.</span></h1>
-              <p>Покупка и продажа криптовалюты от эквивалента $1 —<br className="ref-desktop-break"/> просто и без лишних разделов.</p>
+              <PublicCentLogo className="ref-hero-brand-logo"/>
+              <h1 id="ref-hero-title">100<span>¢</span>ЕНТОВ</h1>
               <div className="ref-price-line">Обмен от <b>$1</b></div>
+              <p>Доска объявлений для небольших обменов криптовалюты.</p>
               <div className="ref-hero-actions">
-                <button type="button" className="ref-primary-button" onClick={() => openPublicAuth('signup')}><ArrowLeftRight size={29}/>Создать аккаунт</button>
-                <button type="button" className="ref-secondary-button" onClick={() => openPublicAuth('login')}><UserRound size={26}/>Войти</button>
+                <button type="button" className="ref-primary-button" onClick={() => openPublicAuth('login')}>Войти</button>
+                <button type="button" className="ref-secondary-button" onClick={() => openPublicAuth('signup')}>Зарегистрироваться</button>
               </div>
-              <div className="ref-proof"><Shield size={29}/><span>Объявления модерируются. Поддержка — внутри платформы.</span></div>
-            </div>
-          </section>
-          <section className="ref-platform-section" id="directions">
-            <div className="ref-section-kicker"><i/>ПЛАТФОРМА 100¢ЕНТОВ</div>
-            <h2>Всё важное — в одном месте</h2>
-            <p className="ref-section-subtitle">Удобные инструменты, личный кабинет и поддержка — без лишнего шума.</p>
-            <div className="ref-action-grid">
-              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('signup')}>
-                <span className="ref-action-icon"><ArrowLeftRight size={37}/></span><span className="ref-action-copy"><b>Продам</b><small>Открыть объявление</small></span><strong>›</strong>
-              </button>
-              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('signup')}>
-                <span className="ref-action-icon"><ArrowLeftRight size={37}/></span><span className="ref-action-copy"><b>Куплю</b><small>Открыть объявление</small></span><strong>›</strong>
-              </button>
-              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('login')}>
-                <span className="ref-action-icon"><UserRound size={37}/></span><span className="ref-action-copy"><b>Личный кабинет</b><small>Открыть кабинет</small></span><strong>›</strong>
-              </button>
-              <button type="button" className="ref-action-card" onClick={() => openPublicAuth('login')}>
-                <span className="ref-action-icon"><Mail size={35}/></span><span className="ref-action-copy"><b>Поддержка</b><small>Связаться с нами</small></span><strong>›</strong>
-              </button>
             </div>
           </section>
           <button type="button" className="ref-trust-strip" id="trust" onClick={() => setPublicInfoPage('faq')}>
