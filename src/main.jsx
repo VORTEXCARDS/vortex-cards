@@ -65,7 +65,7 @@ function App() {
   return <div className="app-shell">
     <header className="topbar">
       <button className="icon-btn mobile-only" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
-      <div className="brand-mark"><span className="brand-gem">¢</span><span>100¢ЕНТОВ</span></div>
+      <div className="brand-mark"><span className="brand-gem" aria-label="100 cents logo"><svg viewBox="0 0 48 48" role="img"><defs><linearGradient id="coinGlow" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#22e6dc"/><stop offset="1" stopColor="#087b9b"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="#061426" stroke="url(#coinGlow)" strokeWidth="2.5"/><path d="M10 18a15 15 0 0 1 25-5l3 3m0 0-1-7m1 7-7-1M38 30a15 15 0 0 1-25 5l-3-3m0 0 1 7m-1-7 7 1" fill="none" stroke="#22e6dc" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/><text x="24" y="29" textAnchor="middle" fontSize="13" fontWeight="900" fill="#f7c84b">100¢</text></svg></span><span>100¢ЕНТОВ</span></div>
       <div className="top-actions">
         <span className="status"><i/> {supabase?'ONLINE':'DEMO MODE'}</span>
         {installPrompt && <button className="install-btn" onClick={async()=>{installPrompt.prompt();setInstallPrompt(null)}}><Download size={16}/> Установить</button>}
