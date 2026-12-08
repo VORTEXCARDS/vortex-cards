@@ -29,7 +29,7 @@ function App() {
   useEffect(() => {
     const handler = e => { e.preventDefault(); setInstallPrompt(e) }
     window.addEventListener('beforeinstallprompt', handler)
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{})
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(()=>{})
     if (supabase) supabase.auth.getSession().then(({data}) => setUser(data.session?.user || null))
     return () => window.removeEventListener('beforeinstallprompt', handler)
   }, [])
