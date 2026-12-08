@@ -1,4 +1,4 @@
-const CACHE = 'vortex-cards-v1';
+const CACHE = '100-centov-v2';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
