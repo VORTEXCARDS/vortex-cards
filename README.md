@@ -1,4 +1,4 @@
-# VORTEX CARDS — PWA starter
+# 100¢ЕНТОВ — PWA starter
 
 Устанавливаемое веб-приложение для Android (PWA), интерфейс на русском языке.
 
@@ -29,7 +29,7 @@
 1. Разместите production build (`npm run build`, папка `dist`) на хостинге с HTTPS.
 2. Откройте адрес сайта в Chrome на Android.
 3. Нажмите меню Chrome → «Установить приложение» или «Добавить на главный экран».
-4. Запускайте VORTEX CARDS с иконки.
+4. Запускайте 100¢ЕНТОВ с иконки.
 
 Если Chrome не показывает установку, проверьте HTTPS, manifest и service worker.
 
