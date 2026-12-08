@@ -65,7 +65,7 @@ function App() {
   return <div className="app-shell">
     <header className="topbar">
       <button className="icon-btn mobile-only" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
-      <div className="brand-mark"><span className="brand-gem">¢</span><span>100¢ЕНТОВ <b>CARDS</b></span></div>
+      <div className="brand-mark"><span className="brand-gem">¢</span><span>100¢ЕНТОВ</span></div>
       <div className="top-actions">
         <span className="status"><i/> {supabase?'ONLINE':'DEMO MODE'}</span>
         {installPrompt && <button className="install-btn" onClick={async()=>{installPrompt.prompt();setInstallPrompt(null)}}><Download size={16}/> Установить</button>}
